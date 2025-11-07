@@ -1,6 +1,7 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
+import ToDoList from './components/ToDoList.vue';
 </script>
 
 <template>
@@ -13,11 +14,14 @@ import HelloWorld from './components/HelloWorld.vue'
       <nav>
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/about">About</RouterLink>
+        <a href="#list-input">To-Do List</a>
       </nav>
     </div>
   </header>
 
   <RouterView />
+
+  <ToDoList />
 </template>
 
 <style scoped>
