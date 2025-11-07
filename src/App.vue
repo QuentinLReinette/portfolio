@@ -26,8 +26,14 @@ import ToDoList from './components/ToDoList.vue';
 
 <style scoped>
 header {
+  position: sticky;
+  top: 0;
   line-height: 1.5;
   max-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background-color: var(--color-background);
+  z-index: 100;
 }
 
 .logo {
