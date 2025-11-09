@@ -23,7 +23,6 @@ export default {
 .hero {
   text-align: center;
   padding: 4rem 2rem;
-  background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
 </style>
