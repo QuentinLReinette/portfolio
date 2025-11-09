@@ -1,0 +1,34 @@
+{
+  "hero": {
+    "title": "Quentin Lucien-Reinette",
+    "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+  },
+  "about": {
+    "title": "À propos de moi",
+    "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+  },
+  "projects": {
+    "title": "Projets",
+    "projects": [
+      {
+        "name": "Projet Un",
+        "description": "Description du projet un.",
+        "link": "https://example.com/projet-un"
+      },
+      {
+        "name": "Projet Deux",
+        "description": "Description du projet deux.",
+        "link": "https://example.com/projet-deux"
+      },
+      {
+        "name": "Projet Trois",
+        "description": "Description du projet trois.",
+        "link": "https://example.com/projet-trois"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contactez-moi",
+    "text": "N'hésitez pas à me contacter."
+  }
+}

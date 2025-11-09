@@ -2,6 +2,10 @@
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
 import ToDoList from './components/ToDoList.vue';
+import HeroSection from './components/Hero.vue';
+import AboutSection from './components/About.vue';
+import ProjectsSection from './components/Projects.vue';
+import ContactSection from './components/Contact.vue';
 </script>
 
 <template>
@@ -18,6 +22,14 @@ import ToDoList from './components/ToDoList.vue';
       </nav>
     </div>
   </header>
+
+  <HeroSection />
+
+  <AboutSection />
+
+  <ProjectsSection />
+
+  <ContactSection />
 
   <RouterView />
 
