@@ -5,11 +5,22 @@
     <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vite App</title>
+    <link rel="stylesheet" href="/src/assets/header.css">
     <style>
       body {background-color: #19192a;}
     </style>
   </head>
   <body>
+    <header>
+      <img alt="Vue logo" class="logo" src="/src/assets/logo.svg" width="125" height="125" />
+      <div class="wrapper">
+        <nav>
+          <a href="">Home</a>
+          <a href="">About</a>
+          <a href="#list-input">To-Do List</a>
+        </nav>
+      </div>
+    </header>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
