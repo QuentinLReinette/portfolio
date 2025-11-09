@@ -46,6 +46,9 @@ header {
   justify-content: center;
   background-color: var(--color-background);
   z-index: 100;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
 }
 
 .logo {
