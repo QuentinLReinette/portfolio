@@ -14,7 +14,7 @@
 
 <script>
 import { ref } from 'vue'
-import list from '../assets/list.json'
+import list from '@/assets/list.json'
 
 export default {
   setup() {

@@ -1,10 +1,9 @@
 <script setup>
-import { RouterView } from 'vue-router'
-import ToDoList from './components/ToDoList.vue';
-import HeroSection from './components/Hero.vue';
-import AboutSection from './components/About.vue';
-import ProjectsSection from './components/Projects.vue';
-import ContactSection from './components/Contact.vue';
+import ToDoList from '@/components/ToDoList.vue';
+import HeroSection from '@/components/Hero.vue';
+import AboutSection from '@/components/About.vue';
+import ProjectsSection from '@/components/Projects.vue';
+import ContactSection from '@/components/Contact.vue';
 </script>
 
 <template>
@@ -23,15 +22,15 @@ import ContactSection from './components/Contact.vue';
 
   <HeroSection />
 
-  <AboutSection />
+  <AboutSection id="about" />
 
-  <ProjectsSection />
+  <ProjectsSection id="projects" />
 
-  <ContactSection />
+  <ContactSection id="contact" />
 
   <RouterView />
 
-  <ToDoList />
+  <ToDoList id="ToDoList" />
 </template>
 
 <style scoped>
