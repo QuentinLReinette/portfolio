@@ -25,7 +25,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style>
 .projects {
   max-width: 800px;
   margin: 0 auto;

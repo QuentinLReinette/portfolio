@@ -33,7 +33,7 @@ import ContactSection from '@/components/Contact.vue';
   <ToDoList id="ToDoList" />
 </template>
 
-<style scoped>
+<style>
 header {
   position: sticky;
   top: 0;

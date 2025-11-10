@@ -19,7 +19,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style>
 .hero {
   text-align: center;
   padding: 4rem 2rem;

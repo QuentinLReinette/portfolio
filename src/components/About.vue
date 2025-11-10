@@ -19,7 +19,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style>
 .about {
   max-width: 800px;
   margin: 0 auto;
