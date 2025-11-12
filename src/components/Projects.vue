@@ -2,7 +2,7 @@
   <section class="projects">
     <h2>{{ projectsContents.title }}</h2>
     <ul>
-      <li v-for="project in projectsContents.projects" :key="project.name">
+      <li v-for="project in projectsContents.projectsList" :key="project.name">
         <h3>{{ project.name }}</h3>
         <p>{{ project.description }}</p>
         <a :href="project.link" target="_blank" rel="noopener">View Project</a>

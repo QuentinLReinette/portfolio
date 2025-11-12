@@ -9,7 +9,7 @@
   },
   "projects": {
     "title": "Projets",
-    "projects": [
+    "projectsList": [
       {
         "name": "Projet Un",
         "description": "Description du projet un.",
