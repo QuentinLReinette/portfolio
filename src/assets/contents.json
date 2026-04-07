@@ -1,34 +1,56 @@
 {
   "hero": {
     "title": "Quentin Lucien-Reinette",
-    "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    "subtitle": "Développeur Logiciel en Alternance  | Étudiant en Bachelor Informatique cherchant un contrat d'un an à partir de juillet 2026."
   },
   "about": {
     "title": "À propos de moi",
-    "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    "text": "Passionné d'informatique et de développement, je suis actuellement en 2e année de Bachelor Informatique à Lyon Ynov Campus. Fort d'une grande adaptabilité acquise lors d'une expérience de volontariat en Roumanie et disposant d'un niveau d'anglais courant (C1) , je suis à la recherche d'une alternance d'un an au rythme de 2 semaines en entreprise / 1 semaine en formation. Curieux et autonome, j'aime expérimenter en continu, de l'auto-hébergement sur Raspberry Pi au développement d'applications."
   },
   "projects": {
     "title": "Projets",
     "projectsList": [
       {
-        "name": "Projet Un",
-        "description": "Description du projet un.",
+        "name": "Application mobile (React Native)",
+        "description": "Création d'une application mobile avec vues dynamiques réparties sur 3 écrans. Intégration d'une base de données et gestion de l'authentification sécurisée via Supabase.",
         "link": "https://example.com/projet-un"
       },
       {
-        "name": "Projet Deux",
-        "description": "Description du projet deux.",
+        "name": "Forum Fullstack (Go, JavaScript)",
+        "description": "Développement complet d'un forum utilisant Go, JavaScript et SQLite. Conception d'une API REST, mise en place d'une base de données relationnelle et d'un système d'authentification.",
         "link": "https://example.com/projet-deux"
       },
       {
-        "name": "Projet Trois",
-        "description": "Description du projet trois.",
+        "name": "Homelab et Administration Système",
+        "description": "Mise en place et auto-hébergement d'un serveur sur Raspberry Pi. Déploiement et gestion d'environnements sous Linux en utilisant Docker et Samba.",
         "link": "https://example.com/projet-trois"
+      },
+      {
+        "name": "Développement de Jeu Vidéo (Unreal Engine)",
+        "description": "Développement de la logique de jeu et des interactions via les Blueprints sous Unreal Engine. Travail collaboratif sous Git au cours d'un projet étudiant.",
+        "link": "https://example.com/projet-quatre"
+      },
+      {
+        "name": "Site vitrine (Angular, Laravel)",
+        "description": "Expérience professionnelle en tant que développeur fullstack lors d'un stage pour \"Le Geai éditions\". Conception et réalisation d'un site vitrine moderne utilisant Angular en front-end et Laravel en back-end.",
+        "link": "https://example.com/projet-cinq"
       }
     ]
   },
   "contact": {
     "title": "Contactez-moi",
     "text": "N'hésitez pas à me contacter."
+  },
+  "skills": {
+    "icons": [
+      { "name": "Go", "iconClass": "devicon-go-original-wordmark colored" },
+      { "name": "JavaScript", "iconClass": "devicon-javascript-plain colored" },
+      { "name": "Python", "iconClass": "devicon-python-plain colored" },
+      { "name": "PHP", "iconClass": "devicon-php-plain colored" },
+      { "name": "Vue.js", "iconClass": "devicon-vuejs-plain colored" },
+      { "name": "React", "iconClass": "devicon-react-original colored" },
+      { "name": "Docker", "iconClass": "devicon-docker-plain colored" },
+      { "name": "SQL", "iconClass": "devicon-azuresqldatabase-plain colored" }
+    ]
   }
 }
