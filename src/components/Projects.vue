@@ -5,7 +5,7 @@
       <li v-for="project in projectsContents.projectsList" :key="project.name">
         <h3>{{ project.name }}</h3>
         <p>{{ project.description }}</p>
-        <a :href="project.link" target="_blank" rel="noopener">View Project</a>
+        <a :href="project.link" target="_blank" rel="noopener">Voir le projet</a>
       </li>
     </ul>
   </section>

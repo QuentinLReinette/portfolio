@@ -3,11 +3,9 @@
     <!-- <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" /> -->
     <div class="wrapper">
       <nav>
-        <a href="#">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <a href="#list-input">To-Do List</a>
+        <a v-for="section in sections" :key="section.id" :href="section.href" @click.prevent="scrollTo(section.id)">
+          {{ section.label }}
+        </a>
       </nav>
     </div>
   </header>
@@ -15,7 +13,37 @@
 
 <script>
 export default {
-  name: "HeaderSection"
+  name: "HeaderSection",
+  data() {
+    return {
+      sections: []
+    }
+  },
+  methods: {
+    scrollTo(id) {
+      const el = document.getElementById(id) || document.querySelector(`section.${id}`);
+      if (el) {
+        // Offset by 100 pixels (roughly a few cm) to account for the sticky header and some space
+        const y = el.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+  },
+  mounted() {
+    setTimeout(() => {
+      const sectionElements = document.querySelectorAll('section');
+      this.sections = Array.from(sectionElements).map(sec => {
+        const hash = sec.id ? `#${sec.id}` : '#';
+        const rawName = sec.id || sec.className || 'Home';
+        const label = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+        return {
+          id: rawName,
+          href: hash,
+          label: label
+        };
+      });
+    }, 100);
+  }
 }
 </script>
 
