@@ -22,14 +22,6 @@ const skills = contents.skills.icons;
   text-align: center;
   margin: 4rem 0;
 
-  .section-title {
-    font-size: 2rem;
-    color: #ffffff;
-    margin-bottom: 2rem;
-    font-family: 'Arial', sans-serif;
-    /* À adapter à ta police */
-  }
-
   .skills-grid {
     display: flex;
     flex-wrap: wrap;
@@ -39,14 +31,14 @@ const skills = contents.skills.icons;
     margin: 0 auto;
   }
 
-  .skill-icon i {
+  .skill-icon {
     font-size: 4rem;
     /* Taille de l'icône, à ajuster */
     transition: transform 0.3s ease;
   }
 
   /* Petit effet de zoom au survol pour le dynamisme */
-  .skill-icon:hover i {
+  .skill-icon:hover {
     transform: scale(1.2);
     cursor: pointer;
   }
