@@ -39,7 +39,7 @@ onMounted(() => {
 });
 </script>
 
-<style scoped>
+<style>
 header {
   position: sticky;
   top: 0;
