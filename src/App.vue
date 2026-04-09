@@ -13,17 +13,17 @@ import ContactSection from '@/components/ContactSection.vue';
 
   <HeroSection />
 
-  <AboutSection id="about" />
+  <AboutSection />
 
-  <SkillsSection id="skills" />
+  <SkillsSection />
 
-  <ProjectsSection id="projects" />
+  <ProjectsSection />
 
-  <ContactSection id="contact" />
+  <ContactSection />
 
   <RouterView />
 
-  <ToDoList id="ToDoList" />
+  <ToDoList />
 </template>
 
 <style>
