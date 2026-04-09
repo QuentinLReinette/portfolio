@@ -64,11 +64,6 @@ async function onSubmit(values) {
 
 <style>
 .contact {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-
   Form {
     display: flex;
     flex-direction: column;

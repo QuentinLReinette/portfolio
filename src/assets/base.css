@@ -33,7 +33,7 @@
   --color-heading: var(--vt-c-text-light-1);
   --color-text: var(--vt-c-text-light-1);
 
-  --section-gap: 160px;
+  --section-gap: 2rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -88,6 +88,10 @@ body {
 section {
   max-width: 800px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: var(--section-gap);
   text-align: center;
+}
+
+h2 {
+  margin-bottom: 2rem;
 }
