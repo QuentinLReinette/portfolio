@@ -11,18 +11,10 @@
   </section>
 </template>
 
-<script>
+<script setup>
 import contents from '@/assets/contents.json';
 
-export default {
-  name: 'ProjectsSection',
-  data() {
-    const projectsContents = contents.projects;
-    return {
-      projectsContents,
-    };
-  },
-};
+const projectsContents = contents.projects;
 </script>
 
 <style>
@@ -31,7 +23,5 @@ export default {
     list-style: none;
     padding: 0;
   }
-
-  
 }
 </style>

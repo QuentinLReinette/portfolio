@@ -5,18 +5,10 @@
   </section>
 </template>
 
-<script>
+<script setup>
 import contents from '@/assets/contents.json';
 
-export default {
-  name: 'HeroSection',
-  data() {
-    const heroContents = contents.hero;
-    return {
-      heroContents,
-    };
-  },
-};
+const heroContents = contents.hero;
 </script>
 
 <style>

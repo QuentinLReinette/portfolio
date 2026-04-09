@@ -5,18 +5,11 @@
   </section>
 </template>
 
-<script>
+<script setup>
 import contents from '@/assets/contents.json';
 
-export default {
-  name: 'AboutSection',
-  data() {
-    const aboutContents = contents.about;
-    return {
-      aboutContents,
-    };
-  },
-};
+const aboutContents = contents.about;
+
 </script>
 
 <style>
