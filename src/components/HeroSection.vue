@@ -12,9 +12,5 @@ const heroContents = contents.hero;
 </script>
 
 <style>
-.hero {
-  text-align: center;
-  padding: 4rem 2rem;
-  color: var(--color-on-accent);
-}
+
 </style>
