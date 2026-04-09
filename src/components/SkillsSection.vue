@@ -28,7 +28,7 @@ contents.skills.forEach(skill => {
     flex-wrap: wrap;
     justify-content: center;
     gap: 2.5rem;
-    max-width: 800px;
+    max-width: 500px;
     margin: 0 auto;
   }
 
