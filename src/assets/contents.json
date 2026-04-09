@@ -34,6 +34,11 @@
         "name": "Site vitrine (Angular, Laravel)",
         "description": "Expérience professionnelle en tant que développeur fullstack lors d'un stage pour \"Le Geai éditions\". Conception et réalisation d'un site vitrine moderne utilisant Angular en front-end et Laravel en back-end.",
         "link": "https://example.com/projet-cinq"
+      },
+      {
+        "name": "Portfolio Personnel (Vue.js)",
+        "description": "Création d'un portfolio personnel pour présenter mes projets et compétences. Utilisation de Vue.js pour une interface réactive et moderne, avec un design responsive adapté à tous les appareils.",
+        "link": "https://example.com/projet-six"
       }
     ]
   },
