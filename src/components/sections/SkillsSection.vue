@@ -16,7 +16,7 @@ const skills = contents.skills;
 
 let iconsMap = {};
 contents.skills.forEach(skill => {
-  iconsMap[skill.toLowerCase()] = new URL(`../assets/icons/${skill.toLowerCase()}.svg`, import.meta.url).href;
+  iconsMap[skill.toLowerCase()] = new URL(`../../assets/icons/${skill.toLowerCase()}.svg`, import.meta.url).href;
 });
 
 </script>
