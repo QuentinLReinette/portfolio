@@ -1,6 +1,5 @@
 <template>
   <header>
-    <!-- <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" /> -->
     <div class="wrapper">
       <nav>
         <a v-for="section in sections" :key="section.id" :href="section.href" @click.prevent="scrollTo(section.id)">

@@ -41,16 +41,5 @@
     "title": "Contactez-moi",
     "text": "N'hésitez pas à me contacter."
   },
-  "skills": {
-    "icons": [
-      { "name": "Go", "iconClass": "devicon-go-original-wordmark colored" },
-      { "name": "JavaScript", "iconClass": "devicon-javascript-plain colored" },
-      { "name": "Python", "iconClass": "devicon-python-plain colored" },
-      { "name": "PHP", "iconClass": "devicon-php-plain colored" },
-      { "name": "Vue.js", "iconClass": "devicon-vuejs-plain colored" },
-      { "name": "React", "iconClass": "devicon-react-original colored" },
-      { "name": "Docker", "iconClass": "devicon-docker-plain colored" },
-      { "name": "SQL", "iconClass": "devicon-azuresqldatabase-plain colored" }
-    ]
-  }
+  "skills": ["Go", "JavaScript", "Python", "PHP", "Vue.js", "React", "Java", "SQL", "flutter", "linux"]
 }

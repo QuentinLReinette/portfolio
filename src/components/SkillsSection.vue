@@ -3,9 +3,8 @@
     <h2 class="section-title">Compétences</h2>
 
     <div class="skills-grid">
-      <div v-for="skill in skills" :key="skill.name" class="skill-icon" :title="skill.name">
-        <i :class="skill.iconClass"></i>
-      </div>
+      <img v-for="skill in skills" :key="skill" class="skill-icon" :title="skill"
+        :src="iconsMap[skill.toLowerCase()]" />
     </div>
   </section>
 </template>
@@ -13,15 +12,17 @@
 <script setup>
 import contents from '@/assets/contents.json';
 
-const skills = contents.skills.icons;
+const skills = contents.skills;
+
+let iconsMap = {};
+contents.skills.forEach(skill => {
+  iconsMap[skill.toLowerCase()] = new URL(`../assets/icons/${skill.toLowerCase()}.svg`, import.meta.url).href;
+});
 
 </script>
 
 <style>
 .skills {
-  text-align: center;
-  margin: 4rem 0;
-
   .skills-grid {
     display: flex;
     flex-wrap: wrap;
@@ -32,8 +33,7 @@ const skills = contents.skills.icons;
   }
 
   .skill-icon {
-    font-size: 4rem;
-    /* Taille de l'icône, à ajuster */
+    width: 60px;
     transition: transform 0.3s ease;
   }
 
