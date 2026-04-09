@@ -27,8 +27,11 @@ export default {
 
 <style>
 .projects {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  
 }
 </style>

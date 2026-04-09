@@ -20,10 +20,5 @@ export default {
 </script>
 
 <style>
-.about {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-}
+
 </style>
