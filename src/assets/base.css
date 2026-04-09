@@ -86,7 +86,7 @@ body {
 }
 
 section {
-  max-width: 800px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: var(--section-gap);
   text-align: center;
