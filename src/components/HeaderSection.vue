@@ -27,8 +27,8 @@ onMounted(() => {
     const sectionElements = document.querySelectorAll('section');
     sections.value = Array.from(sectionElements).map(sec => {
       const hash = sec.id ? `#${sec.id}` : '#';
-      const rawName = sec.id || sec.className || 'Home';
-      const label = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+      const rawName = sec.id || sec.className;
+      const label = sec.className == 'hero' ? 'Accueil' : rawName.charAt(0).toUpperCase() + rawName.slice(1);
       return {
         id: rawName,
         href: hash,

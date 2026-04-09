@@ -1,5 +1,5 @@
 <template>
-  <section class="about">
+  <section class="about" id="À propos">
     <h2>{{ aboutContents.title }}</h2>
     <p>{{ aboutContents.text }}</p>
   </section>

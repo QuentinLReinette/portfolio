@@ -1,5 +1,5 @@
 <template>
-  <section class="projects">
+  <section class="projects" id="Projets">
     <h2>{{ projectsContents.title }}</h2>
     <ul>
       <li v-for="project in projectsContents.projectsList" :key="project.name">

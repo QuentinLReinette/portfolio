@@ -1,5 +1,5 @@
 <template>
-  <section class="skills">
+  <section class="skills" id="Compétences">
     <h2 class="section-title">Compétences</h2>
 
     <div class="skills-grid">
