@@ -1,0 +1,11 @@
+services:
+  portfolio:
+    build: 
+      context: .
+      target: dev-stage
+    ports:
+      - "5173:5173" # Vite's default port
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    restart: unless-stopped
