@@ -4,18 +4,21 @@
     <p>{{ contactContents.text }}</p>
 
     <Form @submit="onSubmit" :validation-schema="schema" ref="form">
-      <h4>Nom</h4>
-      <Field name="name"></Field>
-      <ErrorMessage name="name" />
-
-      <h4>Email</h4>
-      <Field name="email" type="email"></Field>
-      <ErrorMessage name="email" />
-
-      <h4>Message</h4>
-      <Field name="message" as="textarea"></Field>
-      <ErrorMessage name="message" />
-
+      <div>
+        <h4>Nom</h4>
+        <Field name="name"></Field>
+        <ErrorMessage name="name" />
+      </div>
+      <div>
+        <h4>Email</h4>
+        <Field name="email" type="email"></Field>
+        <ErrorMessage name="email" />
+      </div>
+      <div>
+        <h4>Message</h4>
+        <Field name="message" as="textarea"></Field>
+        <ErrorMessage name="message" />
+      </div>
       <button type="submit">Envoyer</button>
     </Form>
   </section>
@@ -67,10 +70,9 @@ async function onSubmit(values) {
   background: var(--color-background-soft);
   border-radius: 12px;
   padding: var(--section-gap);
-  margin-bottom: var(--section-gap);
 
   h2 {
-    margin-bottom: var(--section-gap);
+    margin-bottom: 1rem;
     color: var(--color-heading);
   }
 
@@ -79,11 +81,15 @@ async function onSubmit(values) {
     color: var(--color-text);
   }
 
-  form {
+  form,
+  div {
     display: flex;
     flex-direction: column;
+  }
+
+  form {
     gap: 1.5rem;
-    max-width: 500px;
+    width: 90%;
     margin: 0 auto;
   }
 
@@ -91,7 +97,12 @@ async function onSubmit(values) {
     text-align: left;
     color: var(--color-heading);
     font-weight: 600;
-    font-size: 0.95rem;
+    margin-left: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  span {
+    color: indianred;
   }
 
   input,
@@ -110,7 +121,6 @@ async function onSubmit(values) {
   textarea:focus {
     outline: none;
     border-color: hsla(160, 100%, 37%, 1);
-    box-shadow: 0 0 0 3px hsla(160, 100%, 37%, 0.1);
   }
 
   textarea {
