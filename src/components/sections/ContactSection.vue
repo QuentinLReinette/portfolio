@@ -64,11 +64,82 @@ async function onSubmit(values) {
 
 <style>
 .contact {
-  Form {
+  background: var(--color-background-soft);
+  border-radius: 12px;
+  padding: var(--section-gap);
+
+  h2 {
+    margin-bottom: var(--section-gap);
+    color: var(--color-heading);
+  }
+
+  p {
+    margin-bottom: var(--section-gap);
+    color: var(--color-text);
+  }
+
+  form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    align-items: center;
+    gap: 1.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  h4 {
+    text-align: left;
+    color: var(--color-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  input,
+  textarea {
+    padding: 0.75rem;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.4s, box-shadow 0.4s;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: hsla(160, 100%, 37%, 1);
+    box-shadow: 0 0 0 3px hsla(160, 100%, 37%, 0.1);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  button {
+    padding: 0.75rem 2rem;
+    background: hsla(160, 100%, 37%, 1);
+    color: var(--vt-c-white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s;
+    margin-top: 0.5rem;
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      background: hsla(160, 100%, 30%, 1);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px hsla(160, 100%, 37%, 0.3);
+    }
+  }
+
+  button:active {
+    transform: translateY(0);
   }
 }
 </style>
