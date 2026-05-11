@@ -2,10 +2,10 @@
   <section class="projects" id="Projets">
     <h2>{{ projectsContents.title }}</h2>
     <div class="projects-grid">
-      <ProjectCard v-for="project in projectsContents.projectsList" :key="project.name">
+      <ProjectCard v-for="project in projectsContents.projectsList" :key="project.name" :link="project.link">
         <template #title>{{ project.name }}</template>
         <template #description>{{ project.description }}</template>
-        <template #link><a :href="project.link" target="_blank" rel="noopener">Voir le projet</a></template>
+        <template #link>Voir le projet</template>
       </ProjectCard>
     </div>
   </section>

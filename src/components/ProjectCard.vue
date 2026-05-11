@@ -6,14 +6,16 @@
     <p>
       <slot name="description"></slot>
     </p>
-    <a>
+    <a v-if="link" :href="link" target="_blank" rel="noopener">
       <slot name="link"></slot>
     </a>
   </article>
 </template>
 
 <script setup>
-
+defineProps({
+  link: String
+})
 </script>
 
 <style>
@@ -25,7 +27,7 @@
   background-color: var(--color-background-soft);
   transition: transform 0.3s ease;
 
-  &:hover{
+  &:hover {
     transform: scale(1.05);
   }
 
