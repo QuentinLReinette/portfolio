@@ -1,11 +1,10 @@
 <script setup>
-import ToDoList from '@/components/ToDoList.vue';
-import HeaderSection from '@/components/Header.vue';
-import HeroSection from '@/components/Hero.vue';
-import AboutSection from '@/components/About.vue';
-import ProjectsSection from '@/components/Projects.vue';
-import SkillsSection from './components/SkillsSection.vue';
-import ContactSection from '@/components/Contact.vue';
+import HeaderSection from '@/components/sections/HeaderSection.vue';
+import HeroSection from '@/components/sections/HeroSection.vue';
+import AboutSection from '@/components/sections/AboutSection.vue';
+import ProjectsSection from '@/components/sections/ProjectsSection.vue';
+import SkillsSection from '@/components/sections/SkillsSection.vue';
+import ContactSection from '@/components/sections/ContactSection.vue';
 </script>
 
 <template>
@@ -13,17 +12,13 @@ import ContactSection from '@/components/Contact.vue';
 
   <HeroSection />
 
-  <AboutSection id="about" />
+  <AboutSection />
 
-  <SkillsSection id="skills" />
+  <SkillsSection />
 
-  <ProjectsSection id="projects" />
+  <ProjectsSection />
 
-  <ContactSection id="contact" />
-
-  <RouterView />
-
-  <ToDoList id="ToDoList" />
+  <ContactSection />
 </template>
 
 <style>
