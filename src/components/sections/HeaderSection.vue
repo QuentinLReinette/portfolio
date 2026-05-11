@@ -16,8 +16,8 @@ const sections = ref([]);
 function scrollTo(id) {
   const el = document.getElementById(id) || document.querySelector(`section.${id}`);
   if (el) {
-    // offset by 100 pixels to account for the sticky header and some space
-    const y = el.getBoundingClientRect().top + window.scrollY - 100;
+    // offset by 50 pixels to account for the sticky header and some space
+    const y = el.getBoundingClientRect().top + window.scrollY - 50;
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
 };
