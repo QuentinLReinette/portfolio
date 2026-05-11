@@ -49,7 +49,7 @@ header {
   max-height: 100vh;
   display: flex;
   justify-content: center;
-  background-color: #19192a;
+  background-color: var(--color-background);
   z-index: 100;
   width: 100vw;
   margin-left: calc(-50vw + 50%);
@@ -61,25 +61,20 @@ header {
     place-items: flex-start;
     flex-wrap: nowrap;
     flex-direction: row;
-    font-size: 1rem;
-    text-align: left;
     margin-left: -1rem;
-    padding: 1rem 0;
-    margin-top: 1rem;
 
     a {
       display: inline-block;
-      padding: 0 1rem;
+      padding: 0 1.3rem;
       color: inherit;
-      text-decoration: none;
     }
 
     a:not(:first-child) {
-      border-left: 1px solid rgba(60, 60, 60, 0.29);
+      border-left: 2px solid rgba(60, 60, 60, .5);
     }
 
     a:hover {
-      color: #fff;
+      transform: scale(1.05);
     }
   }
 }
