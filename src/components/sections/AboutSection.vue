@@ -13,5 +13,14 @@ const aboutContents = contents.about;
 </script>
 
 <style>
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
+  p {
+    width: 80%;
+    text-align: left;
+  }
+}
 </style>
