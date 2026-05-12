@@ -70,6 +70,7 @@ async function onSubmit(values) {
   background: var(--color-background-soft);
   border-radius: 12px;
   padding: var(--section-gap);
+  margin-bottom: var(--section-gap);
 
   h2 {
     margin-bottom: 1rem;

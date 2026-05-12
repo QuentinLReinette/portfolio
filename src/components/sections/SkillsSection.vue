@@ -16,7 +16,8 @@ const skills = contents.skills;
 
 let iconsMap = {};
 contents.skills.forEach(skill => {
-  iconsMap[skill.toLowerCase()] = new URL(`../../assets/icons/${skill.toLowerCase()}.svg`, import.meta.url).href;
+  const name = skill.toLowerCase().replace(' ', '');
+  iconsMap[skill.toLowerCase()] = new URL(`../../assets/icons/${name}.svg`, import.meta.url).href;
 });
 
 </script>
@@ -24,11 +25,11 @@ contents.skills.forEach(skill => {
 <style>
 .skills {
   .skills-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
     gap: 2.5rem;
-    max-width: 500px;
+    justify-content: center;
     margin: 0 auto;
   }
 
@@ -37,7 +38,6 @@ contents.skills.forEach(skill => {
     transition: transform 0.3s ease;
   }
 
-  /* Petit effet de zoom au survol pour le dynamisme */
   .skill-icon:hover {
     transform: scale(1.2);
     cursor: pointer;

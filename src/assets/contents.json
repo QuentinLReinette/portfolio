@@ -1,11 +1,11 @@
 {
   "hero": {
     "title": "Quentin Lucien-Reinette",
-    "subtitle": "Développeur Logiciel en Alternance  | Étudiant en Bachelor Informatique cherchant un contrat d'un an à partir de juillet 2026."
+    "subtitle": "Développeur Logiciel en Alternance | Fullstack & Mobile"
   },
   "about": {
     "title": "À propos de moi",
-    "text": "Passionné d'informatique et de développement, je suis actuellement en 2e année de Bachelor Informatique à Lyon Ynov Campus. Fort d'une grande adaptabilité acquise lors d'une expérience de volontariat en Roumanie et disposant d'un niveau d'anglais courant (C1) , je suis à la recherche d'une alternance d'un an au rythme de 2 semaines en entreprise / 1 semaine en formation. Curieux et autonome, j'aime expérimenter en continu, de l'auto-hébergement sur Raspberry Pi au développement d'applications."
+    "text": "De la configuration de serveurs sur Raspberry Pi au développement de bout en bout d'applications, j'aime comprendre comment les choses fonctionnent en coulisses. Actuellement en Bachelor Informatique à Lyon Ynov Campus, je cherche à transformer cette curiosité en expertise professionnelle. Fort d'une grande adaptabilité (volontariat européen, anglais courant), je recherche une alternance d'un an (rythme 2 semaines d'entreprise / 1 semaine en formation) dès l'été 2026 pour rejoindre une équipe stimulante. "
   },
   "projects": {
     "title": "Projets",
@@ -40,5 +40,5 @@
     "title": "Contactez-moi",
     "text": "N'hésitez pas à me contacter."
   },
-  "skills": ["Go", "JavaScript", "Python", "PHP", "Vue.js", "React", "Java", "SQL", "flutter", "linux"]
+  "skills": ["Go", "JavaScript", "Python", "PHP", "Vue.js", "React", "Java", "SQL", "Flutter", "Linux", "Docker", "C Sharp"]
 }
