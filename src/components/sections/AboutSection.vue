@@ -19,8 +19,14 @@ const aboutContents = contents.about;
   align-items: center;
 
   p {
-    width: 80%;
+    width: 100%;
     text-align: left;
+  }
+
+  @media (min-width: 768px) {
+    p {
+      width: 80%;
+    }
   }
 }
 </style>

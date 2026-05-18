@@ -90,8 +90,15 @@ async function onSubmit(values) {
 
   form {
     gap: 1.5rem;
-    width: 90%;
+    width: 100%;
     margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    form {
+      width: 80%;
+      max-width: 800px;
+    }
   }
 
   h4 {
