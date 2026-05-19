@@ -25,12 +25,20 @@ contents.skills.forEach(skill => {
 <style>
 .skills {
   .skills-grid {
-    display: grid;
-    grid-template-rows: repeat(2, auto);
-    grid-auto-flow: column;
+    display: flex;
+    flex-wrap: wrap;
     gap: 2.5rem;
     justify-content: center;
     margin: 0 auto;
+    max-width: 800px;
+  }
+
+  @media (min-width: 768px) {
+    .skills-grid {
+      display: grid;
+      grid-template-rows: repeat(2, auto);
+      grid-auto-flow: column;
+    }
   }
 
   .skill-icon {
