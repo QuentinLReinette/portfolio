@@ -1,10 +1,10 @@
 <script setup>
-import HeaderSection from '@/components/sections/HeaderSection.vue';
-import HeroSection from '@/components/sections/HeroSection.vue';
-import AboutSection from '@/components/sections/AboutSection.vue';
-import ProjectsSection from '@/components/sections/ProjectsSection.vue';
-import SkillsSection from '@/components/sections/SkillsSection.vue';
-import ContactSection from '@/components/sections/ContactSection.vue';
+import HeaderSection from '@/components/sections/HeaderSection.vue'
+import HeroSection from '@/components/sections/HeroSection.vue'
+import AboutSection from '@/components/sections/AboutSection.vue'
+import ProjectsSection from '@/components/sections/ProjectsSection.vue'
+import SkillsSection from '@/components/sections/SkillsSection.vue'
+import ContactSection from '@/components/sections/ContactSection.vue'
 </script>
 
 <template>
@@ -21,6 +21,4 @@ import ContactSection from '@/components/sections/ContactSection.vue';
   <ContactSection />
 </template>
 
-<style>
-
-</style>
+<style></style>

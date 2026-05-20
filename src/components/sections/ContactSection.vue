@@ -25,44 +25,46 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import contents from '@/assets/contents.json';
-import { Field, Form, ErrorMessage } from 'vee-validate';
-import * as yup from 'yup';
+import { ref } from 'vue'
+import contents from '@/assets/contents.json'
+import { Field, Form, ErrorMessage } from 'vee-validate'
+import * as yup from 'yup'
 
-const form = ref(null);
+const form = ref(null)
 
-const contactContents = contents.contact;
+const contactContents = contents.contact
 const schema = yup.object({
   name: yup.string().required('Le nom est requis'),
-  email: yup.string().email().required('L\'email est requis'),
+  email: yup.string().email().required("L'email est requis"),
   message: yup.string().required('Le message est requis'),
-});
+})
 
 async function onSubmit(values) {
-  const formData = new FormData();
-  formData.append('name', values.name);
-  formData.append('email', values.email);
-  formData.append('message', values.message);
+  const formData = new FormData()
+  formData.append('name', values.name)
+  formData.append('email', values.email)
+  formData.append('message', values.message)
 
   await fetch('https://formspree.io/f/mjkjbjoz', {
     method: 'POST',
     body: formData,
     headers: {
-      'Accept': 'application/json',
+      Accept: 'application/json',
     },
-  }).then((response) => {
-    if (response.ok) {
-      alert('Message envoyé avec succès !');
-      form.value.resetForm();
-    } else {
-      alert('Une erreur est survenue lors de l\'envoi de votre message.');
-    }
-  }).catch((error) => {
-    console.error('Error:', error);
-    alert('Une erreur est survenue lors de l\'envoi de votre message.');
-  });
-};
+  })
+    .then((response) => {
+      if (response.ok) {
+        alert('Message envoyé avec succès !')
+        form.value.resetForm()
+      } else {
+        alert("Une erreur est survenue lors de l'envoi de votre message.")
+      }
+    })
+    .catch((error) => {
+      console.error('Error:', error)
+      alert("Une erreur est survenue lors de l'envoi de votre message.")
+    })
+}
 </script>
 
 <style>
@@ -122,7 +124,9 @@ async function onSubmit(values) {
     color: var(--color-text);
     font-family: inherit;
     font-size: 1rem;
-    transition: border-color 0.4s, box-shadow 0.4s;
+    transition:
+      border-color 0.4s,
+      box-shadow 0.4s;
   }
 
   input:focus,

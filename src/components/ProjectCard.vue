@@ -14,7 +14,7 @@
 
 <script setup>
 defineProps({
-  link: String
+  link: String,
 })
 </script>
 

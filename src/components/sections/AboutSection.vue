@@ -6,10 +6,9 @@
 </template>
 
 <script setup>
-import contents from '@/assets/contents.json';
+import contents from '@/assets/contents.json'
 
-const aboutContents = contents.about;
-
+const aboutContents = contents.about
 </script>
 
 <style>

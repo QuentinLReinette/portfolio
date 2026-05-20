@@ -2,7 +2,11 @@
   <section class="projects" id="Projets">
     <h2>{{ projectsContents.title }}</h2>
     <div class="projects-grid">
-      <ProjectCard v-for="project in projectsContents.projectsList" :key="project.name" :link="project.link">
+      <ProjectCard
+        v-for="project in projectsContents.projectsList"
+        :key="project.name"
+        :link="project.link"
+      >
         <template #title>{{ project.name }}</template>
         <template #description>{{ project.description }}</template>
         <template #link>Voir le projet</template>
@@ -12,10 +16,10 @@
 </template>
 
 <script setup>
-import contents from '@/assets/contents.json';
-import ProjectCard from '@/components/ProjectCard.vue';
+import contents from '@/assets/contents.json'
+import ProjectCard from '@/components/ProjectCard.vue'
 
-const projectsContents = contents.projects;
+const projectsContents = contents.projects
 </script>
 
 <style>
