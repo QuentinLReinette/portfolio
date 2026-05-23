@@ -132,7 +132,7 @@ async function onSubmit(values) {
   input:focus,
   textarea:focus {
     outline: none;
-    border-color: hsla(160, 100%, 37%, 1);
+    border-color: var(--color-primary);
   }
 
   textarea {
@@ -142,7 +142,7 @@ async function onSubmit(values) {
 
   button {
     padding: 0.75rem 2rem;
-    background: hsla(160, 100%, 37%, 1);
+    background: var(--color-primary);
     color: var(--vt-c-white);
     border: none;
     border-radius: 8px;
@@ -155,9 +155,9 @@ async function onSubmit(values) {
 
   @media (hover: hover) {
     button:hover {
-      background: hsla(160, 100%, 30%, 1);
+      background: var(--color-primary-dark);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px hsla(160, 100%, 37%, 0.3);
+      box-shadow: 0 4px 12px var(--color-primary-subtle);
     }
   }
 
