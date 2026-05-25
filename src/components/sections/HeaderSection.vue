@@ -17,11 +17,13 @@
         {{ section.label }}
       </a>
     </nav>
+    <ThemeToggle class="header-theme-toggle" />
   </header>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 
 const sections = ref([])
 const isMenuOpen = ref(false)
@@ -77,6 +79,13 @@ onMounted(() => {
     cursor: pointer;
     padding: 1rem;
     z-index: 101;
+  }
+
+  .header-theme-toggle {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
   }
 
   .hamburger {
@@ -148,6 +157,10 @@ onMounted(() => {
 
     .menu-toggle {
       display: block;
+    }
+
+    .header-theme-toggle {
+      right: 4.5rem;
     }
 
     nav {

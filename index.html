@@ -1,12 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="">
   <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quentin L.R.</title>
+    <script>
+      (function () {
+        const savedTheme = localStorage.getItem('theme')
+        const theme =
+          savedTheme ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.setAttribute('data-theme', theme)
+      })();
+    </script>
     <style>
-      body {background-color: #19192a;}
+      body {
+        background-color: #ffffff;
+      }
+      html[data-theme='dark'] body {
+        background-color: #19192a;
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme='light']) body {
+          background-color: #19192a;
+        }
+      }
     </style>
   </head>
   <body id="app">
