@@ -70,7 +70,7 @@ async function onSubmit(values) {
 <style>
 .contact {
   background: var(--color-background-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   margin-bottom: var(--section-gap);
 
   h2 {
@@ -90,7 +90,7 @@ async function onSubmit(values) {
   }
 
   form {
-    gap: 1.5rem;
+    gap: var(--space-md);
     width: 100%;
     margin: 0 auto;
   }
@@ -116,9 +116,9 @@ async function onSubmit(values) {
 
   input,
   textarea {
-    padding: 0.75rem;
+    padding: var(--space-sm);
     border: 2px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--color-background);
     color: var(--color-text);
     font-family: inherit;
@@ -140,16 +140,16 @@ async function onSubmit(values) {
   }
 
   button {
-    padding: 0.75rem 2rem;
+    padding: var(--space-sm) var(--space-lg);
     background: var(--color-primary);
     color: var(--vt-c-white);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.4s;
-    margin-top: 0.5rem;
+    margin-top: var(--space-xs);
   }
 
   @media (hover: hover) {

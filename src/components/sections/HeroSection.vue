@@ -1,5 +1,5 @@
 <template>
-  <section class="hero section-layout">
+  <section class="hero section-layout" id="Accueil">
     <img :src="profileImage" alt="Photo de profil" />
     <h1>{{ heroContents.title }}</h1>
     <p>{{ heroContents.subtitle }}</p>
@@ -17,7 +17,7 @@ const heroContents = contents.hero
 .hero {
   img {
     height: 10rem;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
   }
 }
 </style>

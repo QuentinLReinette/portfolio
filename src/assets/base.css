@@ -38,6 +38,17 @@
   --color-primary-subtle: hsla(160, 100%, 37%, 0.2);
 
   --section-gap: 2rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 50%;
+
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 2.5rem;
 }
 
 @media (prefers-color-scheme: dark) {

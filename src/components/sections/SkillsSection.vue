@@ -31,7 +31,7 @@ contents.skills.forEach((skill) => {
   .skills-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 2.5rem;
+    gap: var(--space-xl);
     justify-content: center;
     margin: 0 auto;
     max-width: 800px;

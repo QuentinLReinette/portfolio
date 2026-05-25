@@ -27,8 +27,8 @@ const projectsContents = contents.projects
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-top: 2rem;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
   }
 }
 </style>
