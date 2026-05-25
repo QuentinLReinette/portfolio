@@ -1,44 +1,61 @@
-# portfolio
+# Portfolio — Quentin Lucien-Reinette
 
-This template should help get you started developing with Vue 3 in Vite.
+My personal software developer portfolio, built with **Vue 3** and **Vite** to showcase my projects, skills, and professional journey.
 
-## Recommended IDE Setup
+---
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Features
 
-## Recommended Browser Setup
+* **Responsive & Modern Design** : Smooth-scroll navigation with a sticky header and a mobile-friendly slide-out menu.
+* **Light / Dark Theme Toggle** :
+  * Detects system/browser color preference automatically.
+  * Manual override toggle (`ThemeToggle.vue`) with custom icons and animations.
+  * Persists user preference using `localStorage`.
+  * Zero-flash page load (synchronous detection script embedded in the `<head>` of `index.html`).
+* **Validated Contact Form** : Safe client-side validation using `vee-validate` and `yup`, connected to Formspree for serverless message delivery.
+* **Automated Deployment** : Seamless continuous deployment using GitHub Actions.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+---
 
-## Customize configuration
+## Tech Stack
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+* **Front-end** : Vue 3 (Composition API), Modern CSS (Nesting, Variables, Masks).
+* **State & Tooling** : Vite, Pinia.
+* **Form Validation** : Vee-Validate & Yup.
+* **CI/CD** : GitHub Actions, GitHub Pages.
 
-## Project Setup
+---
 
-```sh
-npm install
+## Running Locally
+
+### Option A: Using Docker (Recommended)
+
+You can run the development environment using Docker Compose without needing Node.js installed locally:
+
+```bash
+docker compose up
 ```
 
-### Compile and Hot-Reload for Development
+This mounts the workspace directory, installs dependencies, and spins up the Vite development server at `http://localhost:5173`.
 
-```sh
-npm run dev
-```
+### Option B: Using Node.js Locally
 
-### Compile and Minify for Production
+Ensure you have Node.js installed.
 
-```sh
-npm run build
-```
+1. **Install dependencies**:
 
-### Lint with [ESLint](https://eslint.org/)
+   ```bash
+   npm install
+   ```
 
-```sh
-npm run lint
-```
+2. **Run the development server**:
+
+   ```bash
+   npm run dev
+   ```
+
+3. **Build for production**:
+
+   ```bash
+   npm run build
+   ```
