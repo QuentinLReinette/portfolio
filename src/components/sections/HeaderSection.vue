@@ -1,5 +1,5 @@
 <template>
-  <header>
+  <header class="site-header">
     <button
       class="menu-toggle"
       @click="isMenuOpen = !isMenuOpen"
@@ -55,7 +55,7 @@ onMounted(() => {
 </script>
 
 <style>
-header {
+.site-header {
   position: sticky;
   top: 0;
   left: 0;
