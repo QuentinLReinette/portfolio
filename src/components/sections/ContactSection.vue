@@ -45,7 +45,7 @@ async function onSubmit(values) {
   formData.append('email', values.email)
   formData.append('message', values.message)
 
-  await fetch('https://formspree.io/f/mjkjbjoz', {
+  await fetch(import.meta.env.VITE_FORMSPREE_URL, {
     method: 'POST',
     body: formData,
     headers: {
