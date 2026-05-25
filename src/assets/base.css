@@ -34,6 +34,7 @@
   --color-primary: hsla(160, 100%, 37%, 1);
   --color-primary-dark: hsla(160, 100%, 30%, 1);
   --color-primary-subtle: hsla(160, 100%, 37%, 0.2);
+  --color-error: #c92a2a;
 
   --section-gap: 2rem;
 
@@ -60,6 +61,7 @@
 
     --color-heading: var(--vt-c-text-dark-1);
     --color-text: var(--vt-c-text-dark-2);
+    --color-error: #ff8787;
   }
 }
 
@@ -73,6 +75,7 @@
 
   --color-heading: var(--vt-c-text-dark-1);
   --color-text: var(--vt-c-text-dark-2);
+  --color-error: #ff8787;
 }
 
 *,

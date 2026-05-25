@@ -10,15 +10,17 @@ import ContactSection from '@/components/sections/ContactSection.vue'
 <template>
   <HeaderSection />
 
-  <HeroSection />
+  <main>
+    <HeroSection />
 
-  <AboutSection />
+    <AboutSection />
 
-  <SkillsSection />
+    <SkillsSection />
 
-  <ProjectsSection />
+    <ProjectsSection />
 
-  <ContactSection />
+    <ContactSection />
+  </main>
 </template>
 
 <style></style>

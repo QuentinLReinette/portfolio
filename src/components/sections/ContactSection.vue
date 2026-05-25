@@ -5,19 +5,19 @@
 
     <Form @submit="onSubmit" :validation-schema="schema" ref="form">
       <div>
-        <h4>Nom</h4>
-        <Field name="name"></Field>
-        <ErrorMessage name="name" />
+        <label for="contact-name">Nom</label>
+        <Field id="contact-name" name="name"></Field>
+        <ErrorMessage name="name" class="error-message" />
       </div>
       <div>
-        <h4>Email</h4>
-        <Field name="email" type="email"></Field>
-        <ErrorMessage name="email" />
+        <label for="contact-email">Email</label>
+        <Field id="contact-email" name="email" type="email"></Field>
+        <ErrorMessage name="email" class="error-message" />
       </div>
       <div>
-        <h4>Message</h4>
-        <Field name="message" as="textarea"></Field>
-        <ErrorMessage name="message" />
+        <label for="contact-message">Message</label>
+        <Field id="contact-message" name="message" as="textarea"></Field>
+        <ErrorMessage name="message" class="error-message" />
       </div>
       <button type="submit">Envoyer</button>
     </Form>
@@ -102,7 +102,7 @@ async function onSubmit(values) {
     }
   }
 
-  h4 {
+  label {
     text-align: left;
     color: var(--color-heading);
     font-weight: 600;
@@ -110,8 +110,11 @@ async function onSubmit(values) {
     margin-bottom: 0.5rem;
   }
 
-  span {
-    color: indianred;
+  .error-message {
+    color: var(--color-error);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    text-align: left;
   }
 
   input,
@@ -142,7 +145,7 @@ async function onSubmit(values) {
   button {
     padding: var(--space-sm) var(--space-lg);
     background: var(--color-primary);
-    color: var(--vt-c-white);
+    color: var(--vt-c-black);
     border: none;
     border-radius: var(--radius-sm);
     font-size: 1rem;
@@ -154,7 +157,8 @@ async function onSubmit(values) {
 
   @media (hover: hover) {
     button:hover {
-      background: var(--color-primary-dark);
+      background: hsla(160, 100%, 45%, 1);
+      color: var(--vt-c-black);
       transform: translateY(-2px);
       box-shadow: 0 4px 12px var(--color-primary-subtle);
     }

@@ -4,6 +4,7 @@
       class="menu-toggle"
       @click="isMenuOpen = !isMenuOpen"
       :class="{ 'is-active': isMenuOpen }"
+      :aria-label="isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
     >
       <span class="hamburger"></span>
     </button>

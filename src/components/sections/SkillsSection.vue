@@ -9,6 +9,9 @@
         class="skill-icon"
         :title="skill"
         :src="iconsMap[skill.toLowerCase()]"
+        :alt="skill"
+        width="60"
+        height="60"
       />
     </div>
   </section>
@@ -46,7 +49,6 @@ contents.skills.forEach((skill) => {
   }
 
   .skill-icon {
-    width: 60px;
     transition: transform 0.3s ease;
   }
 

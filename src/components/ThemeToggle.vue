@@ -1,5 +1,9 @@
 <template>
-  <button class="theme-toggle" @click="toggleTheme" :aria-label="'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode'">
+  <button
+    class="theme-toggle"
+    @click="toggleTheme"
+    :aria-label="'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode'"
+  >
     <span class="theme-toggle-icon" :class="theme === 'dark' ? 'sun' : 'moon'"></span>
   </button>
 </template>
@@ -52,7 +56,9 @@ onMounted(() => {
     mask-repeat: no-repeat;
     -webkit-mask-position: center;
     mask-position: center;
-    transition: background-color 0.3s, transform 0.5s ease;
+    transition:
+      background-color 0.3s,
+      transform 0.5s ease;
 
     &.sun {
       -webkit-mask-image: url('../assets/icons/sun.svg');
