@@ -1,6 +1,6 @@
 <template>
   <section class="hero section-layout" id="Accueil">
-    <img :src="profileImage" alt="Photo de profil" width="160" height="auto" />
+    <img :src="profileImage" alt="Photo de profil" width="160" height="210" />
     <h1>{{ heroContents.title }}</h1>
     <p>{{ heroContents.subtitle }}</p>
   </section>
