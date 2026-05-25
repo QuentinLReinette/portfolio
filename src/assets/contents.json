@@ -40,5 +40,18 @@
     "title": "Contactez-moi",
     "text": "N'hésitez pas à me contacter."
   },
-  "skills": ["Go", "JavaScript", "Python", "PHP", "Vue.js", "React", "Java", "SQL", "Flutter", "Linux", "Docker", "C Sharp"]
+  "skills": [
+    "Go",
+    "JavaScript",
+    "Python",
+    "PHP",
+    "Vue.js",
+    "React",
+    "Java",
+    "SQL",
+    "Flutter",
+    "Linux",
+    "Docker",
+    "C Sharp"
+  ]
 }

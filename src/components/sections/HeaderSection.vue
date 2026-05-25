@@ -1,10 +1,19 @@
 <template>
-  <header>
-    <button class="menu-toggle" @click="isMenuOpen = !isMenuOpen" :class="{ 'is-active': isMenuOpen }">
+  <header class="site-header">
+    <button
+      class="menu-toggle"
+      @click="isMenuOpen = !isMenuOpen"
+      :class="{ 'is-active': isMenuOpen }"
+    >
       <span class="hamburger"></span>
     </button>
     <nav :class="{ 'is-open': isMenuOpen }">
-      <a v-for="section in sections" :key="section.id" :href="section.href" @click.prevent="scrollTo(section.id)">
+      <a
+        v-for="section in sections"
+        :key="section.id"
+        :href="section.href"
+        @click.prevent="scrollTo(section.id)"
+      >
         {{ section.label }}
       </a>
     </nav>
@@ -12,40 +21,40 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted } from 'vue'
 
-const sections = ref([]);
-const isMenuOpen = ref(false);
+const sections = ref([])
+const isMenuOpen = ref(false)
 
 function scrollTo(id) {
-  isMenuOpen.value = false;
-  const el = document.getElementById(id) || document.querySelector(`section.${id}`);
+  isMenuOpen.value = false
+  const el = document.getElementById(id) || document.querySelector(`section.${id}`)
   if (el) {
     // offset by 50 pixels to account for the sticky header and some space
-    const y = el.getBoundingClientRect().top + window.scrollY - 50;
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    const y = el.getBoundingClientRect().top + window.scrollY - 50
+    window.scrollTo({ top: y, behavior: 'smooth' })
   }
-};
+}
 
 onMounted(() => {
   setTimeout(() => {
-    const sectionElements = document.querySelectorAll('section');
-    sections.value = Array.from(sectionElements).map(sec => {
-      const hash = sec.id ? `#${sec.id}` : '#';
-      const rawName = sec.id || sec.className;
-      const label = sec.className == 'hero' ? 'Accueil' : rawName.charAt(0).toUpperCase() + rawName.slice(1);
+    const sectionElements = document.querySelectorAll('section')
+    sections.value = Array.from(sectionElements).map((sec) => {
+      const hash = sec.id ? `#${sec.id}` : '#'
+      const rawName = sec.id || sec.className
+      const label = rawName.charAt(0).toUpperCase() + rawName.slice(1)
       return {
         id: rawName,
         href: hash,
-        label: label
-      };
-    });
-  }, 100);
-});
+        label: label,
+      }
+    })
+  }, 100)
+})
 </script>
 
 <style>
-header {
+.site-header {
   position: sticky;
   top: 0;
   left: 0;
@@ -90,8 +99,12 @@ header {
     transition: transform 0.3s;
   }
 
-  .hamburger::before { top: -8px; }
-  .hamburger::after { bottom: -8px; }
+  .hamburger::before {
+    top: -8px;
+  }
+  .hamburger::after {
+    bottom: -8px;
+  }
 
   .menu-toggle.is-active .hamburger {
     background: transparent;

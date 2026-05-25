@@ -14,16 +14,16 @@
 
 <script setup>
 defineProps({
-  link: String
+  link: String,
 })
 </script>
 
 <style>
 .project-card {
   text-align: left;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
-  padding: 1.5rem;
+  padding: var(--space-md);
   background-color: var(--color-background-soft);
   transition: transform 0.3s ease;
 

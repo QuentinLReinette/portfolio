@@ -1,25 +1,29 @@
 <template>
-  <section class="skills" id="Compétences">
+  <section class="skills section-layout" id="Compétences">
     <h2 class="section-title">Compétences</h2>
 
     <div class="skills-grid">
-      <img v-for="skill in skills" :key="skill" class="skill-icon" :title="skill"
-        :src="iconsMap[skill.toLowerCase()]" />
+      <img
+        v-for="skill in skills"
+        :key="skill"
+        class="skill-icon"
+        :title="skill"
+        :src="iconsMap[skill.toLowerCase()]"
+      />
     </div>
   </section>
 </template>
 
 <script setup>
-import contents from '@/assets/contents.json';
+import contents from '@/assets/contents.json'
 
-const skills = contents.skills;
+const skills = contents.skills
 
-let iconsMap = {};
-contents.skills.forEach(skill => {
-  const name = skill.toLowerCase().replace(' ', '');
-  iconsMap[skill.toLowerCase()] = new URL(`../../assets/icons/${name}.svg`, import.meta.url).href;
-});
-
+let iconsMap = {}
+contents.skills.forEach((skill) => {
+  const name = skill.toLowerCase().replace(' ', '')
+  iconsMap[skill.toLowerCase()] = new URL(`../../assets/icons/${name}.svg`, import.meta.url).href
+})
 </script>
 
 <style>
@@ -27,7 +31,7 @@ contents.skills.forEach(skill => {
   .skills-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 2.5rem;
+    gap: var(--space-xl);
     justify-content: center;
     margin: 0 auto;
     max-width: 800px;
