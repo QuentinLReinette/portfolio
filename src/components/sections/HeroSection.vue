@@ -1,5 +1,5 @@
 <template>
-  <section class="hero">
+  <section class="hero section-layout">
     <img :src="profileImage" alt="Photo de profil" />
     <h1>{{ heroContents.title }}</h1>
     <p>{{ heroContents.subtitle }}</p>

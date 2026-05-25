@@ -90,7 +90,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-section {
+.section-layout {
   max-width: 1000px;
   margin: 0 auto;
   padding: var(--section-gap);

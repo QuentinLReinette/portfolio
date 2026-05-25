@@ -1,5 +1,5 @@
 <template>
-  <section class="contact" id="Contact">
+  <section class="contact section-layout" id="Contact">
     <h2>{{ contactContents.title }}</h2>
     <p>{{ contactContents.text }}</p>
 
@@ -71,7 +71,6 @@ async function onSubmit(values) {
 .contact {
   background: var(--color-background-soft);
   border-radius: 12px;
-  padding: var(--section-gap);
   margin-bottom: var(--section-gap);
 
   h2 {

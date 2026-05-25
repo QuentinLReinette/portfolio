@@ -1,5 +1,5 @@
 <template>
-  <section class="projects" id="Projets">
+  <section class="projects section-layout" id="Projets">
     <h2>{{ projectsContents.title }}</h2>
     <div class="projects-grid">
       <ProjectCard
