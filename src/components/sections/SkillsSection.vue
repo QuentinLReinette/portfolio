@@ -63,7 +63,7 @@ function resolveIcon(iconName) {
 }
 
 .section-subtitle {
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
   color: var(--color-ink-muted);
 }
 
@@ -123,7 +123,7 @@ function resolveIcon(iconName) {
 }
 
 .skill-name {
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-ink);
 }

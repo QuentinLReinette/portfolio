@@ -2,15 +2,10 @@
 import { computed } from 'vue'
 import contents from '@/assets/contents.json'
 import profileImage from '@/assets/photo.webp'
+import { isSafeUrl } from '@/utils/url'
 
 const hero = contents.hero
 const profile = contents.profile
-
-function isSafeUrl(url) {
-  if (typeof url !== 'string') return false
-  const trimmed = url.trim()
-  return trimmed.startsWith('https://') || trimmed.startsWith('http://') || trimmed.startsWith('/')
-}
 
 const externalLinks = computed(() => {
   const { github, linkedin, cv } = profile.links || {}
@@ -95,7 +90,7 @@ const externalLinks = computed(() => {
 }
 
 .hero-lead {
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-size: var(--text-body);
   color: var(--color-ink-muted);
   max-width: 60ch;
 }
@@ -145,7 +140,7 @@ const externalLinks = computed(() => {
   }
 
   dd {
-    font-size: 0.95rem;
+    font-size: var(--text-sm);
     font-weight: 500;
     color: var(--color-ink);
   }
@@ -180,7 +175,7 @@ const externalLinks = computed(() => {
 .crosshair {
   position: absolute;
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: var(--text-xs);
   line-height: 1;
   color: var(--color-ink);
   user-select: none;

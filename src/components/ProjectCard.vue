@@ -100,7 +100,7 @@ defineEmits(['select'])
 }
 
 .plate-summary {
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--color-ink-muted);
   margin-bottom: auto;

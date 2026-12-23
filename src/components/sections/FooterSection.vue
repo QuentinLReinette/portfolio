@@ -1,15 +1,10 @@
 <script setup>
 import { computed } from 'vue'
 import contents from '@/assets/contents.json'
+import { isSafeUrl } from '@/utils/url'
 
 const profile = contents.profile
 const currentYear = new Date().getFullYear()
-
-function isSafeUrl(url) {
-  if (typeof url !== 'string') return false
-  const trimmed = url.trim()
-  return trimmed.startsWith('https://') || trimmed.startsWith('http://') || trimmed.startsWith('/')
-}
 
 const externalLinks = computed(() => {
   const { github, linkedin, cv } = profile.links || {}

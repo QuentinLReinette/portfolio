@@ -276,7 +276,7 @@ onUnmounted(() => {
 .drawer-backdrop {
   position: fixed;
   inset: var(--header-height) 0 0 0;
-  background-color: rgba(22, 24, 26, 0.45);
+  background-color: var(--color-backdrop);
   z-index: 40;
 }
 

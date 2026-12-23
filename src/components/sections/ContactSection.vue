@@ -154,6 +154,8 @@ onUnmounted(() => {
         novalidate
         @submit="onSubmit"
       >
+        <p class="form-note mono-label">{{ contact.requiredNote }}</p>
+
         <input
           id=""
           v-model="honeypot"
@@ -173,6 +175,7 @@ onUnmounted(() => {
               id="contact-name"
               type="text"
               autocomplete="name"
+              aria-required="true"
               :maxlength="MAX_NAME_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
               :aria-describedby="errorMessage ? 'contact-name-error' : undefined"
@@ -191,6 +194,7 @@ onUnmounted(() => {
               id="contact-email"
               type="email"
               autocomplete="email"
+              aria-required="true"
               :maxlength="MAX_EMAIL_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
               :aria-describedby="errorMessage ? 'contact-email-error' : undefined"
@@ -213,6 +217,7 @@ onUnmounted(() => {
               v-bind="field"
               id="contact-message"
               rows="5"
+              aria-required="true"
               :maxlength="MAX_MESSAGE_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
               :aria-describedby="
@@ -305,6 +310,10 @@ onUnmounted(() => {
   color: var(--color-ink-muted);
 }
 
+.form-note {
+  color: var(--color-ink-muted);
+}
+
 input,
 textarea {
   width: 100%;
@@ -313,7 +322,7 @@ textarea {
   color: var(--color-ink);
   border: 1px solid var(--color-input-border);
   border-radius: 0;
-  font-size: 1rem;
+  font-size: var(--text-body);
   transition: border-color var(--duration-fast) ease;
 
   &:focus {
@@ -331,14 +340,14 @@ textarea {
 }
 
 .field-error {
-  font-size: 0.875rem;
+  font-size: var(--text-xs);
   color: var(--color-error);
   overflow-wrap: break-word;
 }
 
 .form-banner {
   padding: 0.875rem 1rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   border: 1px solid;
   overflow-wrap: break-word;
 

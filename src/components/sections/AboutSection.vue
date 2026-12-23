@@ -46,7 +46,7 @@ const about = contents.about
 
 .about-paragraph {
   color: var(--color-ink-muted);
-  font-size: 1.03125rem;
+  font-size: var(--text-body);
   line-height: 1.65;
 }
 
@@ -74,7 +74,7 @@ const about = contents.about
 
   dd {
     min-width: 0;
-    font-size: 0.95rem;
+    font-size: var(--text-sm);
     font-weight: 500;
     color: var(--color-ink);
     overflow-wrap: break-word;

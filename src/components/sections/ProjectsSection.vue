@@ -2,15 +2,10 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import contents from '@/assets/contents.json'
 import ProjectCard from '@/components/ProjectCard.vue'
+import { isSafeUrl } from '@/utils/url'
 
 const projects = contents.projects
 const selectedId = ref(null)
-
-function isSafeUrl(url) {
-  if (typeof url !== 'string') return false
-  const trimmed = url.trim()
-  return trimmed.startsWith('https://') || trimmed.startsWith('http://') || trimmed.startsWith('/')
-}
 
 const selectedProject = computed(
   () => (projects.items || []).find((item) => item.id === selectedId.value) || null,
@@ -155,7 +150,7 @@ onUnmounted(() => {
 }
 
 .section-subtitle {
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
   color: var(--color-ink-muted);
 }
 
@@ -275,7 +270,7 @@ onUnmounted(() => {
 
   dd {
     min-width: 0;
-    font-size: 0.95rem;
+    font-size: var(--text-sm);
     color: var(--color-ink);
     overflow-wrap: break-word;
   }

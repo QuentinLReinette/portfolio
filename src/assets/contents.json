@@ -181,6 +181,7 @@
   "contact": {
     "title": "Contact",
     "lead": "Vous recrutez un alternant Fullstack & Mobile à Lyon pour 2 ans dès l'été 2026 ? Envoyez un message directement ci-dessous.",
+    "requiredNote": "Tous les champs sont requis.",
     "fields": {
       "name": "Nom",
       "email": "Email",
