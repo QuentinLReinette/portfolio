@@ -380,7 +380,15 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Default editorial prose with tabular numerals and 68ch max measure."
+        "purpose": "Default editorial prose, hero lead copy, and form inputs with tabular numerals and 68ch max measure."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Section subtitles, project summaries, skill names, key-fact values, and form status banners."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Inline field validation errors and registration crosshair marks."
       },
       "mono-label": {
         "displayName": "Mono Label",
@@ -410,6 +418,10 @@
       }
     ],
     "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
       {
         "name": "sm",
         "value": "640px"
@@ -544,6 +556,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "9a7670d034c4f8c9e862bba604ce7a0279312de99613c6890ec688d07d052b37"
+    "digest": "9ca35e8c88ace4f2f7d2cb7e206dc9a8b58f8699622f6747f7361504867f06d0"
   }
 }

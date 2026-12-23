@@ -51,6 +51,16 @@ typography:
     fontWeight: 400
     lineHeight: 1.55
     fontFeature: 'tnum'
+  body-sm:
+    fontFamily: "'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: '0.9375rem'
+    fontWeight: 400
+    lineHeight: 1.5
+  caption:
+    fontFamily: "'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: '0.875rem'
+    fontWeight: 400
+    lineHeight: 1.45
   mono-label:
     fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: '0.72rem'
@@ -165,7 +175,7 @@ An achromatic drafting palette of graphite ink on uncoated stock, paired with a 
 
 ### Neutral (Light Plate)
 
-- **Uncoated Stock** (`#f5f4f6`): Primary page canvas (`--color-bg`) and form input fill, subtly drifted across the viewport via a fixed radial gradient from **Warm Stock Edge** (`#faf6f5`) at top-left to **Cool Stock Edge** (`#eef3ef`) at bottom-right.
+- **Uncoated Stock** (`#f5f4f6`): Primary page canvas (`--color-bg`) and form input fill, subtly drifted across the viewport via a radial gradient from **Warm Stock Edge** (`#faf6f5`) at top-left to **Cool Stock Edge** (`#eef3ef`) at bottom-right.
 - **Plate Surface** (`#ffffff`): Elevated flat surfaces including the portrait frame mat, selected project plate, expanded project dossier, skill items, facts table, and contact form container.
 - **Recessed Stock** (`#efeff1`): Subtle inset fill for technology stack chips inside an expanded project dossier.
 - **Graphite Ink** (`#16181a`): Primary body text, headings, primary button fill, active navigation underline, `:focus-visible` outline (`--color-hairline-strong`), and registration crosshairs.
@@ -196,7 +206,9 @@ An achromatic drafting palette of graphite ink on uncoated stock, paired with a 
 - **Display** (`h1`, 400 weight, `clamp(2.5rem, 5.2vw, 4.75rem)`, line-height `0.99`, tracking `-0.025em`, `text-wrap: balance`): Hero headline only; light regular weight at large scale keeps the opening plate crisp rather than heavy.
 - **Headline** (`h2`, 500 weight, `clamp(1.65rem, 2.6vw, 2.25rem)`, line-height `1.12`, tracking `-0.02em`): Primary section headings (`Projets`, `Compétences`, `À propos`, `Contact`).
 - **Title** (`h3`, 600 weight, `1.25rem`, line-height `1.25`, tracking `-0.01em`): Project plate titles and expanded dossier headers.
-- **Body** (`body`, 400 weight, `1.0625rem`, line-height `1.55`, max measure `68ch`, `text-wrap: pretty`): Default editorial prose; secondary descriptions step down to `0.9375rem`–`0.95rem`.
+- **Body** (`body`, 400 weight, `1.0625rem` / `--text-body`, line-height `1.55`, max measure `68ch`, `text-wrap: pretty`): Default editorial prose, hero lead copy, and form inputs.
+- **Body Small** (`--text-sm`, 400 weight, `0.9375rem`, line-height `1.5`): Section subtitles, project summaries, skill labels, metadata values, and inline form status banners.
+- **Caption** (`--text-xs`, 400 weight, `0.875rem`, line-height `1.45`): Inline field validation messages and registration crosshair marks.
 - **Mono Label** (`.mono-label`, 500 weight, `0.72rem`, line-height `1.3`, tracking `0.13em`, uppercase): Navigation links, availability seal, project indices, architecture layer keys, form labels, and stack chips.
 - **Mono Control** (`.btn-primary` / `.btn-secondary`, 500 weight, `0.75rem`, line-height `1.3`, tracking `0.12em`, uppercase): Button labels and primary actions.
 
@@ -206,6 +218,7 @@ A single-column stacked plate flow bounded by `.plate-container` (`max-width: 13
 
 - **Spacing Scale:** Built on 7 custom properties from `--space-2xs` (`0.25rem`) through `--space-2xl` (`4.5rem`). Major sections (`Skills`, `About`, `Contact`) use `--space-2xl` (`4.5rem`) vertical rhythm; `Projects` uses `--space-xl` (`3rem`); `Hero` uses fluid `clamp(2rem, 4vw, 3.25rem)` so the 4-column project strip anchors cleanly near the first viewport fold.
 - **Breakpoints:**
+  - `480px`: Definition rows (`.arch-row`, `.fact-row`) transition from stacked single-column to 2-column label/value rows.
   - `640px`: Hero metadata expands to 3 columns; project strip expands to 2 columns.
   - `900px`: Desktop navigation replaces the mobile drawer; Skills becomes 3 columns; About (`1.15fr 1fr`) and Contact (`0.9fr 1.1fr`) split into 2-column grids with `4rem` gap.
   - `960px`: Hero adopts its asymmetric 2-column grid (`minmax(0, 1.45fr) minmax(300px, 380px)` with `3rem` gap).
