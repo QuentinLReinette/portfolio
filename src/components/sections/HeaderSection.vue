@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import contents from '@/assets/contents.json'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 
@@ -34,8 +34,19 @@ function handleKeydown(event) {
   }
 }
 
+function handleResize() {
+  if (window.innerWidth >= 900 && isMenuOpen.value) {
+    closeMenu(false)
+  }
+}
+
+watch(isMenuOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
+  window.addEventListener('resize', handleResize)
 
   const sectionElements = navItems.map((item) => document.getElementById(item.id)).filter(Boolean)
 
@@ -58,6 +69,8 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener('resize', handleResize)
+  document.body.style.overflow = ''
   if (observer) {
     observer.disconnect()
     observer = null
@@ -148,6 +161,9 @@ onUnmounted(() => {
 }
 
 .brand {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-ink);
   text-decoration: none;
   white-space: nowrap;

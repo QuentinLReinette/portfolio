@@ -6,7 +6,11 @@ const theme = ref('light')
 function toggleTheme() {
   theme.value = theme.value === 'dark' ? 'light' : 'dark'
   document.documentElement.setAttribute('data-theme', theme.value)
-  localStorage.setItem('theme', theme.value)
+  try {
+    localStorage.setItem('theme', theme.value)
+  } catch {
+    // Ignore storage errors in private browsing or restricted contexts
+  }
 }
 
 onMounted(() => {

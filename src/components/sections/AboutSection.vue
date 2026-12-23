@@ -58,8 +58,8 @@ const about = contents.about
 
 .fact-row {
   display: grid;
-  grid-template-columns: 115px 1fr;
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--color-hairline);
 
@@ -73,9 +73,18 @@ const about = contents.about
   }
 
   dd {
+    min-width: 0;
     font-size: 0.95rem;
     font-weight: 500;
     color: var(--color-ink);
+    overflow-wrap: break-word;
+  }
+}
+
+@media (min-width: 480px) {
+  .fact-row {
+    grid-template-columns: 115px 1fr;
+    gap: 1rem;
   }
 }
 

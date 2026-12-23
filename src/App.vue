@@ -9,9 +9,11 @@ import FooterSection from '@/components/sections/FooterSection.vue'
 </script>
 
 <template>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
   <HeaderSection />
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <HeroSection />
     <ProjectsSection />
     <SkillsSection />

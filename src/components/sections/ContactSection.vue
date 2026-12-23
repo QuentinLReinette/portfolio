@@ -1,27 +1,73 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onUnmounted } from 'vue'
 import { Field, Form } from 'vee-validate'
 import * as yup from 'yup'
 import contents from '@/assets/contents.json'
+
+const MAX_NAME_LENGTH = 100
+const MAX_EMAIL_LENGTH = 254
+const MIN_MESSAGE_LENGTH = 10
+const MAX_MESSAGE_LENGTH = 2000
+const REQUEST_TIMEOUT_MS = 15000
 
 const contact = contents.contact
 const formRef = ref(null)
 const isSubmitting = ref(false)
 const submitStatus = ref('idle')
 const submitMessage = ref('')
+const messageLength = ref(0)
+const honeypot = ref('')
+
+let activeController = null
+let activeTimeout = null
 
 const schema = yup.object({
-  name: yup.string().trim().required('Le nom est requis'),
+  name: yup
+    .string()
+    .trim()
+    .max(MAX_NAME_LENGTH, `Le nom ne peut pas dépasser ${MAX_NAME_LENGTH} caractères`)
+    .required('Le nom est requis'),
   email: yup
     .string()
     .trim()
+    .max(MAX_EMAIL_LENGTH, `L'email ne peut pas dépasser ${MAX_EMAIL_LENGTH} caractères`)
     .email('Veuillez saisir une adresse email valide')
     .required("L'email est requis"),
-  message: yup.string().trim().required('Le message est requis'),
+  message: yup
+    .string()
+    .trim()
+    .min(MIN_MESSAGE_LENGTH, `Le message doit contenir au moins ${MIN_MESSAGE_LENGTH} caractères`)
+    .max(MAX_MESSAGE_LENGTH, `Le message ne peut pas dépasser ${MAX_MESSAGE_LENGTH} caractères`)
+    .required('Le message est requis'),
 })
+
+function clearPendingRequest() {
+  if (activeTimeout) {
+    clearTimeout(activeTimeout)
+    activeTimeout = null
+  }
+  if (activeController) {
+    activeController.abort()
+    activeController = null
+  }
+}
 
 async function onSubmit(values) {
   if (isSubmitting.value) return
+
+  if (honeypot.value.trim() !== '') {
+    submitStatus.value = 'success'
+    submitMessage.value = contact.success
+    formRef.value?.resetForm()
+    messageLength.value = 0
+    return
+  }
+
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    submitStatus.value = 'error'
+    submitMessage.value = contact.errorOffline
+    return
+  }
 
   const endpoint = import.meta.env.VITE_FORMSPREE_URL
   if (!endpoint || endpoint.includes('[')) {
@@ -35,9 +81,14 @@ async function onSubmit(values) {
   submitMessage.value = ''
 
   const formData = new FormData()
-  formData.append('name', values.name)
-  formData.append('email', values.email)
-  formData.append('message', values.message)
+  formData.append('name', values.name.trim())
+  formData.append('email', values.email.trim())
+  formData.append('message', values.message.trim())
+
+  activeController = new AbortController()
+  activeTimeout = setTimeout(() => {
+    activeController?.abort()
+  }, REQUEST_TIMEOUT_MS)
 
   try {
     const response = await fetch(endpoint, {
@@ -46,23 +97,46 @@ async function onSubmit(values) {
       headers: {
         Accept: 'application/json',
       },
+      signal: activeController.signal,
     })
 
     if (response.ok) {
       submitStatus.value = 'success'
       submitMessage.value = contact.success
       formRef.value?.resetForm()
+      messageLength.value = 0
+    } else if (response.status === 429) {
+      submitStatus.value = 'error'
+      submitMessage.value = contact.errorRateLimit
+    } else if (response.status === 400 || response.status === 422) {
+      submitStatus.value = 'error'
+      submitMessage.value = contact.errorValidation
     } else {
       submitStatus.value = 'error'
       submitMessage.value = contact.errorGeneric
     }
-  } catch {
+  } catch (error) {
     submitStatus.value = 'error'
-    submitMessage.value = contact.errorGeneric
+    if (error?.name === 'AbortError') {
+      submitMessage.value = contact.errorTimeout
+    } else if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      submitMessage.value = contact.errorOffline
+    } else {
+      submitMessage.value = contact.errorGeneric
+    }
   } finally {
+    if (activeTimeout) {
+      clearTimeout(activeTimeout)
+      activeTimeout = null
+    }
+    activeController = null
     isSubmitting.value = false
   }
 }
+
+onUnmounted(() => {
+  clearPendingRequest()
+})
 </script>
 
 <template>
@@ -80,6 +154,17 @@ async function onSubmit(values) {
         novalidate
         @submit="onSubmit"
       >
+        <input
+          id=""
+          v-model="honeypot"
+          type="text"
+          name="_gotcha"
+          class="sr-only"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
         <div class="field-group">
           <label for="contact-name" class="mono-label">{{ contact.fields.name }}</label>
           <Field v-slot="{ field, errorMessage }" name="name">
@@ -88,6 +173,7 @@ async function onSubmit(values) {
               id="contact-name"
               type="text"
               autocomplete="name"
+              :maxlength="MAX_NAME_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
               :aria-describedby="errorMessage ? 'contact-name-error' : undefined"
             />
@@ -105,6 +191,7 @@ async function onSubmit(values) {
               id="contact-email"
               type="email"
               autocomplete="email"
+              :maxlength="MAX_EMAIL_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
               :aria-describedby="errorMessage ? 'contact-email-error' : undefined"
             />
@@ -115,14 +202,25 @@ async function onSubmit(values) {
         </div>
 
         <div class="field-group">
-          <label for="contact-message" class="mono-label">{{ contact.fields.message }}</label>
+          <div class="label-row">
+            <label for="contact-message" class="mono-label">{{ contact.fields.message }}</label>
+            <span id="contact-message-count" class="mono-label char-count" aria-live="off">
+              {{ messageLength }} / {{ MAX_MESSAGE_LENGTH }}
+            </span>
+          </div>
           <Field v-slot="{ field, errorMessage }" name="message">
             <textarea
               v-bind="field"
               id="contact-message"
               rows="5"
+              :maxlength="MAX_MESSAGE_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
-              :aria-describedby="errorMessage ? 'contact-message-error' : undefined"
+              :aria-describedby="
+                errorMessage
+                  ? 'contact-message-count contact-message-error'
+                  : 'contact-message-count'
+              "
+              @input="messageLength = $event.target.value.length"
             ></textarea>
             <span v-if="errorMessage" id="contact-message-error" class="field-error" role="alert">
               {{ errorMessage }}
@@ -169,6 +267,7 @@ async function onSubmit(values) {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
 }
 
 .contact-lead {
@@ -179,6 +278,7 @@ async function onSubmit(values) {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-width: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
   background-color: var(--color-surface);
   border: 1px solid var(--color-hairline);
@@ -192,6 +292,17 @@ async function onSubmit(values) {
   label {
     color: var(--color-ink);
   }
+}
+
+.label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.char-count {
+  color: var(--color-ink-muted);
 }
 
 input,
@@ -222,12 +333,14 @@ textarea {
 .field-error {
   font-size: 0.875rem;
   color: var(--color-error);
+  overflow-wrap: break-word;
 }
 
 .form-banner {
   padding: 0.875rem 1rem;
   font-size: 0.9375rem;
   border: 1px solid;
+  overflow-wrap: break-word;
 
   &.is-success {
     color: var(--color-success);

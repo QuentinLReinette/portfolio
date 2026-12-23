@@ -190,6 +190,10 @@
     "submitting": "Envoi en cours...",
     "success": "Message envoyé avec succès. Je vous répondrai rapidement.",
     "errorGeneric": "Impossible d'envoyer le message pour le moment. Vos champs ont été conservés - vous pouvez réessayer.",
+    "errorOffline": "Aucune connexion Internet détectée. Vérifiez votre réseau puis réessayez ; vos champs sont conservés.",
+    "errorTimeout": "Le serveur met trop de temps à répondre. Vos champs sont conservés - vous pouvez réessayer.",
+    "errorRateLimit": "Trop de tentatives en peu de temps. Patientez quelques instants avant de réessayer.",
+    "errorValidation": "Le serveur a refusé les données saisies. Vérifiez votre adresse email et votre message.",
     "errorConfig": "Le service d'envoi n'est pas configuré sur cet environnement."
   }
 }

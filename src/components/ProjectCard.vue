@@ -46,6 +46,7 @@ defineEmits(['select'])
 .project-plate {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   border-bottom: 1px solid var(--color-hairline);
   transition: background-color var(--duration-fast) ease;
 
@@ -95,6 +96,7 @@ defineEmits(['select'])
 
 .plate-title {
   color: var(--color-ink);
+  overflow-wrap: break-word;
 }
 
 .plate-summary {
@@ -102,6 +104,7 @@ defineEmits(['select'])
   line-height: 1.5;
   color: var(--color-ink-muted);
   margin-bottom: auto;
+  overflow-wrap: break-word;
 }
 
 .plate-footer {
@@ -114,6 +117,8 @@ defineEmits(['select'])
 }
 
 .plate-stack {
+  min-width: 0;
+  overflow-wrap: break-word;
   color: var(--color-ink-muted);
 }
 

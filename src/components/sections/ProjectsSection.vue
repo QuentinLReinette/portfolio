@@ -1,18 +1,50 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import contents from '@/assets/contents.json'
 import ProjectCard from '@/components/ProjectCard.vue'
 
 const projects = contents.projects
 const selectedId = ref(null)
 
+function isSafeUrl(url) {
+  if (typeof url !== 'string') return false
+  const trimmed = url.trim()
+  return trimmed.startsWith('https://') || trimmed.startsWith('http://') || trimmed.startsWith('/')
+}
+
 const selectedProject = computed(
-  () => projects.items.find((item) => item.id === selectedId.value) || null,
+  () => (projects.items || []).find((item) => item.id === selectedId.value) || null,
+)
+
+const safeRepoUrl = computed(() =>
+  selectedProject.value && isSafeUrl(selectedProject.value.repoUrl)
+    ? selectedProject.value.repoUrl.trim()
+    : '',
+)
+
+const safeDemoUrl = computed(() =>
+  selectedProject.value && isSafeUrl(selectedProject.value.demoUrl)
+    ? selectedProject.value.demoUrl.trim()
+    : '',
 )
 
 function handleSelect(id) {
   selectedId.value = selectedId.value === id ? null : id
 }
+
+function handleKeydown(event) {
+  if (event.key === 'Escape' && selectedId.value) {
+    selectedId.value = null
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+})
 </script>
 
 <template>
@@ -23,7 +55,7 @@ function handleSelect(id) {
         <p class="section-subtitle">{{ projects.subtitle }}</p>
       </div>
 
-      <div class="projects-strip">
+      <div v-if="projects.items?.length" class="projects-strip">
         <ProjectCard
           v-for="project in projects.items"
           :key="project.id"
@@ -32,6 +64,7 @@ function handleSelect(id) {
           @select="handleSelect"
         />
       </div>
+      <p v-else class="projects-empty">Aucun projet publié pour le moment.</p>
 
       <div
         v-if="selectedProject"
@@ -64,10 +97,10 @@ function handleSelect(id) {
               </li>
             </ul>
 
-            <div v-if="selectedProject.repoUrl || selectedProject.demoUrl" class="dossier-links">
+            <div v-if="safeRepoUrl || safeDemoUrl" class="dossier-links">
               <a
-                v-if="selectedProject.repoUrl"
-                :href="selectedProject.repoUrl"
+                v-if="safeRepoUrl"
+                :href="safeRepoUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-primary"
@@ -75,8 +108,8 @@ function handleSelect(id) {
                 Code source ↗
               </a>
               <a
-                v-if="selectedProject.demoUrl"
-                :href="selectedProject.demoUrl"
+                v-if="safeDemoUrl"
+                :href="safeDemoUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-secondary"
@@ -166,10 +199,17 @@ function handleSelect(id) {
   padding-top: 1.5rem;
 }
 
+.projects-empty {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--color-hairline);
+  color: var(--color-ink-muted);
+}
+
 .dossier-col {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  min-width: 0;
 
   h4 {
     color: var(--color-ink-muted);
@@ -177,6 +217,7 @@ function handleSelect(id) {
 
   p {
     color: var(--color-ink);
+    overflow-wrap: break-word;
   }
 }
 
@@ -213,8 +254,8 @@ function handleSelect(id) {
 
 .arch-row {
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
   padding-block: 0.75rem;
   border-bottom: 1px solid var(--color-hairline);
 
@@ -233,8 +274,17 @@ function handleSelect(id) {
   }
 
   dd {
+    min-width: 0;
     font-size: 0.95rem;
     color: var(--color-ink);
+    overflow-wrap: break-word;
+  }
+}
+
+@media (min-width: 480px) {
+  .arch-row {
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
   }
 }
 

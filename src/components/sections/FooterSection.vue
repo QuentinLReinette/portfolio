@@ -5,12 +5,18 @@ import contents from '@/assets/contents.json'
 const profile = contents.profile
 const currentYear = new Date().getFullYear()
 
+function isSafeUrl(url) {
+  if (typeof url !== 'string') return false
+  const trimmed = url.trim()
+  return trimmed.startsWith('https://') || trimmed.startsWith('http://') || trimmed.startsWith('/')
+}
+
 const externalLinks = computed(() => {
   const { github, linkedin, cv } = profile.links || {}
   return [
-    github ? { label: 'GitHub', href: github } : null,
-    linkedin ? { label: 'LinkedIn', href: linkedin } : null,
-    cv ? { label: 'CV (PDF)', href: cv } : null,
+    isSafeUrl(github) ? { label: 'GitHub', href: github.trim() } : null,
+    isSafeUrl(linkedin) ? { label: 'LinkedIn', href: linkedin.trim() } : null,
+    isSafeUrl(cv) ? { label: 'CV (PDF)', href: cv.trim() } : null,
   ].filter(Boolean)
 })
 </script>

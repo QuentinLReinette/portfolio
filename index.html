@@ -17,7 +17,12 @@
     />
     <script>
       ;(function () {
-        const savedTheme = localStorage.getItem('theme')
+        let savedTheme = null
+        try {
+          savedTheme = localStorage.getItem('theme')
+        } catch {
+          savedTheme = null
+        }
         const theme =
           savedTheme ||
           (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
