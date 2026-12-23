@@ -1,31 +1,88 @@
-<template>
-  <section class="about section-layout" id="À propos">
-    <h2>{{ aboutContents.title }}</h2>
-    <p>{{ aboutContents.text }}</p>
-  </section>
-</template>
-
 <script setup>
 import contents from '@/assets/contents.json'
 
-const aboutContents = contents.about
+const about = contents.about
 </script>
 
-<style>
-.about {
+<template>
+  <section id="a-propos" class="about-section">
+    <div class="plate-container about-grid">
+      <div class="about-narrative">
+        <h2>{{ about.title }}</h2>
+        <p v-for="paragraph in about.paragraphs" :key="paragraph" class="about-paragraph">
+          {{ paragraph }}
+        </p>
+      </div>
+
+      <dl class="facts-table">
+        <div v-for="fact in about.facts" :key="fact.label" class="fact-row">
+          <dt class="mono-label">{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.about-section {
+  border-bottom: 1px solid var(--color-hairline);
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.about-narrative {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 1.125rem;
+}
 
-  p {
-    width: 100%;
-    text-align: left;
+.about-paragraph {
+  color: var(--color-ink-muted);
+  font-size: 1.03125rem;
+  line-height: 1.65;
+}
+
+.facts-table {
+  border-top: 1px solid var(--color-hairline-strong);
+  border-bottom: 1px solid var(--color-hairline);
+  background-color: var(--color-surface);
+}
+
+.fact-row {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-hairline);
+
+  &:last-child {
+    border-bottom: 0;
   }
 
-  @media (min-width: 768px) {
-    p {
-      width: 80%;
-    }
+  dt {
+    color: var(--color-ink-muted);
+    padding-top: 0.15rem;
+  }
+
+  dd {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+}
+
+@media (min-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 4rem;
   }
 }
 </style>

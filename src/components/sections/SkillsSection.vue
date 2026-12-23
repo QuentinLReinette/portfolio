@@ -1,60 +1,151 @@
-<template>
-  <section class="skills section-layout" id="Compétences">
-    <h2 class="section-title">Compétences</h2>
-
-    <div class="skills-grid">
-      <img
-        v-for="skill in skills"
-        :key="skill"
-        class="skill-icon"
-        :title="skill"
-        :src="iconsMap[skill.toLowerCase()]"
-        :alt="skill"
-        width="60"
-        height="60"
-      />
-    </div>
-  </section>
-</template>
-
 <script setup>
 import contents from '@/assets/contents.json'
 
 const skills = contents.skills
 
-let iconsMap = {}
-contents.skills.forEach((skill) => {
-  const name = skill.toLowerCase().replace(' ', '')
-  iconsMap[skill.toLowerCase()] = new URL(`../../assets/icons/${name}.svg`, import.meta.url).href
+const iconModules = import.meta.glob('../../assets/icons/*.svg', {
+  eager: true,
+  import: 'default',
 })
+
+function resolveIcon(iconName) {
+  if (!iconName) return ''
+  return iconModules[`../../assets/icons/${iconName}.svg`] || ''
+}
 </script>
 
-<style>
-.skills {
-  .skills-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xl);
-    justify-content: center;
-    margin: 0 auto;
-    max-width: 800px;
+<template>
+  <section id="competences" class="skills-section">
+    <div class="plate-container">
+      <div class="section-header">
+        <h2>{{ skills.title }}</h2>
+        <p class="section-subtitle">{{ skills.subtitle }}</p>
+      </div>
+
+      <div class="skills-columns">
+        <div v-for="group in skills.groups" :key="group.name" class="skill-group">
+          <h3 class="group-title mono-label">{{ group.name }}</h3>
+          <ul class="skill-list">
+            <li v-for="item in group.items" :key="item.label" class="skill-item">
+              <img
+                v-if="resolveIcon(item.icon)"
+                :src="resolveIcon(item.icon)"
+                alt=""
+                aria-hidden="true"
+                width="20"
+                height="20"
+                class="skill-icon"
+              />
+              <span v-else class="skill-mark mono-label" aria-hidden="true">+</span>
+              <span class="skill-name">{{ item.label }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.skills-section {
+  border-bottom: 1px solid var(--color-hairline);
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: var(--space-lg);
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.skills-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.skill-group {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-hairline);
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+.group-title {
+  color: var(--color-ink-muted);
+  margin-bottom: 1rem;
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  list-style: none;
+  padding: 0;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+}
+
+.skill-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.skill-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--color-ink-muted);
+  flex-shrink: 0;
+}
+
+.skill-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+@media (min-width: 900px) {
+  .skills-columns {
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  @media (min-width: 768px) {
-    .skills-grid {
-      display: grid;
-      grid-template-rows: repeat(2, auto);
-      grid-auto-flow: column;
+  .skill-group {
+    padding: 1.75rem 2rem 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-hairline);
+
+    &:first-child {
+      padding-left: 0;
     }
-  }
 
-  .skill-icon {
-    transition: transform 0.3s ease;
-  }
-
-  .skill-icon:hover {
-    transform: scale(1.2);
-    cursor: pointer;
+    &:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
   }
 }
 </style>
