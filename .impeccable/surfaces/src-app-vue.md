@@ -1,11 +1,11 @@
 ---
 version: 1
-slug: "src-app-vue"
-primary_target: "src/App.vue"
-related_targets: ["index.html","src/assets/contents.json"]
+slug: 'src-app-vue'
+primary_target: 'src/App.vue'
+related_targets: ['index.html', 'src/assets/contents.json']
 ---
 
-# Surface Brief — Portfolio (`src/App.vue`)
+# Surface Brief - Portfolio (`src/App.vue`)
 
 - **Scope:** Full single-page redesign of Quentin Lucien-Reinette's personal portfolio (`index.html`, `src/App.vue`, `src/assets/*`, `src/components/*`).
 - **Mode:** `Experience` (artifact-led portfolio; work and clarity lead, chrome recedes).
@@ -24,9 +24,9 @@ related_targets: ["index.html","src/assets/contents.json"]
 
 ## Direction contract
 
-- **THESIS:** Quentin's portfolio is an engineered technical plate — hairline-ruled, crosshair-registered, and immediately scannable — refusing the centered-avatar `create-vue` starter template and glowing dark-mode developer clichés.
+- **THESIS:** Quentin's portfolio is an engineered technical plate - hairline-ruled, crosshair-registered, and immediately scannable - refusing the centered-avatar `create-vue` starter template and glowing dark-mode developer clichés.
 - **OWN-WORLD:** Uncoated near-white stock (`#F5F4F6` with subtle warm/cool edge drift) paired with a matched deep-ink dark plate (`#141618`), `#16181A` ink, `#C9C7C4` 1px hairlines, `#DCDDF3` periwinkle availability seal, 8px dot-matrix voids, `+` corner registration crosshairs around untinted portrait photography (no corner bubble), 0-radius ink-filled primary and 1px outlined secondary rectangular controls, and `Archivo` + `JetBrains Mono` typography.
-- **STORY:** A Lyon recruiter immediately reads 2-year Fullstack & Mobile alternance availability and Quentin's Linux-to-production-app breadth, expands *Le Geai éditions* and the 3 companion projects to verify architecture and stack, and contacts Quentin through a hardened French Formspree flow or external links.
+- **STORY:** A Lyon recruiter immediately reads 2-year Fullstack & Mobile alternance availability and Quentin's Linux-to-production-app breadth, expands _Le Geai éditions_ and the 3 companion projects to verify architecture and stack, and contacts Quentin through a hardened French Formspree flow or external links.
 - **FIRST VIEWPORT:** 72px sticky mono navigation bar with Lyon 2-year alternance seal; asymmetric Hero pairing oversized grotesque headline, concise summary, primary `Me contacter` + secondary `Déplier les projets` + external link slots on the left with Quentin's crosshair-registered untinted portrait on the right; 4-column hairline-divided project strip anchored at the bottom edge of the first viewport (matching `.impeccable/mocks/decision/challenger-plate.html` minus the portrait corner stamp).
 - **FORM:** Registered plate (`design-annual-s-plate-section`, winning challenger from re-roll round 2, code-led build path); `seed:b9e18f98eeae76c5`.
 - **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
