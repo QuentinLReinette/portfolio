@@ -13,13 +13,13 @@ web
 
 ## Product Purpose
 
-A personal software developer portfolio for Quentin Lucien-Reinette (Bachelor Informatique at Lyon Ynov Campus) to present his profile, technical skills, and completed projects so hiring teams can assess fit and reach out about a 2-year Fullstack & Mobile alternance.
+A personal software developer portfolio for Quentin Lucien-Reinette (3rd year Bachelor Développement at Lyon Ynov Campus, currently in a 1-year alternance at Lyon Ynov Campus) to present his profile, development skills, and completed projects so hiring teams can assess fit and reach out about a 2-year Fullstack & Mobile developer alternance starting September 2027.
 
-Success means a recruiter or hiring manager understands Quentin's end-to-end capabilities within a single visit and sends an interview or contact inquiry through the site.
+Success means a recruiter or hiring manager understands Quentin's software development capabilities within a single visit and sends an interview or contact inquiry through the site.
 
 ## Positioning
 
-Full-spectrum builder: comfortable across the stack from Linux/Docker homelab administration on Raspberry Pi up to end-to-end fullstack web and mobile applications, backed by real production internship experience (Le Geai éditions) and adaptability (European volunteering, fluent English).
+Software developer first (Fullstack & Mobile), backed by practical systems literacy (Proxmox home server on a small PC, Linux, Docker), real professional experience (current 1-year alternance at Lyon Ynov Campus building web projects with React, Supabase, and Turso plus mentoring students, and a prior Fullstack internship at Le Geai éditions), and international adaptability (European volunteering, fluent English). DevOps/infra skills support his developer profile rather than positioning him for an ops-only role.
 
 ## Operating Context
 
@@ -36,10 +36,10 @@ Full-spectrum builder: comfortable across the stack from Linux/Docker homelab ad
   - Validated contact form (`vee-validate` + `yup`) submitting to Formspree.
   - Static build deployed to GitHub Pages via GitHub Actions.
 - **Content & copy state:**
-  - Confirmed target is a **2-year alternance** (Fullstack & Mobile); `src/assets/contents.json` currently still states "une alternance d'un an" and needs updating during content/UI work.
-  - Alternance rhythm currently listed in repo copy: 2 weeks in company / 1 week in training, starting Summer 2026 (`src/assets/contents.json`).
+  - Confirmed target is a **2-year software development alternance** (Fullstack & Mobile), starting **September 2027** (rhythm: 2 weeks in company / 1 week in training).
+  - Currently in **3rd year of Bachelor Développement** at Lyon Ynov Campus and currently in a **1-year alternance** at Lyon Ynov Campus (web projects with React, Supabase, Turso + student mentorship).
 - **Pending / undecided:**
-  - Exact URLs for GitHub repositories, LinkedIn profile, downloadable CV PDF, and live project demos are planned by the user but not yet in the repository.
+  - Exact URLs for GitHub repositories, LinkedIn profile, downloadable CV PDF, direct email, and live project demos are planned by the user but not yet in the repository.
 
 ## Brand Commitments
 
@@ -51,14 +51,13 @@ Full-spectrum builder: comfortable across the stack from Linux/Docker homelab ad
 
 - **Profile photo:** `src/assets/photo.webp`
 - **Bio & structured copy:** `src/assets/contents.json`
-- **6 documented projects (text descriptions in `src/assets/contents.json`):**
-  1. Application mobile (React Native + Supabase, 3 dynamic screens, auth & DB)
-  2. Forum Fullstack (Go, JavaScript, SQLite, REST API, auth)
-  3. Homelab et Administration Système (Raspberry Pi, Linux, Docker, Samba)
-  4. Développement de Jeu Vidéo (Unreal Engine Blueprints, Git team project)
-  5. Développeur Fullstack chez Le Geai éditions (internship: Angular front-end + Laravel back-end showcase site)
-  6. Portfolio Personnel (Vue.js)
-- **12 skill icons (`src/assets/icons/`):** Go, JavaScript, Python, PHP, Vue.js, React, Java, SQL, Flutter, Linux, Docker, C Sharp.
+- **5 documented entries (in `src/assets/contents.json`):**
+  1. Lyon Ynov Campus (current 1-year alternance: internal web projects with React, Supabase, Turso + student technical mentorship)
+  2. Le Geai éditions (internship: Angular front-end + Laravel back-end showcase site)
+  3. Forum Fullstack (Go, JavaScript, SQLite, REST API, auth)
+  4. Application mobile (React Native + Supabase, 3 dynamic screens, auth & DB)
+  5. Homelab Proxmox (Proxmox VE hypervisor on a small dedicated PC, Linux VMs, Docker containers, Samba)
+- **14 skill icons (`src/assets/icons/`):** Angular, Vue.js, React, JavaScript, Go, PHP, SQL, Supabase, Linux, Docker, Python, Java, C Sharp, Flutter.
 - **Absences (do not fabricate):** No testimonials, metrics/benchmarks, project screenshots, live demo URLs, GitHub repo URLs, LinkedIn URL, or CV PDF file are in the repo yet. Do not invent links, quotes, or dates.
 
 ## Product Principles

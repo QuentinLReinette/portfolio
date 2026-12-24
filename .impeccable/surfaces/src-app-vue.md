@@ -9,12 +9,12 @@ related_targets: ['index.html', 'src/assets/contents.json']
 
 - **Scope:** Full single-page redesign of Quentin Lucien-Reinette's personal portfolio (`index.html`, `src/App.vue`, `src/assets/*`, `src/components/*`).
 - **Mode:** `Experience` (artifact-led portfolio; work and clarity lead, chrome recedes).
-- **Audience & Job:** French tech recruiters and engineering leads in/around Lyon evaluating Quentin for a 2-year Fullstack & Mobile alternance (2 weeks company / 1 week training, starting Summer 2026) and initiating contact.
+- **Audience & Job:** French tech recruiters and engineering leads in/around Lyon evaluating Quentin (3rd year Bachelor Développement, currently in a 1-year alternance at Lyon Ynov Campus) for a 2-year Fullstack & Mobile developer alternance (2 weeks company / 1 week training, starting September 2027) and initiating contact.
 - **Proof & Content:**
   - Untinted portrait (`src/assets/photo.webp`), **without** any circular details bubble/stamp overlapping the photo corner.
-  - 4 kept projects in `src/assets/contents.json` led by **Le Geai éditions** (production internship: Angular + Laravel), followed by **Forum Fullstack** (Go, JavaScript, SQLite), **Application mobile** (React Native, Supabase), and **Homelab Linux** (Raspberry Pi, Docker, Samba). Drop outdated Unreal Engine and self-referential Portfolio cards.
-  - Correct bio copy from `"une alternance d'un an"` to `"une alternance de 2 ans"`.
-  - Group labeled skills into 3 domains (`Front-end & Mobile`, `Back-end & Données`, `Système & DevOps`) aligned with actual project stacks.
+  - 5 entries in `src/assets/contents.json` arranged as 2 featured professional experiences (**Lyon Ynov Campus** current 1-year alternance: React, Supabase, Turso + student mentorship; **Le Geai éditions** production internship: Angular + Laravel) above 3 technical projects (**Forum Fullstack** Go/JS/SQLite, **Application mobile** React Native/Supabase, and **Homelab Proxmox** Proxmox VE on a small PC, Linux, Docker, Samba).
+  - Positioning leads with software development (Fullstack & Mobile), with Linux/Docker/Proxmox as a supporting systems foundation.
+  - Group labeled skills into 3 domains (`Front-end & Mobile`, `Back-end & Données`, `Environnement & Déploiement`) aligned with actual project stacks, plus a lower-weight academic strip.
   - Expandable project details (inline or drawer) for architecture layers, role, stack, and optional links.
 - **Preserved Constraints & Anti-goals:**
   - French-only (`lang="fr"`), Formspree contact form (hardened with inline `role="status"`/`role="alert"`, submitting state, French Yup validation, missing-URL guard), zero-flash light/dark theme toggle + `localStorage`, GitHub Pages static build (`base: '/'`), Cloudflare Web Analytics.
