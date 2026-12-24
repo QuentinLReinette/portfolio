@@ -1,11 +1,13 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import contents from '@/assets/contents.json'
 import ProjectCard from '@/components/ProjectCard.vue'
 import { isSafeUrl } from '@/utils/url'
 
 const projects = contents.projects
 const selectedId = ref(null)
+const dossierRef = ref(null)
+const dossierHeadingRef = ref(null)
 
 const selectedProject = computed(
   () => (projects.items || []).find((item) => item.id === selectedId.value) || null,
@@ -23,18 +25,50 @@ const safeDemoUrl = computed(() =>
     : '',
 )
 
-function handleSelect(id) {
-  selectedId.value = selectedId.value === id ? null : id
+function restoreTriggerFocus(projectId) {
+  if (!projectId) return
+  const trigger = document.getElementById(`trigger-${projectId}`)
+  trigger?.focus()
+}
+
+function closeDossier(restoreFocus = true) {
+  const previousId = selectedId.value
+  selectedId.value = null
+  if (restoreFocus && previousId) {
+    nextTick(() => restoreTriggerFocus(previousId))
+  }
+}
+
+async function handleSelect(id) {
+  if (selectedId.value === id) {
+    closeDossier(false)
+    return
+  }
+
+  selectedId.value = id
+  await nextTick()
+
+  if (dossierRef.value) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    dossierRef.value.scrollIntoView({
+      behavior: prefersReduced ? 'auto' : 'smooth',
+      block: 'nearest',
+    })
+  }
+  dossierHeadingRef.value?.focus({ preventScroll: true })
 }
 
 function handleKeydown(event) {
   if (event.key === 'Escape' && selectedId.value) {
-    selectedId.value = null
+    closeDossier(true)
   }
 }
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
+  if (window.innerWidth >= 1024 && projects.items?.length) {
+    selectedId.value = projects.items[0].id
+  }
 })
 
 onUnmounted(() => {
@@ -64,6 +98,7 @@ onUnmounted(() => {
       <div
         v-if="selectedProject"
         :id="`dossier-${selectedProject.id}`"
+        ref="dossierRef"
         class="project-dossier"
         role="region"
         :aria-label="`Dossier technique : ${selectedProject.name}`"
@@ -73,9 +108,9 @@ onUnmounted(() => {
             <span class="mono-label dossier-kicker">
               {{ selectedProject.index }} / {{ selectedProject.type }}
             </span>
-            <h3>{{ selectedProject.name }}</h3>
+            <h3 ref="dossierHeadingRef" tabindex="-1">{{ selectedProject.name }}</h3>
           </div>
-          <button type="button" class="btn-secondary dossier-close" @click="selectedId = null">
+          <button type="button" class="btn-secondary dossier-close" @click="closeDossier(true)">
             Fermer ×
           </button>
         </div>
@@ -160,11 +195,18 @@ onUnmounted(() => {
   border-top: 1px solid var(--color-hairline);
 }
 
+.projects-empty {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--color-hairline);
+  color: var(--color-ink-muted);
+}
+
 .project-dossier {
   margin-top: var(--space-lg);
   padding: clamp(1.25rem, 3vw, 2rem);
   background-color: var(--color-surface);
   border: 1px solid var(--color-hairline-strong);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 .dossier-head {
@@ -192,12 +234,6 @@ onUnmounted(() => {
   grid-template-columns: 1fr;
   gap: 2rem;
   padding-top: 1.5rem;
-}
-
-.projects-empty {
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--color-hairline);
-  color: var(--color-ink-muted);
 }
 
 .dossier-col {

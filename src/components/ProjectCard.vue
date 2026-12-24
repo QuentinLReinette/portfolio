@@ -16,10 +16,11 @@ defineEmits(['select'])
 <template>
   <article class="project-plate" :class="{ 'is-selected': isSelected }">
     <button
+      :id="`trigger-${project.id}`"
       type="button"
       class="project-trigger"
       :aria-expanded="isSelected"
-      :aria-controls="`dossier-${project.id}`"
+      :aria-controls="isSelected ? `dossier-${project.id}` : undefined"
       @click="$emit('select', project.id)"
     >
       <div class="plate-head">
@@ -33,7 +34,11 @@ defineEmits(['select'])
       <p class="plate-summary">{{ project.summary }}</p>
 
       <div class="plate-footer">
-        <span class="mono-label plate-stack">{{ project.stack.slice(0, 3).join(' · ') }}</span>
+        <ul class="plate-stack" aria-label="Technologies principales">
+          <li v-for="tech in project.stack.slice(0, 3)" :key="tech" class="mono-label stack-token">
+            {{ tech }}
+          </li>
+        </ul>
         <span class="mono-label plate-action">
           {{ isSelected ? '− Fermer' : '+ Fiche' }}
         </span>
@@ -109,7 +114,7 @@ defineEmits(['select'])
 
 .plate-footer {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 0.75rem;
   padding-top: 0.875rem;
@@ -117,14 +122,23 @@ defineEmits(['select'])
 }
 
 .plate-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  list-style: none;
+  padding: 0;
   min-width: 0;
-  overflow-wrap: break-word;
   color: var(--color-ink-muted);
+}
+
+.stack-token {
+  white-space: nowrap;
 }
 
 .plate-action {
   color: var(--color-ink);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 @media (min-width: 1024px) {
@@ -138,19 +152,7 @@ defineEmits(['select'])
   }
 
   .project-trigger {
-    padding: 1.5rem 1.35rem;
-  }
-
-  .project-plate:first-child .project-trigger {
-    padding-left: 0;
-  }
-
-  .project-plate:last-child .project-trigger {
-    padding-right: 0;
-  }
-
-  .project-plate.is-selected .project-trigger {
-    padding-inline: 1.35rem;
+    padding: 1.5rem 1.25rem;
   }
 }
 </style>
