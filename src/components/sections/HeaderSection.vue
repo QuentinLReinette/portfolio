@@ -38,6 +38,7 @@ function handleNavClick() {
 
 function handleKeydown(event) {
   if (event.key === 'Escape' && isMenuOpen.value) {
+    event.stopImmediatePropagation()
     closeMenu(true)
   }
 }
@@ -214,12 +215,15 @@ onUnmounted(() => {
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 2rem;
+  gap: 1.25rem;
 }
 
 .nav-link {
   position: relative;
-  padding: 0.4rem 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
   color: var(--color-ink-muted);
   text-decoration: none;
   transition: color var(--duration-fast) ease;
@@ -234,7 +238,7 @@ onUnmounted(() => {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -2px;
+    bottom: 6px;
     height: 1.5px;
     background-color: var(--color-ink);
   }
@@ -360,13 +364,27 @@ onUnmounted(() => {
   border-bottom: 1px solid var(--color-hairline);
 
   &.is-active {
-    font-weight: 700;
+    border-left: 2px solid var(--color-ink);
+    padding-left: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-drawer,
+  .menu-bars,
+  .menu-bars::before,
+  .menu-bars::after {
+    transition: none;
   }
 }
 
 @media (min-width: 900px) {
   .desktop-nav {
     display: flex;
+  }
+
+  .availability-seal {
+    display: inline-block;
   }
 
   .menu-toggle,
@@ -377,8 +395,8 @@ onUnmounted(() => {
 }
 
 @media (min-width: 1120px) {
-  .availability-seal {
-    display: inline-block;
+  .desktop-nav {
+    gap: 2rem;
   }
 }
 </style>
