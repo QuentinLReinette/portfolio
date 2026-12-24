@@ -51,12 +51,13 @@ Versatile software developer (open across web, mobile, back-end, and fullstack r
 
 - **Profile photo:** `src/assets/photo.webp`
 - **Bio & structured copy:** `src/assets/contents.json`
-- **5 documented entries (in `src/assets/contents.json`):**
-  1. Lyon Ynov Campus (current 1-year alternance: internal web projects with React, Supabase, Turso + student technical mentorship)
+- **6 documented entries (in `src/assets/contents.json`):**
+  1. Lyon Ynov Campus (current 1-year alternance: internal web projects with React, Supabase, Turso + student technical mentorship & occasional classes)
   2. Le Geai éditions (internship: Angular front-end + Laravel back-end showcase site)
-  3. Forum Fullstack (Go, JavaScript, SQLite, REST API, auth)
+  3. Project Manager (decoupled 2-repo Kanban app: React client + Go/GORM/MySQL 8.0 REST API with JWT, transactions, context propagation, Docker Compose)
   4. Application mobile (React Native + Supabase, 3 dynamic screens, auth & DB)
-  5. Homelab Proxmox (Proxmox VE hypervisor on a small dedicated PC, Linux VMs, Docker containers, Samba)
+  5. HeroArena (C#/.NET WPF MVVM turn-based Pokémon-inspired game with async battle engine, EF Core, SQL Server)
+  6. Homelab Proxmox (Proxmox VE hypervisor on a dedicated PC, Linux VMs/containers, Tailscale remote access)
 - **14 skill icons (`src/assets/icons/`):** Angular, Vue.js, React, JavaScript, Go, PHP, SQL, Supabase, Linux, Docker, Python, Java, C Sharp, Flutter.
 - **Absences (do not fabricate):** No testimonials, metrics/benchmarks, project screenshots, live demo URLs, GitHub repo URLs, LinkedIn URL, or CV PDF file are in the repo yet. Do not invent links, quotes, or dates.
 
