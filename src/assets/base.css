@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   /* Light plate palette */
   --color-bg: #f5f4f6;
   --color-bg-warm: #faf6f5;
@@ -48,6 +50,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
+    color-scheme: dark;
     --color-bg: #141618;
     --color-bg-warm: #19181b;
     --color-bg-cool: #131819;
@@ -73,6 +76,7 @@
 }
 
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --color-bg: #141618;
   --color-bg-warm: #19181b;
   --color-bg-cool: #131819;
@@ -105,7 +109,6 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light dark;
 }
 
 body {

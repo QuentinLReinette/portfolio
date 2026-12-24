@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { Field, Form } from 'vee-validate'
 import * as yup from 'yup'
 import contents from '@/assets/contents.json'
@@ -78,9 +78,11 @@ function handleMessageInput(event) {
   saveDraft()
 }
 
-function onInvalidSubmit({ errors }) {
+async function onInvalidSubmit({ errors }) {
   const firstKey = Object.keys(errors)[0]
   const count = Object.keys(errors).length
+  validationSummary.value = ''
+  await nextTick()
   validationSummary.value =
     count === 1
       ? '1 champ comporte une erreur. Vérifiez le champ indiqué.'
@@ -220,6 +222,7 @@ onUnmounted(() => {
         ref="formRef"
         class="contact-form"
         :validation-schema="schema"
+        :aria-busy="isSubmitting"
         novalidate
         @submit="onSubmit"
         @invalid-submit="onInvalidSubmit"
@@ -227,6 +230,7 @@ onUnmounted(() => {
         <p class="form-note mono-label">{{ contact.requiredNote }}</p>
 
         <input
+          id=""
           type="text"
           name="_gotcha"
           class="sr-only"
@@ -244,6 +248,7 @@ onUnmounted(() => {
               type="text"
               autocomplete="name"
               aria-required="true"
+              :disabled="isSubmitting"
               :maxlength="MAX_NAME_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
               :aria-describedby="errorMessage ? 'contact-name-error' : undefined"
@@ -264,6 +269,7 @@ onUnmounted(() => {
               type="email"
               autocomplete="email"
               aria-required="true"
+              :disabled="isSubmitting"
               :maxlength="MAX_EMAIL_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
               :aria-describedby="errorMessage ? 'contact-email-error' : undefined"
@@ -288,6 +294,7 @@ onUnmounted(() => {
               id="contact-message"
               rows="5"
               aria-required="true"
+              :disabled="isSubmitting"
               :maxlength="MAX_MESSAGE_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
               :aria-describedby="
