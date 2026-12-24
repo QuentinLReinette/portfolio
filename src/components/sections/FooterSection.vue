@@ -34,7 +34,8 @@ const externalLinks = computed(() => {
           rel="noopener noreferrer"
           class="footer-link mono-label"
         >
-          {{ link.label }} ↗
+          {{ link.label }} <span aria-hidden="true">↗</span>
+          <span class="sr-only"> (nouvel onglet)</span>
         </a>
         <a href="#accueil" class="footer-link mono-label">Haut de page ↑</a>
       </div>

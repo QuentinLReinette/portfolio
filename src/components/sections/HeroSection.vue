@@ -37,7 +37,8 @@ const externalLinks = computed(() => {
               rel="noopener noreferrer"
               class="external-link mono-label"
             >
-              {{ link.label }} ↗
+              {{ link.label }} <span aria-hidden="true">↗</span>
+              <span class="sr-only"> (nouvel onglet)</span>
             </a>
           </div>
         </div>
@@ -114,7 +115,7 @@ const externalLinks = computed(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 1.25rem;
-  margin-left: 0.5rem;
+  margin-left: 0;
 }
 
 .external-link {
@@ -209,6 +210,10 @@ const externalLinks = computed(() => {
 }
 
 @media (min-width: 640px) {
+  .hero-external {
+    margin-left: 0.5rem;
+  }
+
   .hero-meta {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;

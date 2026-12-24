@@ -63,7 +63,7 @@ typography:
     lineHeight: 1.45
   mono-label:
     fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-    fontSize: '0.72rem'
+    fontSize: '0.75rem'
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: '0.13em'
@@ -209,7 +209,7 @@ An achromatic drafting palette of graphite ink on uncoated stock, paired with a 
 - **Body** (`body`, 400 weight, `1.0625rem` / `--text-body`, line-height `1.55`, max measure `68ch`, `text-wrap: pretty`): Default editorial prose, hero lead copy, and form inputs.
 - **Body Small** (`--text-sm`, 400 weight, `0.9375rem`, line-height `1.5`): Section subtitles, project summaries, skill labels, metadata values, and inline form status banners.
 - **Caption** (`--text-xs`, 400 weight, `0.875rem`, line-height `1.45`): Inline field validation messages and registration crosshair marks.
-- **Mono Label** (`.mono-label`, 500 weight, `0.72rem`, line-height `1.3`, tracking `0.13em`, uppercase): Navigation links, availability seal, project indices, architecture layer keys, form labels, and stack chips.
+- **Mono Label** (`.mono-label`, 500 weight, `0.75rem`, line-height `1.3`, tracking `0.13em`, uppercase): Navigation links, availability seal, project indices, architecture layer keys, form labels, and stack chips.
 - **Mono Control** (`.btn-primary` / `.btn-secondary`, 500 weight, `0.75rem`, line-height `1.3`, tracking `0.12em`, uppercase): Button labels and primary actions.
 
 ## Layout
@@ -219,11 +219,11 @@ A single-column stacked plate flow bounded by `.plate-container` (`max-width: 13
 - **Spacing Scale:** Built on 7 custom properties from `--space-2xs` (`0.25rem`) through `--space-2xl` (`4.5rem`). Major sections (`Skills`, `About`, `Contact`) use `--space-2xl` (`4.5rem`) vertical rhythm; `Projects` uses `--space-xl` (`3rem`); `Hero` uses fluid `clamp(2rem, 4vw, 3.25rem)` so the 4-column project strip anchors cleanly near the first viewport fold.
 - **Breakpoints:**
   - `480px`: Definition rows (`.arch-row`, `.fact-row`) transition from stacked single-column to 2-column label/value rows.
-  - `640px`: Hero metadata expands to 3 columns; project strip expands to 2 columns.
+  - `640px`: Hero metadata expands to 3 columns.
   - `900px`: Desktop navigation replaces the mobile drawer; Skills becomes 3 columns; About (`1.15fr 1fr`) and Contact (`0.9fr 1.1fr`) split into 2-column grids with `4rem` gap.
   - `960px`: Hero adopts its asymmetric 2-column grid (`minmax(0, 1.45fr) minmax(300px, 380px)` with `3rem` gap).
-  - `1024px`: Project strip locks into 4 hairline-divided columns; expanded project dossier splits into 2 columns (`1fr 1.15fr`, `3rem` gap).
-  - `1120px`: Availability seal appears inline in the sticky header bar.
+  - `1024px`: Featured experiences sit in a 2-column strip over a 3-column projects strip; expanded project dossier splits into 2 columns (`1fr 1.15fr`, `3rem` gap).
+  - `1120px`: Availability seal appears inline in the sticky header bar; desktop nav spacing widens from `1.25rem` to `2rem`.
 
 ## Elevation & Depth
 

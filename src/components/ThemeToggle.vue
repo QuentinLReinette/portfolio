@@ -24,6 +24,7 @@ onMounted(() => {
     class="theme-toggle"
     aria-label="Mode sombre"
     :aria-pressed="theme === 'dark'"
+    :title="theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'"
     @click="toggleTheme"
   >
     <span

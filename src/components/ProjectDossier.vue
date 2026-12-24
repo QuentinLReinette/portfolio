@@ -96,7 +96,8 @@ defineExpose({
             rel="noopener noreferrer"
             class="btn-primary"
           >
-            {{ repo.label }} ↗
+            {{ repo.label }} <span aria-hidden="true">↗</span>
+            <span class="sr-only"> (nouvel onglet)</span>
           </a>
           <a
             v-if="safeDemoUrl"
@@ -105,7 +106,8 @@ defineExpose({
             rel="noopener noreferrer"
             class="btn-secondary"
           >
-            Démo en ligne ↗
+            Démo en ligne <span aria-hidden="true">↗</span>
+            <span class="sr-only"> (nouvel onglet)</span>
           </a>
         </div>
       </div>

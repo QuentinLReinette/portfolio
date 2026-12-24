@@ -3,6 +3,7 @@ import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { Field, Form } from 'vee-validate'
 import * as yup from 'yup'
 import contents from '@/assets/contents.json'
+import { isSafeUrl } from '@/utils/url'
 
 const MAX_NAME_LENGTH = 100
 const MAX_EMAIL_LENGTH = 254
@@ -19,11 +20,16 @@ const submitStatus = ref('idle')
 const submitMessage = ref('')
 const validationSummary = ref('')
 const messageLength = ref(0)
+const honeypot = ref('')
 
 const directEmail = computed(() => {
   const email = (profile.email || '').trim()
   return email.includes('@') ? email : ''
 })
+
+const linkedinUrl = computed(() =>
+  isSafeUrl(profile.links?.linkedin) ? profile.links.linkedin.trim() : '',
+)
 
 let activeController = null
 let activeTimeout = null
@@ -49,20 +55,22 @@ const schema = yup.object({
 })
 
 function saveDraft() {
-  if (!formRef.value) return
-  try {
-    const values = formRef.value.getValues()
-    sessionStorage.setItem(
-      DRAFT_STORAGE_KEY,
-      JSON.stringify({
-        name: values.name || '',
-        email: values.email || '',
-        message: values.message || '',
-      }),
-    )
-  } catch {
-    // Ignore storage errors in restricted contexts
-  }
+  void nextTick(() => {
+    if (!formRef.value) return
+    try {
+      const values = formRef.value.getValues()
+      sessionStorage.setItem(
+        DRAFT_STORAGE_KEY,
+        JSON.stringify({
+          name: values.name || '',
+          email: values.email || '',
+          message: values.message || '',
+        }),
+      )
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  })
 }
 
 function clearDraft() {
@@ -130,6 +138,9 @@ async function onSubmit(values) {
   formData.append('name', values.name.trim())
   formData.append('email', values.email.trim())
   formData.append('message', values.message.trim())
+  if (honeypot.value) {
+    formData.append('_gotcha', honeypot.value)
+  }
 
   activeController = new AbortController()
   activeTimeout = setTimeout(() => {
@@ -151,6 +162,7 @@ async function onSubmit(values) {
       submitMessage.value = contact.success
       formRef.value?.resetForm()
       messageLength.value = 0
+      honeypot.value = ''
       clearDraft()
     } else if (response.status === 429) {
       submitStatus.value = 'error'
@@ -187,11 +199,14 @@ onMounted(() => {
     if (!raw) return
     const draft = JSON.parse(raw)
     if (draft && typeof draft === 'object') {
-      formRef.value?.setValues({
-        name: typeof draft.name === 'string' ? draft.name : '',
-        email: typeof draft.email === 'string' ? draft.email : '',
-        message: typeof draft.message === 'string' ? draft.message : '',
-      })
+      formRef.value?.setValues(
+        {
+          name: typeof draft.name === 'string' ? draft.name : '',
+          email: typeof draft.email === 'string' ? draft.email : '',
+          message: typeof draft.message === 'string' ? draft.message : '',
+        },
+        false,
+      )
       if (typeof draft.message === 'string') {
         messageLength.value = draft.message.trim().length
       }
@@ -216,6 +231,18 @@ onUnmounted(() => {
           <span class="mono-label">Email direct</span>
           <a :href="`mailto:${directEmail}`" class="direct-email-link">{{ directEmail }}</a>
         </p>
+        <p v-else-if="linkedinUrl" class="direct-contact">
+          <span class="mono-label">Autre canal</span>
+          <a
+            :href="linkedinUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="direct-email-link"
+          >
+            LinkedIn <span aria-hidden="true">↗</span>
+            <span class="sr-only"> (nouvel onglet)</span>
+          </a>
+        </p>
       </div>
 
       <Form
@@ -231,6 +258,7 @@ onUnmounted(() => {
 
         <input
           id=""
+          v-model="honeypot"
           type="text"
           name="_gotcha"
           class="sr-only"
@@ -285,7 +313,7 @@ onUnmounted(() => {
           <div class="label-row">
             <label for="contact-message" class="mono-label">{{ contact.fields.message }}</label>
             <span id="contact-message-count" class="mono-label char-count" aria-live="off">
-              {{ messageLength }} / {{ MAX_MESSAGE_LENGTH }}
+              {{ messageLength }} / {{ MAX_MESSAGE_LENGTH }} · min. {{ MIN_MESSAGE_LENGTH }}
             </span>
           </div>
           <Field v-slot="{ field, errorMessage }" name="message">
@@ -310,25 +338,31 @@ onUnmounted(() => {
           </Field>
         </div>
 
-        <p v-if="validationSummary" class="sr-only" role="status" aria-live="polite">
+        <p class="sr-only" role="status" aria-live="polite">
           {{ validationSummary }}
         </p>
 
-        <div
-          v-if="submitStatus === 'success'"
-          class="form-banner is-success"
-          role="status"
-          aria-live="polite"
-        >
-          {{ submitMessage }}
+        <div role="status" aria-live="polite" :class="{ 'sr-only': submitStatus !== 'success' }">
+          <div v-if="submitStatus === 'success'" class="form-banner is-success">
+            {{ submitMessage }}
+          </div>
         </div>
 
-        <div v-if="submitStatus === 'error'" class="form-banner is-error" role="alert">
-          <p>{{ submitMessage }}</p>
-          <p v-if="directEmail" class="banner-fallback">
-            Ou écrivez directement à
-            <a :href="`mailto:${directEmail}`">{{ directEmail }}</a>
-          </p>
+        <div role="alert" :class="{ 'sr-only': submitStatus !== 'error' }">
+          <div v-if="submitStatus === 'error'" class="form-banner is-error">
+            <p>{{ submitMessage }}</p>
+            <p v-if="directEmail" class="banner-fallback">
+              Ou écrivez directement à
+              <a :href="`mailto:${directEmail}`">{{ directEmail }}</a>
+            </p>
+            <p v-else-if="linkedinUrl" class="banner-fallback">
+              Ou contactez-moi directement sur
+              <a :href="linkedinUrl" target="_blank" rel="noopener noreferrer">
+                LinkedIn <span aria-hidden="true">↗</span>
+                <span class="sr-only"> (nouvel onglet)</span>
+              </a>
+            </p>
+          </div>
         </div>
 
         <div class="form-actions">
@@ -386,6 +420,7 @@ onUnmounted(() => {
 }
 
 .contact-form {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -420,7 +455,7 @@ onUnmounted(() => {
   color: var(--color-ink-muted);
 }
 
-input,
+input:not(.sr-only),
 textarea {
   width: 100%;
   padding: 0.75rem 0.875rem;

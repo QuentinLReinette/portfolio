@@ -87,13 +87,13 @@ onMounted(() => {
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
         if (visible.length > 0) {
           const topId = visible[0].target.id
           activeId.value = topId === 'accueil' ? '' : topId
         }
       },
-      { rootMargin: '-20% 0px -60% 0px', threshold: [0.1, 0.4] },
+      { rootMargin: '-20% 0px -60% 0px', threshold: 0 },
     )
 
     sectionElements.forEach((el) => observer.observe(el))
@@ -383,10 +383,6 @@ onUnmounted(() => {
     display: flex;
   }
 
-  .availability-seal {
-    display: inline-block;
-  }
-
   .menu-toggle,
   .drawer-backdrop,
   .mobile-drawer {
@@ -397,6 +393,10 @@ onUnmounted(() => {
 @media (min-width: 1120px) {
   .desktop-nav {
     gap: 2rem;
+  }
+
+  .availability-seal {
+    display: inline-block;
   }
 }
 </style>

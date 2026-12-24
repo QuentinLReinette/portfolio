@@ -1,5 +1,8 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+import { isSafeUrl } from '@/utils/url'
+
+const props = defineProps({
   project: {
     type: Object,
     required: true,
@@ -11,12 +14,25 @@ defineProps({
 })
 
 defineEmits(['select'])
+
+const repoBadge = computed(() => {
+  if (Array.isArray(props.project.repos)) {
+    const count = props.project.repos.filter((repo) => repo && isSafeUrl(repo.url)).length
+    if (count > 1) return `${count} dépôts`
+    if (count === 1) return 'Code'
+  }
+  if (isSafeUrl(props.project.repoUrl)) return 'Code'
+  return ''
+})
 </script>
 
 <template>
   <article class="project-plate" :class="{ 'is-selected': isSelected }">
     <div class="plate-head">
-      <span class="mono-label plate-index">{{ project.index }}</span>
+      <div class="plate-meta-left">
+        <span class="mono-label plate-index">{{ project.index }}</span>
+        <span v-if="repoBadge" class="mono-label plate-repo">{{ repoBadge }} ↗</span>
+      </div>
       <span class="mono-label plate-type" :class="{ 'is-featured': project.featured }">
         {{ project.type }}
       </span>
@@ -64,6 +80,8 @@ defineEmits(['select'])
 
   &.is-selected {
     background-color: var(--color-surface);
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
   }
 
   &:hover .plate-action {
@@ -78,8 +96,18 @@ defineEmits(['select'])
   gap: 0.75rem;
 }
 
+.plate-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .plate-index {
   color: var(--color-ink-muted);
+}
+
+.plate-repo {
+  color: var(--color-ink);
 }
 
 .plate-type {
@@ -133,7 +161,7 @@ defineEmits(['select'])
 .plate-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.65rem;
+  gap: 0.25rem 0.45rem;
   list-style: none;
   padding: 0;
   min-width: 0;
@@ -142,6 +170,12 @@ defineEmits(['select'])
 
 .stack-token {
   white-space: nowrap;
+
+  &:not(:last-child)::after {
+    content: '·';
+    margin-left: 0.45rem;
+    color: var(--color-hairline);
+  }
 }
 
 .plate-action {
@@ -162,6 +196,8 @@ defineEmits(['select'])
     }
 
     &.is-selected {
+      margin-inline: 0;
+      padding-inline: 1.25rem;
       border-top: 2px solid var(--color-ink);
       margin-top: -1px;
     }

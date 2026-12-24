@@ -23,7 +23,7 @@
   ],
   "hero": {
     "headline": "Concevoir des logiciels fiables, du back-end à l'interface.",
-    "lead": "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y effectue actuellement mon alternance en développant des applications web tout en encadrant des étudiants. Polyvalent (web, mobile, back-end), je recherche une alternance de 2 ans en développement logiciel dès septembre 2027.",
+    "lead": "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y effectue actuellement mon alternance en développant des applications web tout en encadrant des étudiants. Polyvalent (web, back-end, desktop), je conçois des logiciels maintenables du serveur jusqu'à l'interface.",
     "primaryCta": "Me contacter",
     "secondaryCta": "Explorer les projets",
     "portraitAlt": "Portrait de Quentin Lucien-Reinette",
@@ -55,7 +55,7 @@
         ],
         "stack": ["React", "Supabase", "Turso", "JavaScript"],
         "period": "1 an",
-        "scope": "Alternance",
+        "scope": "",
         "repoUrl": "",
         "demoUrl": ""
       },
@@ -90,7 +90,7 @@
           { "layer": "Front-end", "detail": "Client collaboratif Kanban en React & TypeScript" },
           {
             "layer": "API & Sécurité",
-            "detail": "Go, GORM, middleware JWT/CORS et propagation context."
+            "detail": "Go, GORM, middleware JWT/CORS et propagation de contexte"
           },
           { "layer": "Données & Infra", "detail": "MySQL 8.0, transactions et Docker Compose" }
         ],
@@ -110,30 +110,8 @@
         "demoUrl": ""
       },
       {
-        "id": "application-mobile",
-        "index": "04",
-        "name": "Application mobile",
-        "type": "Mobile · 3 écrans",
-        "featured": false,
-        "summary": "Application mobile multi-écrans avec comptes utilisateurs et données synchronisées.",
-        "role": "Création de la navigation sur 3 écrans, du parcours de connexion et des échanges avec la base distante.",
-        "architecture": [
-          { "layer": "Mobile", "detail": "3 écrans dynamiques en React Native" },
-          {
-            "layer": "Auth & API",
-            "detail": "Comptes sécurisés et requêtes temps réel via Supabase"
-          },
-          { "layer": "Données", "detail": "Base PostgreSQL hébergée et règles d'accès" }
-        ],
-        "stack": ["React Native", "Supabase", "JavaScript"],
-        "period": "",
-        "scope": "",
-        "repoUrl": "",
-        "demoUrl": ""
-      },
-      {
         "id": "hero-arena",
-        "index": "05",
+        "index": "04",
         "name": "HeroArena",
         "type": "Desktop · C# / MVVM",
         "featured": false,
@@ -158,18 +136,18 @@
       },
       {
         "id": "homelab-proxmox",
-        "index": "06",
+        "index": "05",
         "name": "Homelab Proxmox",
         "type": "Infra · Auto-hébergé",
         "featured": false,
-        "summary": "Serveur personnel virtualisé sur mini PC pour héberger et tester mes environnements en continu.",
-        "role": "Installation de la machine, isolation des services, gestion du partage réseau et maintenance courante.",
+        "summary": "Serveur personnel pour héberger et tester mes environnements en continu.",
+        "role": "Installation de la machine, isolation des services, accès distant sécurisé et maintenance courante.",
         "architecture": [
           { "layer": "Hyperviseur", "detail": "Proxmox VE sur un PC dédié" },
           { "layer": "Services", "detail": "Machines virtuelles et conteneurs Linux" },
-          { "layer": "Réseau local", "detail": "Partages de fichiers sous Samba" }
+          { "layer": "Réseau & Accès", "detail": "Accès distant sécurisé via Tailscale" }
         ],
-        "stack": ["Proxmox", "Linux"],
+        "stack": ["Proxmox", "Linux", "Tailscale"],
         "period": "",
         "scope": "",
         "repoUrl": "",
@@ -179,12 +157,12 @@
   },
   "skills": {
     "title": "Compétences techniques",
-    "subtitle": "Stack de développement (web, mobile, back-end) démontrée en alternance, en stage et en projets, complétée par un socle système.",
+    "subtitle": "Stack de développement (web, back-end, desktop) démontrée en alternance, en stage et en projets, complétée par un socle système.",
     "groups": [
       {
-        "name": "Front-end & Mobile",
+        "name": "Front-end",
         "items": [
-          { "label": "React / React Native", "icon": "react" },
+          { "label": "React", "icon": "react" },
           { "label": "Angular", "icon": "angular" },
           { "label": "Vue.js", "icon": "vue.js" },
           { "label": "JavaScript / TypeScript", "icon": "javascript" }
@@ -212,6 +190,7 @@
     "secondary": {
       "label": "Socle académique & complémentaires",
       "items": [
+        { "label": "React Native", "icon": "react" },
         { "label": "Python", "icon": "python" },
         { "label": "Java", "icon": "java" },
         { "label": "Flutter", "icon": "flutter" }
@@ -221,8 +200,8 @@
   "about": {
     "title": "À propos",
     "paragraphs": [
-      "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, je conçois des applications maintenables sur plusieurs terrains (web, mobile, back-end), tout en cultivant une vraie compréhension des couches basses (serveur Proxmox personnel, Linux et Docker).",
-      "Actuellement en alternance d'un an au sein de Lyon Ynov Campus (développement de projets web en React, Supabase, Turso et mentorat d'étudiants) après un stage Fullstack chez Le Geai éditions, je m'appuie aussi sur un parcours ouvert à l'international (volontariat européen, anglais courant)."
+      "Ce qui m'intéresse le plus dans le développement, c'est comprendre ce qui se passe réellement sous le capot : concevoir des architectures propres, lire un problème à la racine et livrer un code lisible par toute une équipe.",
+      "Accompagner d'autres étudiants au quotidien m'a appris à expliquer des choix techniques clairement et à relire du code avec rigueur. Mon expérience en volontariat européen et mon anglais courant m'ont aussi habitué à m'adapter vite à des contextes et des équipes variés."
     ],
     "facts": [
       {
@@ -240,7 +219,7 @@
   "contact": {
     "title": "Contact",
     "lead": "Vous recrutez un alternant en développement logiciel à Lyon pour 2 ans dès septembre 2027 ? Envoyez un message directement ci-dessous.",
-    "requiredNote": "Tous les champs sont requis (message : 10 caractères min.).",
+    "requiredNote": "Tous les champs sont requis.",
     "fields": {
       "name": "Nom",
       "email": "Email",
