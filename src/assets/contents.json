@@ -8,6 +8,7 @@
     "rhythm": "2 sem. entreprise / 1 sem. formation",
     "school": "Bachelor Informatique · Lyon Ynov Campus",
     "languages": "Français (natif) · Anglais courant",
+    "email": "",
     "links": {
       "github": "",
       "linkedin": "",
@@ -132,16 +133,15 @@
   },
   "skills": {
     "title": "Compétences techniques",
-    "subtitle": "Technologies pratiquées en stage, en projets applicatifs et en administration système.",
+    "subtitle": "Stack démontrée en stage, en projets applicatifs et en administration système.",
     "groups": [
       {
         "name": "Front-end & Mobile",
         "items": [
+          { "label": "Angular", "icon": "angular" },
           { "label": "Vue.js", "icon": "vue.js" },
           { "label": "React / React Native", "icon": "react" },
-          { "label": "Angular", "icon": "" },
-          { "label": "JavaScript", "icon": "javascript" },
-          { "label": "Flutter", "icon": "flutter" }
+          { "label": "JavaScript", "icon": "javascript" }
         ]
       },
       {
@@ -150,20 +150,26 @@
           { "label": "Go", "icon": "go" },
           { "label": "PHP / Laravel", "icon": "php" },
           { "label": "SQL / SQLite", "icon": "sql" },
-          { "label": "Supabase", "icon": "" }
+          { "label": "Supabase", "icon": "supabase" }
         ]
       },
       {
-        "name": "Système, DevOps & Socle",
+        "name": "Système & DevOps",
         "items": [
           { "label": "Linux", "icon": "linux" },
-          { "label": "Docker", "icon": "docker" },
-          { "label": "Python", "icon": "python" },
-          { "label": "Java", "icon": "java" },
-          { "label": "C#", "icon": "csharp" }
+          { "label": "Docker", "icon": "docker" }
         ]
       }
-    ]
+    ],
+    "secondary": {
+      "label": "Socle académique & complémentaires",
+      "items": [
+        { "label": "Python", "icon": "python" },
+        { "label": "Java", "icon": "java" },
+        { "label": "C#", "icon": "csharp" },
+        { "label": "Flutter", "icon": "flutter" }
+      ]
+    }
   },
   "about": {
     "title": "À propos",
@@ -172,16 +178,19 @@
       "Actuellement en Bachelor Informatique à Lyon Ynov Campus, j'ai consolidé cette approche lors de mon stage fullstack chez Le Geai éditions et à travers un parcours ouvert à l'international (volontariat européen, anglais courant)."
     ],
     "facts": [
-      { "label": "Objectif", "value": "Alternance de 2 ans (Fullstack & Mobile)" },
-      { "label": "Calendrier", "value": "Dès l'été 2026 · 2 sem. entreprise / 1 sem. formation" },
+      {
+        "label": "Expérience",
+        "value": "Stage Fullstack chez Le Geai éditions (Angular & Laravel)"
+      },
       { "label": "Formation", "value": "Bachelor Informatique - Lyon Ynov Campus" },
-      { "label": "Langues", "value": "Français (natif) · Anglais courant (volontariat européen)" }
+      { "label": "International", "value": "Volontariat européen · Anglais courant" },
+      { "label": "Mobilité", "value": "Lyon et métropole · Présentiel / hybride" }
     ]
   },
   "contact": {
     "title": "Contact",
     "lead": "Vous recrutez un alternant Fullstack & Mobile à Lyon pour 2 ans dès l'été 2026 ? Envoyez un message directement ci-dessous.",
-    "requiredNote": "Tous les champs sont requis.",
+    "requiredNote": "Tous les champs sont requis (message : 10 caractères min.).",
     "fields": {
       "name": "Nom",
       "email": "Email",

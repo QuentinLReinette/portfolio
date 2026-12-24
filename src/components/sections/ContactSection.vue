@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { Field, Form } from 'vee-validate'
 import * as yup from 'yup'
 import contents from '@/assets/contents.json'
@@ -9,14 +9,21 @@ const MAX_EMAIL_LENGTH = 254
 const MIN_MESSAGE_LENGTH = 10
 const MAX_MESSAGE_LENGTH = 2000
 const REQUEST_TIMEOUT_MS = 15000
+const DRAFT_STORAGE_KEY = 'portfolio_contact_draft'
 
 const contact = contents.contact
+const profile = contents.profile
 const formRef = ref(null)
 const isSubmitting = ref(false)
 const submitStatus = ref('idle')
 const submitMessage = ref('')
+const validationSummary = ref('')
 const messageLength = ref(0)
-const honeypot = ref('')
+
+const directEmail = computed(() => {
+  const email = (profile.email || '').trim()
+  return email.includes('@') ? email : ''
+})
 
 let activeController = null
 let activeTimeout = null
@@ -41,6 +48,50 @@ const schema = yup.object({
     .required('Le message est requis'),
 })
 
+function saveDraft() {
+  if (!formRef.value) return
+  try {
+    const values = formRef.value.getValues()
+    sessionStorage.setItem(
+      DRAFT_STORAGE_KEY,
+      JSON.stringify({
+        name: values.name || '',
+        email: values.email || '',
+        message: values.message || '',
+      }),
+    )
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+}
+
+function clearDraft() {
+  try {
+    sessionStorage.removeItem(DRAFT_STORAGE_KEY)
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function handleMessageInput(event) {
+  messageLength.value = event.target.value.trim().length
+  saveDraft()
+}
+
+function onInvalidSubmit({ errors }) {
+  const firstKey = Object.keys(errors)[0]
+  const count = Object.keys(errors).length
+  validationSummary.value =
+    count === 1
+      ? '1 champ comporte une erreur. Vérifiez le champ indiqué.'
+      : `${count} champs comportent des erreurs. Vérifiez les champs indiqués.`
+
+  if (firstKey) {
+    const el = document.getElementById(`contact-${firstKey}`)
+    el?.focus()
+  }
+}
+
 function clearPendingRequest() {
   if (activeTimeout) {
     clearTimeout(activeTimeout)
@@ -54,14 +105,7 @@ function clearPendingRequest() {
 
 async function onSubmit(values) {
   if (isSubmitting.value) return
-
-  if (honeypot.value.trim() !== '') {
-    submitStatus.value = 'success'
-    submitMessage.value = contact.success
-    formRef.value?.resetForm()
-    messageLength.value = 0
-    return
-  }
+  validationSummary.value = ''
 
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     submitStatus.value = 'error'
@@ -105,6 +149,7 @@ async function onSubmit(values) {
       submitMessage.value = contact.success
       formRef.value?.resetForm()
       messageLength.value = 0
+      clearDraft()
     } else if (response.status === 429) {
       submitStatus.value = 'error'
       submitMessage.value = contact.errorRateLimit
@@ -134,6 +179,26 @@ async function onSubmit(values) {
   }
 }
 
+onMounted(() => {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_STORAGE_KEY)
+    if (!raw) return
+    const draft = JSON.parse(raw)
+    if (draft && typeof draft === 'object') {
+      formRef.value?.setValues({
+        name: typeof draft.name === 'string' ? draft.name : '',
+        email: typeof draft.email === 'string' ? draft.email : '',
+        message: typeof draft.message === 'string' ? draft.message : '',
+      })
+      if (typeof draft.message === 'string') {
+        messageLength.value = draft.message.trim().length
+      }
+    }
+  } catch {
+    // Ignore malformed draft or storage restrictions
+  }
+})
+
 onUnmounted(() => {
   clearPendingRequest()
 })
@@ -145,6 +210,10 @@ onUnmounted(() => {
       <div class="contact-intro">
         <h2>{{ contact.title }}</h2>
         <p class="contact-lead">{{ contact.lead }}</p>
+        <p v-if="directEmail" class="direct-contact">
+          <span class="mono-label">Email direct</span>
+          <a :href="`mailto:${directEmail}`" class="direct-email-link">{{ directEmail }}</a>
+        </p>
       </div>
 
       <Form
@@ -153,17 +222,16 @@ onUnmounted(() => {
         :validation-schema="schema"
         novalidate
         @submit="onSubmit"
+        @invalid-submit="onInvalidSubmit"
       >
         <p class="form-note mono-label">{{ contact.requiredNote }}</p>
 
         <input
-          id=""
-          v-model="honeypot"
           type="text"
           name="_gotcha"
           class="sr-only"
           tabindex="-1"
-          autocomplete="off"
+          autocomplete="new-password"
           aria-hidden="true"
         />
 
@@ -179,8 +247,9 @@ onUnmounted(() => {
               :maxlength="MAX_NAME_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
               :aria-describedby="errorMessage ? 'contact-name-error' : undefined"
+              @input="saveDraft"
             />
-            <span v-if="errorMessage" id="contact-name-error" class="field-error" role="alert">
+            <span v-if="errorMessage" id="contact-name-error" class="field-error">
               {{ errorMessage }}
             </span>
           </Field>
@@ -198,8 +267,9 @@ onUnmounted(() => {
               :maxlength="MAX_EMAIL_LENGTH"
               :aria-invalid="Boolean(errorMessage)"
               :aria-describedby="errorMessage ? 'contact-email-error' : undefined"
+              @input="saveDraft"
             />
-            <span v-if="errorMessage" id="contact-email-error" class="field-error" role="alert">
+            <span v-if="errorMessage" id="contact-email-error" class="field-error">
               {{ errorMessage }}
             </span>
           </Field>
@@ -225,13 +295,17 @@ onUnmounted(() => {
                   ? 'contact-message-count contact-message-error'
                   : 'contact-message-count'
               "
-              @input="messageLength = $event.target.value.length"
+              @input="handleMessageInput"
             ></textarea>
-            <span v-if="errorMessage" id="contact-message-error" class="field-error" role="alert">
+            <span v-if="errorMessage" id="contact-message-error" class="field-error">
               {{ errorMessage }}
             </span>
           </Field>
         </div>
+
+        <p v-if="validationSummary" class="sr-only" role="status" aria-live="polite">
+          {{ validationSummary }}
+        </p>
 
         <div
           v-if="submitStatus === 'success'"
@@ -243,7 +317,11 @@ onUnmounted(() => {
         </div>
 
         <div v-if="submitStatus === 'error'" class="form-banner is-error" role="alert">
-          {{ submitMessage }}
+          <p>{{ submitMessage }}</p>
+          <p v-if="directEmail" class="banner-fallback">
+            Ou écrivez directement à
+            <a :href="`mailto:${directEmail}`">{{ directEmail }}</a>
+          </p>
         </div>
 
         <div class="form-actions">
@@ -277,6 +355,27 @@ onUnmounted(() => {
 
 .contact-lead {
   color: var(--color-ink-muted);
+}
+
+.direct-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-hairline);
+
+  span {
+    color: var(--color-ink-muted);
+  }
+}
+
+.direct-email-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: underline;
 }
 
 .contact-form {
@@ -362,6 +461,10 @@ textarea {
     background-color: var(--color-error-bg);
     border-color: var(--color-error);
   }
+}
+
+.banner-fallback {
+  margin-top: 0.5rem;
 }
 
 .form-actions {
