@@ -7,13 +7,20 @@ import ProjectDossier from '@/components/ProjectDossier.vue'
 const projects = contents.projects
 const selectedId = ref(null)
 const isDesktop = ref(false)
-const desktopDossierRef = ref(null)
+const featuredDossierRef = ref(null)
+const secondaryDossierRef = ref(null)
 const inlineDossierRefs = ref([])
 
 let mediaQuery = null
 
-const selectedProject = computed(
-  () => (projects.items || []).find((item) => item.id === selectedId.value) || null,
+const featuredProjects = computed(() => (projects.items || []).filter((item) => item.featured))
+const secondaryProjects = computed(() => (projects.items || []).filter((item) => !item.featured))
+
+const selectedFeatured = computed(
+  () => featuredProjects.value.find((item) => item.id === selectedId.value) || null,
+)
+const selectedSecondary = computed(
+  () => secondaryProjects.value.find((item) => item.id === selectedId.value) || null,
 )
 
 function handleMediaChange(event) {
@@ -44,7 +51,11 @@ async function handleSelect(id) {
   await nextTick()
 
   if (isDesktop.value) {
-    desktopDossierRef.value?.scrollIntoViewAndFocus()
+    if (selectedFeatured.value) {
+      featuredDossierRef.value?.scrollIntoViewAndFocus()
+    } else if (selectedSecondary.value) {
+      secondaryDossierRef.value?.scrollIntoViewAndFocus()
+    }
   } else {
     const activeInline = inlineDossierRefs.value?.[0]
     activeInline?.scrollIntoViewAndFocus()
@@ -82,29 +93,55 @@ onUnmounted(() => {
         <p class="section-subtitle">{{ projects.subtitle }}</p>
       </div>
 
-      <div v-if="projects.items?.length" class="projects-strip">
-        <div v-for="project in projects.items" :key="project.id" class="project-slot">
-          <ProjectCard
-            :project="project"
-            :is-selected="selectedId === project.id"
-            @select="handleSelect"
-          />
-          <ProjectDossier
-            v-if="!isDesktop && selectedId === project.id"
-            ref="inlineDossierRefs"
-            :project="project"
-            @close="closeDossier(true)"
-          />
+      <template v-if="projects.items?.length">
+        <div v-if="featuredProjects.length" class="projects-strip is-featured">
+          <div v-for="project in featuredProjects" :key="project.id" class="project-slot">
+            <ProjectCard
+              :project="project"
+              :is-selected="selectedId === project.id"
+              @select="handleSelect"
+            />
+            <ProjectDossier
+              v-if="!isDesktop && selectedId === project.id"
+              ref="inlineDossierRefs"
+              :project="project"
+              @close="closeDossier(true)"
+            />
+          </div>
         </div>
-      </div>
-      <p v-else class="projects-empty">Aucun projet publié pour le moment.</p>
 
-      <ProjectDossier
-        v-if="isDesktop && selectedProject"
-        ref="desktopDossierRef"
-        :project="selectedProject"
-        @close="closeDossier(true)"
-      />
+        <ProjectDossier
+          v-if="isDesktop && selectedFeatured"
+          ref="featuredDossierRef"
+          :project="selectedFeatured"
+          @close="closeDossier(true)"
+        />
+
+        <div v-if="secondaryProjects.length" class="projects-strip is-secondary">
+          <div v-for="project in secondaryProjects" :key="project.id" class="project-slot">
+            <ProjectCard
+              :project="project"
+              :is-selected="selectedId === project.id"
+              @select="handleSelect"
+            />
+            <ProjectDossier
+              v-if="!isDesktop && selectedId === project.id"
+              ref="inlineDossierRefs"
+              :project="project"
+              @close="closeDossier(true)"
+            />
+          </div>
+        </div>
+
+        <ProjectDossier
+          v-if="isDesktop && selectedSecondary"
+          ref="secondaryDossierRef"
+          :project="selectedSecondary"
+          @close="closeDossier(true)"
+        />
+      </template>
+
+      <p v-else class="projects-empty">Aucun projet publié pour le moment.</p>
     </div>
   </section>
 </template>
@@ -136,6 +173,10 @@ onUnmounted(() => {
   border-top: 1px solid var(--color-hairline);
 }
 
+.projects-strip.is-secondary {
+  border-top: 0;
+}
+
 .project-slot {
   min-width: 0;
 }
@@ -147,8 +188,15 @@ onUnmounted(() => {
 }
 
 @media (min-width: 1024px) {
-  .projects-strip {
-    grid-template-columns: repeat(4, 1fr);
+  .projects-strip.is-featured {
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .projects-strip.is-secondary {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: var(--space-lg);
+    border-top: 1px solid var(--color-hairline);
   }
 
   .project-slot {

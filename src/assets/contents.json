@@ -4,9 +4,9 @@
     "shortName": "Quentin L.R.",
     "role": "Développeur Fullstack & Mobile",
     "location": "Lyon, France",
-    "availability": "Lyon · Alternance 2 ans · Été 2026",
+    "availability": "Lyon · Alternance 2 ans · Sept. 2027",
     "rhythm": "2 sem. entreprise / 1 sem. formation",
-    "school": "Bachelor Informatique · Lyon Ynov Campus",
+    "school": "3e année Bachelor Développement · Lyon Ynov Campus",
     "languages": "Français (natif) · Anglais courant",
     "email": "",
     "links": {
@@ -22,39 +22,55 @@
     { "id": "contact", "label": "Contact" }
   ],
   "hero": {
-    "headline": "Construire du serveur jusqu'au produit fini.",
-    "lead": "Étudiant en Bachelor Informatique à Lyon Ynov Campus, je développe des applications web et mobiles complètes et j'administre mes propres environnements Linux & Docker. Je recherche une alternance de 2 ans dès l'été 2026.",
+    "headline": "Concevoir des applications web et mobiles de bout en bout.",
+    "lead": "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y effectue actuellement mon alternance en développant des applications web tout en encadrant des étudiants. Je recherche une alternance de 2 ans en développement Fullstack & Mobile dès septembre 2027.",
     "primaryCta": "Me contacter",
     "secondaryCta": "Explorer les projets",
     "portraitAlt": "Portrait de Quentin Lucien-Reinette",
     "meta": [
-      { "label": "Contrat", "value": "Alternance 2 ans · Fullstack & Mobile" },
+      { "label": "Poste visé", "value": "Alternance 2 ans · Développeur Fullstack & Mobile" },
       { "label": "Rythme", "value": "2 sem. entreprise / 1 sem. formation" },
-      { "label": "Base", "value": "Lyon · Disponible été 2026" }
+      { "label": "Disponibilité", "value": "Lyon · Dès septembre 2027" }
     ]
   },
   "projects": {
-    "title": "Réalisations sélectionnées",
-    "subtitle": "Sélectionnez un projet pour consulter son architecture, mon rôle et la stack utilisée.",
+    "title": "Expériences & réalisations",
+    "subtitle": "Sélectionnez une entrée pour consulter son architecture, mon rôle et la stack utilisée.",
     "items": [
       {
-        "id": "le-geai-editions",
+        "id": "lyon-ynov-campus",
         "index": "01",
+        "name": "Lyon Ynov Campus",
+        "type": "Alternance · En cours",
+        "featured": true,
+        "summary": "Développement d'applications web internes pour le campus et encadrement technique d'étudiants.",
+        "role": "Alternant développeur & mentor : livraison de projets internes, suivi technique des étudiants et animation de séances de cours.",
+        "architecture": [
+          { "layer": "Front-end", "detail": "Interfaces modulaires en React" },
+          {
+            "layer": "Données & API",
+            "detail": "Authentification et persistance via Supabase et Turso"
+          },
+          { "layer": "Encadrement", "detail": "Revues de code, débogage et interventions en cours" }
+        ],
+        "stack": ["React", "Supabase", "Turso", "JavaScript"],
+        "period": "1 an",
+        "scope": "Alternance",
+        "repoUrl": "",
+        "demoUrl": ""
+      },
+      {
+        "id": "le-geai-editions",
+        "index": "02",
         "name": "Le Geai éditions",
         "type": "Stage · Production",
         "featured": true,
-        "summary": "Conception et réalisation d'un site vitrine moderne en conditions réelles d'entreprise avec Angular et Laravel.",
-        "role": "Développeur Fullstack stagiaire - conception des écrans front-end, intégration des routes API et structuration des données côté serveur.",
+        "summary": "Création d'un site vitrine éditorial complet en conditions réelles d'entreprise.",
+        "role": "Stagiaire Fullstack : réalisation de bout en bout des écrans, des endpoints métier et du schéma de données.",
         "architecture": [
-          {
-            "layer": "Front-end",
-            "detail": "Interface réactive et composants modulaires sous Angular"
-          },
-          { "layer": "Back-end", "detail": "API et logique métier structurées sous Laravel (PHP)" },
-          {
-            "layer": "Données",
-            "detail": "Modélisation relationnelle SQL pour le catalogue éditorial"
-          }
+          { "layer": "Front-end", "detail": "Composants réactifs sous Angular" },
+          { "layer": "Back-end", "detail": "API et logique métier sous Laravel (PHP)" },
+          { "layer": "Données", "detail": "Base relationnelle SQL pour le catalogue éditorial" }
         ],
         "stack": ["Angular", "Laravel", "PHP", "SQL"],
         "period": "",
@@ -64,21 +80,18 @@
       },
       {
         "id": "forum-fullstack",
-        "index": "02",
+        "index": "03",
         "name": "Forum Fullstack",
         "type": "Fullstack · API",
         "featured": false,
-        "summary": "Développement complet d'un forum avec API REST en Go, base relationnelle SQLite et authentification.",
-        "role": "Conception de l'architecture client/serveur, sécurité des sessions, endpoints REST et schéma SQLite.",
+        "summary": "Forum web complet conçu de zéro avec gestion des comptes, sujets et discussions.",
+        "role": "Conception intégrale du serveur, du contrôle d'accès par session et de l'interface client.",
         "architecture": [
-          {
-            "layer": "Serveur & API",
-            "detail": "API REST écrite en Go avec gestion des routes et middleware d'auth"
-          },
-          { "layer": "Client", "detail": "Interface web dynamique en JavaScript" },
+          { "layer": "Serveur", "detail": "API REST en Go avec routage et middleware d'auth" },
+          { "layer": "Client", "detail": "Vues dynamiques en JavaScript" },
           {
             "layer": "Persistance",
-            "detail": "Base relationnelle SQLite pour utilisateurs, sujets et messages"
+            "detail": "Schéma relationnel SQLite (utilisateurs, fils, messages)"
           }
         ],
         "stack": ["Go", "JavaScript", "SQLite"],
@@ -89,22 +102,19 @@
       },
       {
         "id": "application-mobile",
-        "index": "03",
+        "index": "04",
         "name": "Application mobile",
         "type": "Mobile · 3 écrans",
         "featured": false,
-        "summary": "Application mobile React Native à vues dynamiques connectée à Supabase avec authentification sécurisée.",
-        "role": "Développement des 3 écrans mobiles, navigation, intégration de la base de données et flux d'authentification.",
+        "summary": "Application mobile multi-écrans avec comptes utilisateurs et données synchronisées.",
+        "role": "Création de la navigation sur 3 écrans, du parcours de connexion et des échanges avec la base distante.",
         "architecture": [
-          { "layer": "Mobile", "detail": "Vues dynamiques réparties sur 3 écrans en React Native" },
+          { "layer": "Mobile", "detail": "3 écrans dynamiques en React Native" },
           {
             "layer": "Auth & API",
-            "detail": "Authentification sécurisée et requêtes temps réel via Supabase"
+            "detail": "Comptes sécurisés et requêtes temps réel via Supabase"
           },
-          {
-            "layer": "Données",
-            "detail": "Base PostgreSQL hébergée et règles d'accès côté Supabase"
-          }
+          { "layer": "Données", "detail": "Base PostgreSQL hébergée et règles d'accès" }
         ],
         "stack": ["React Native", "Supabase", "JavaScript"],
         "period": "",
@@ -113,25 +123,19 @@
         "demoUrl": ""
       },
       {
-        "id": "homelab-linux",
-        "index": "04",
-        "name": "Homelab & Admin Système",
+        "id": "homelab-proxmox",
+        "index": "05",
+        "name": "Homelab Proxmox",
         "type": "Infra · Auto-hébergé",
         "featured": false,
-        "summary": "Installation et administration d'un serveur personnel sur Raspberry Pi sous Linux avec Docker et Samba.",
-        "role": "Déploiement du système, isolation des services en conteneurs Docker, partage réseau local et maintenance.",
+        "summary": "Serveur personnel virtualisé sur mini PC pour héberger et tester mes environnements en continu.",
+        "role": "Installation de la machine, isolation des services, gestion du partage réseau et maintenance courante.",
         "architecture": [
-          {
-            "layer": "Matériel & OS",
-            "detail": "Serveur Raspberry Pi configuré et sécurisé sous Linux"
-          },
-          {
-            "layer": "Conteneurs",
-            "detail": "Services applicatifs isolés et orchestrés via Docker"
-          },
-          { "layer": "Réseau local", "detail": "Partage de fichiers administré avec Samba" }
+          { "layer": "Hyperviseur", "detail": "Proxmox VE sur un petit PC dédié" },
+          { "layer": "Services", "detail": "Machines virtuelles Linux et conteneurs Docker" },
+          { "layer": "Réseau local", "detail": "Partages de fichiers sous Samba" }
         ],
-        "stack": ["Linux", "Docker", "Samba", "Raspberry Pi"],
+        "stack": ["Proxmox", "Linux", "Docker", "Samba"],
         "period": "",
         "scope": "",
         "repoUrl": "",
@@ -141,28 +145,28 @@
   },
   "skills": {
     "title": "Compétences techniques",
-    "subtitle": "Stack démontrée en stage, en projets applicatifs et en administration système.",
+    "subtitle": "Stack de développement web et mobile démontrée en alternance, en stage et en projets, complétée par un socle système.",
     "groups": [
       {
         "name": "Front-end & Mobile",
         "items": [
+          { "label": "React / React Native", "icon": "react" },
           { "label": "Angular", "icon": "angular" },
           { "label": "Vue.js", "icon": "vue.js" },
-          { "label": "React / React Native", "icon": "react" },
           { "label": "JavaScript", "icon": "javascript" }
         ]
       },
       {
         "name": "Back-end & Données",
         "items": [
-          { "label": "Go", "icon": "go" },
+          { "label": "Supabase / Turso", "icon": "supabase" },
           { "label": "PHP / Laravel", "icon": "php" },
-          { "label": "SQL / SQLite", "icon": "sql" },
-          { "label": "Supabase", "icon": "supabase" }
+          { "label": "Go", "icon": "go" },
+          { "label": "SQL / SQLite", "icon": "sql" }
         ]
       },
       {
-        "name": "Système & DevOps",
+        "name": "Environnement & Déploiement",
         "items": [
           { "label": "Linux", "icon": "linux" },
           { "label": "Docker", "icon": "docker" }
@@ -182,22 +186,25 @@
   "about": {
     "title": "À propos",
     "paragraphs": [
-      "De la configuration de serveurs sur Raspberry Pi au développement de bout en bout d'applications web et mobiles, j'aime comprendre comment chaque couche fonctionne réellement en coulisses.",
-      "Actuellement en Bachelor Informatique à Lyon Ynov Campus, j'ai consolidé cette approche lors de mon stage fullstack chez Le Geai éditions et à travers un parcours ouvert à l'international (volontariat européen, anglais courant)."
+      "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, je me concentre sur le développement d'applications web et mobiles maintenables, tout en cultivant une vraie compréhension des couches basses (serveur Proxmox personnel, Linux et Docker).",
+      "Actuellement en alternance d'un an au sein de Lyon Ynov Campus (développement de projets web en React, Supabase, Turso et mentorat d'étudiants) après un stage Fullstack chez Le Geai éditions, je m'appuie aussi sur un parcours ouvert à l'international (volontariat européen, anglais courant)."
     ],
     "facts": [
+      {
+        "label": "En cours",
+        "value": "Alternance 1 an à Lyon Ynov Campus (projets web & mentorat)"
+      },
       {
         "label": "Expérience",
         "value": "Stage Fullstack chez Le Geai éditions (Angular & Laravel)"
       },
-      { "label": "Formation", "value": "Bachelor Informatique - Lyon Ynov Campus" },
       { "label": "International", "value": "Volontariat européen · Anglais courant" },
-      { "label": "Mobilité", "value": "Lyon et métropole · Présentiel / hybride" }
+      { "label": "Mobilité", "value": "Lyon et métropole · Alternance 2 ans dès septembre 2027" }
     ]
   },
   "contact": {
     "title": "Contact",
-    "lead": "Vous recrutez un alternant Fullstack & Mobile à Lyon pour 2 ans dès l'été 2026 ? Envoyez un message directement ci-dessous.",
+    "lead": "Vous recrutez un alternant en développement Fullstack & Mobile à Lyon pour 2 ans dès septembre 2027 ? Envoyez un message directement ci-dessous.",
     "requiredNote": "Tous les champs sont requis (message : 10 caractères min.).",
     "fields": {
       "name": "Nom",
