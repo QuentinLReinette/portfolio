@@ -22,7 +22,7 @@ onMounted(() => {
   <button
     type="button"
     class="theme-toggle"
-    :aria-label="theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'"
+    aria-label="Mode sombre"
     :aria-pressed="theme === 'dark'"
     @click="toggleTheme"
   >

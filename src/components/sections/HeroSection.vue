@@ -102,6 +102,13 @@ const externalLinks = computed(() => {
   gap: 0.875rem;
 }
 
+@media (max-width: 479px) {
+  .hero-actions :deep(.btn-primary),
+  .hero-actions :deep(.btn-secondary) {
+    width: 100%;
+  }
+}
+
 .hero-external {
   display: flex;
   flex-wrap: wrap;

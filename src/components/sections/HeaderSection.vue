@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, onMounted, onUnmounted } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import contents from '@/assets/contents.json'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 
@@ -9,8 +9,16 @@ const profile = contents.profile
 const activeId = ref('')
 const isMenuOpen = ref(false)
 const menuButtonRef = ref(null)
+const drawerRef = ref(null)
 
 let observer = null
+
+function setBackgroundInert(inert) {
+  const mainEl = document.querySelector('main')
+  const footerEl = document.querySelector('footer')
+  if (mainEl) mainEl.inert = inert
+  if (footerEl) footerEl.inert = inert
+}
 
 function closeMenu(restoreFocus = false) {
   if (!isMenuOpen.value) return
@@ -40,15 +48,38 @@ function handleResize() {
   }
 }
 
-watch(isMenuOpen, (open) => {
+function handleScroll() {
+  if (window.scrollY < 40) {
+    activeId.value = ''
+    return
+  }
+  const nearBottom =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+  if (nearBottom) {
+    activeId.value = 'contact'
+  }
+}
+
+watch(isMenuOpen, async (open) => {
   document.body.style.overflow = open ? 'hidden' : ''
+  setBackgroundInert(open)
+  if (open) {
+    await nextTick()
+    const firstLink = drawerRef.value?.querySelector('a')
+    firstLink?.focus()
+  }
 })
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
   window.addEventListener('resize', handleResize)
+  window.addEventListener('scroll', handleScroll, { passive: true })
 
-  const sectionElements = navItems.map((item) => document.getElementById(item.id)).filter(Boolean)
+  const heroEl = document.getElementById('accueil')
+  const sectionElements = [
+    heroEl,
+    ...navItems.map((item) => document.getElementById(item.id)),
+  ].filter(Boolean)
 
   if (sectionElements.length > 0 && 'IntersectionObserver' in window) {
     observer = new IntersectionObserver(
@@ -57,7 +88,8 @@ onMounted(() => {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
         if (visible.length > 0) {
-          activeId.value = visible[0].target.id
+          const topId = visible[0].target.id
+          activeId.value = topId === 'accueil' ? '' : topId
         }
       },
       { rootMargin: '-20% 0px -60% 0px', threshold: [0.1, 0.4] },
@@ -70,7 +102,9 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
   window.removeEventListener('resize', handleResize)
+  window.removeEventListener('scroll', handleScroll)
   document.body.style.overflow = ''
+  setBackgroundInert(false)
   if (observer) {
     observer.disconnect()
     observer = null
@@ -122,6 +156,7 @@ onUnmounted(() => {
 
     <nav
       id="mobile-nav"
+      ref="drawerRef"
       class="mobile-drawer"
       :class="{ 'is-open': isMenuOpen }"
       :inert="!isMenuOpen"
@@ -161,6 +196,9 @@ onUnmounted(() => {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
