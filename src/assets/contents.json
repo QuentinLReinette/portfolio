@@ -2,7 +2,7 @@
   "profile": {
     "name": "Quentin Lucien-Reinette",
     "shortName": "Quentin L.R.",
-    "role": "Développeur Fullstack & Mobile",
+    "role": "Développeur Logiciel",
     "location": "Lyon, France",
     "availability": "Lyon · Alternance 2 ans · Sept. 2027",
     "rhythm": "2 sem. entreprise / 1 sem. formation",
@@ -10,8 +10,8 @@
     "languages": "Français (natif) · Anglais courant",
     "email": "",
     "links": {
-      "github": "",
-      "linkedin": "",
+      "github": "https://github.com/QuentinLReinette",
+      "linkedin": "https://linkedin.com/in/quentin-lucien-reinette",
       "cv": ""
     }
   },
@@ -22,13 +22,13 @@
     { "id": "contact", "label": "Contact" }
   ],
   "hero": {
-    "headline": "Concevoir des applications web et mobiles de bout en bout.",
-    "lead": "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y effectue actuellement mon alternance en développant des applications web tout en encadrant des étudiants. Je recherche une alternance de 2 ans en développement Fullstack & Mobile dès septembre 2027.",
+    "headline": "Concevoir des logiciels fiables, du back-end à l'interface.",
+    "lead": "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y effectue actuellement mon alternance en développant des applications web tout en encadrant des étudiants. Polyvalent (web, mobile, back-end), je recherche une alternance de 2 ans en développement logiciel dès septembre 2027.",
     "primaryCta": "Me contacter",
     "secondaryCta": "Explorer les projets",
     "portraitAlt": "Portrait de Quentin Lucien-Reinette",
     "meta": [
-      { "label": "Poste visé", "value": "Alternance 2 ans · Développeur Fullstack & Mobile" },
+      { "label": "Poste visé", "value": "Alternance 2 ans · Développeur Logiciel" },
       { "label": "Rythme", "value": "2 sem. entreprise / 1 sem. formation" },
       { "label": "Disponibilité", "value": "Lyon · Dès septembre 2027" }
     ]
@@ -145,7 +145,7 @@
   },
   "skills": {
     "title": "Compétences techniques",
-    "subtitle": "Stack de développement web et mobile démontrée en alternance, en stage et en projets, complétée par un socle système.",
+    "subtitle": "Stack de développement (web, mobile, back-end) démontrée en alternance, en stage et en projets, complétée par un socle système.",
     "groups": [
       {
         "name": "Front-end & Mobile",
@@ -186,7 +186,7 @@
   "about": {
     "title": "À propos",
     "paragraphs": [
-      "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, je me concentre sur le développement d'applications web et mobiles maintenables, tout en cultivant une vraie compréhension des couches basses (serveur Proxmox personnel, Linux et Docker).",
+      "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, je conçois des applications maintenables sur plusieurs terrains (web, mobile, back-end), tout en cultivant une vraie compréhension des couches basses (serveur Proxmox personnel, Linux et Docker).",
       "Actuellement en alternance d'un an au sein de Lyon Ynov Campus (développement de projets web en React, Supabase, Turso et mentorat d'étudiants) après un stage Fullstack chez Le Geai éditions, je m'appuie aussi sur un parcours ouvert à l'international (volontariat européen, anglais courant)."
     ],
     "facts": [
@@ -204,7 +204,7 @@
   },
   "contact": {
     "title": "Contact",
-    "lead": "Vous recrutez un alternant en développement Fullstack & Mobile à Lyon pour 2 ans dès septembre 2027 ? Envoyez un message directement ci-dessous.",
+    "lead": "Vous recrutez un alternant en développement logiciel à Lyon pour 2 ans dès septembre 2027 ? Envoyez un message directement ci-dessous.",
     "requiredNote": "Tous les champs sont requis (message : 10 caractères min.).",
     "fields": {
       "name": "Nom",

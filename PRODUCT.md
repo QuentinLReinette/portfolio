@@ -8,18 +8,18 @@ web
 
 ## Users
 
-- **Primary:** French-speaking tech recruiters, engineering managers, and hiring leads evaluating candidates for a 2-year Fullstack & Mobile alternance (apprenticeship) in or around Lyon.
+- **Primary:** French-speaking tech recruiters, engineering managers, and hiring leads evaluating candidates for a 2-year software development alternance (web, mobile, back-end, or fullstack) in or around Lyon.
 - **Job to be done:** Quickly verify Quentin Lucien-Reinette's technical breadth, concrete project work, professional readiness, and alternance availability, then initiate contact.
 
 ## Product Purpose
 
-A personal software developer portfolio for Quentin Lucien-Reinette (3rd year Bachelor Développement at Lyon Ynov Campus, currently in a 1-year alternance at Lyon Ynov Campus) to present his profile, development skills, and completed projects so hiring teams can assess fit and reach out about a 2-year Fullstack & Mobile developer alternance starting September 2027.
+A personal software developer portfolio for Quentin Lucien-Reinette (3rd year Bachelor Développement at Lyon Ynov Campus, currently in a 1-year alternance at Lyon Ynov Campus) to present his profile, development skills, and completed projects so hiring teams can assess fit and reach out about a 2-year software development alternance starting September 2027.
 
 Success means a recruiter or hiring manager understands Quentin's software development capabilities within a single visit and sends an interview or contact inquiry through the site.
 
 ## Positioning
 
-Software developer first (Fullstack & Mobile), backed by practical systems literacy (Proxmox home server on a small PC, Linux, Docker), real professional experience (current 1-year alternance at Lyon Ynov Campus building web projects with React, Supabase, and Turso plus mentoring students, and a prior Fullstack internship at Le Geai éditions), and international adaptability (European volunteering, fluent English). DevOps/infra skills support his developer profile rather than positioning him for an ops-only role.
+Versatile software developer (open across web, mobile, back-end, and fullstack rather than locked into one specialization), backed by practical systems literacy (Proxmox home server on a small PC, Linux, Docker), real professional experience (current 1-year alternance at Lyon Ynov Campus building web projects with React, Supabase, and Turso plus mentoring students, and a prior Fullstack internship at Le Geai éditions), and international adaptability (European volunteering, fluent English). DevOps/infra skills support his developer profile rather than positioning him for an ops-only role.
 
 ## Operating Context
 
@@ -36,7 +36,7 @@ Software developer first (Fullstack & Mobile), backed by practical systems liter
   - Validated contact form (`vee-validate` + `yup`) submitting to Formspree.
   - Static build deployed to GitHub Pages via GitHub Actions.
 - **Content & copy state:**
-  - Confirmed target is a **2-year software development alternance** (Fullstack & Mobile), starting **September 2027** (rhythm: 2 weeks in company / 1 week in training).
+  - Confirmed target is a **2-year software development alternance** (open across web, mobile, back-end, or fullstack), starting **September 2027** (rhythm: 2 weeks in company / 1 week in training).
   - Currently in **3rd year of Bachelor Développement** at Lyon Ynov Campus and currently in a **1-year alternance** at Lyon Ynov Campus (web projects with React, Supabase, Turso + student mentorship).
 - **Pending / undecided:**
   - Exact URLs for GitHub repositories, LinkedIn profile, downloadable CV PDF, direct email, and live project demos are planned by the user but not yet in the repository.
@@ -63,6 +63,6 @@ Software developer first (Fullstack & Mobile), backed by practical systems liter
 ## Product Principles
 
 1. **Proof over claims:** Ground the portfolio in real projects, real stack breadth (from Linux/Docker ops to fullstack & mobile), and real internship work rather than generic buzzwords.
-2. **Fast recruiter evaluation:** Make Quentin's target role (2-year Fullstack & Mobile alternance), capabilities, and contact path effortless to verify.
+2. **Fast recruiter evaluation:** Make Quentin's target role (2-year software development alternance), capabilities, and contact path effortless to verify.
 3. **Honest evidence:** Never fabricate project links, screenshots, metrics, or testimonials; leave slots ready for real assets the user provides.
 4. **Low-friction static delivery:** Preserve the fast, self-contained static Vue/Vite architecture, zero-flash theme switching, and Formspree delivery on GitHub Pages.
