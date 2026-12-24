@@ -15,63 +15,56 @@ defineEmits(['select'])
 
 <template>
   <article class="project-plate" :class="{ 'is-selected': isSelected }">
-    <button
-      :id="`trigger-${project.id}`"
-      type="button"
-      class="project-trigger"
-      :aria-expanded="isSelected"
-      :aria-controls="isSelected ? `dossier-${project.id}` : undefined"
-      @click="$emit('select', project.id)"
-    >
-      <div class="plate-head">
-        <span class="mono-label plate-index">{{ project.index }}</span>
-        <span class="mono-label plate-type" :class="{ 'is-featured': project.featured }">
-          {{ project.type }}
-        </span>
-      </div>
+    <div class="plate-head">
+      <span class="mono-label plate-index">{{ project.index }}</span>
+      <span class="mono-label plate-type" :class="{ 'is-featured': project.featured }">
+        {{ project.type }}
+      </span>
+    </div>
 
-      <h3 class="plate-title">{{ project.name }}</h3>
-      <p class="plate-summary">{{ project.summary }}</p>
+    <h3 class="plate-title">
+      <button
+        :id="`trigger-${project.id}`"
+        type="button"
+        class="project-trigger"
+        :aria-expanded="isSelected"
+        :aria-controls="isSelected ? `dossier-${project.id}` : undefined"
+        @click="$emit('select', project.id)"
+      >
+        {{ project.name }}
+      </button>
+    </h3>
 
-      <div class="plate-footer">
-        <ul class="plate-stack" aria-label="Technologies principales">
-          <li v-for="tech in project.stack.slice(0, 3)" :key="tech" class="mono-label stack-token">
-            {{ tech }}
-          </li>
-        </ul>
-        <span class="mono-label plate-action">
-          {{ isSelected ? '− Fermer' : '+ Fiche' }}
-        </span>
-      </div>
-    </button>
+    <p class="plate-summary">{{ project.summary }}</p>
+
+    <div class="plate-footer">
+      <ul class="plate-stack" aria-label="Technologies principales">
+        <li v-for="tech in project.stack.slice(0, 3)" :key="tech" class="mono-label stack-token">
+          {{ tech }}
+        </li>
+      </ul>
+      <span class="mono-label plate-action" aria-hidden="true">
+        {{ isSelected ? '− Fermer' : '+ Fiche' }}
+      </span>
+    </div>
   </article>
 </template>
 
 <style scoped>
 .project-plate {
+  position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 0.875rem;
   min-width: 0;
+  padding: 1.5rem 0;
   border-bottom: 1px solid var(--color-hairline);
   transition: background-color var(--duration-fast) ease;
 
   &.is-selected {
     background-color: var(--color-surface);
   }
-}
-
-.project-trigger {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.875rem;
-  width: 100%;
-  height: 100%;
-  padding: 1.5rem 0;
-  text-align: left;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
 
   &:hover .plate-action {
     text-decoration: underline;
@@ -102,6 +95,22 @@ defineEmits(['select'])
 .plate-title {
   color: var(--color-ink);
   overflow-wrap: break-word;
+}
+
+.project-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
 }
 
 .plate-summary {
@@ -143,16 +152,19 @@ defineEmits(['select'])
 
 @media (min-width: 1024px) {
   .project-plate {
+    height: 100%;
+    padding: 1.5rem 1.25rem;
     border-bottom: 0;
     border-right: 1px solid var(--color-hairline);
 
     &:last-child {
       border-right: 0;
     }
-  }
 
-  .project-trigger {
-    padding: 1.5rem 1.25rem;
+    &.is-selected {
+      border-top: 2px solid var(--color-ink);
+      margin-top: -1px;
+    }
   }
 }
 </style>

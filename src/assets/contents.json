@@ -57,6 +57,8 @@
           }
         ],
         "stack": ["Angular", "Laravel", "PHP", "SQL"],
+        "period": "",
+        "scope": "",
         "repoUrl": "",
         "demoUrl": ""
       },
@@ -80,6 +82,8 @@
           }
         ],
         "stack": ["Go", "JavaScript", "SQLite"],
+        "period": "",
+        "scope": "",
         "repoUrl": "",
         "demoUrl": ""
       },
@@ -103,6 +107,8 @@
           }
         ],
         "stack": ["React Native", "Supabase", "JavaScript"],
+        "period": "",
+        "scope": "",
         "repoUrl": "",
         "demoUrl": ""
       },
@@ -126,6 +132,8 @@
           { "layer": "Réseau local", "detail": "Partage de fichiers administré avec Samba" }
         ],
         "stack": ["Linux", "Docker", "Samba", "Raspberry Pi"],
+        "period": "",
+        "scope": "",
         "repoUrl": "",
         "demoUrl": ""
       }
