@@ -14,9 +14,20 @@ defineEmits(['close'])
 const rootRef = ref(null)
 const headingRef = ref(null)
 
-const safeRepoUrl = computed(() =>
-  isSafeUrl(props.project.repoUrl) ? props.project.repoUrl.trim() : '',
-)
+const safeRepoLinks = computed(() => {
+  if (Array.isArray(props.project.repos) && props.project.repos.length > 0) {
+    return props.project.repos
+      .filter((repo) => repo && isSafeUrl(repo.url))
+      .map((repo) => ({
+        label: repo.label || 'Code source',
+        url: repo.url.trim(),
+      }))
+  }
+  if (isSafeUrl(props.project.repoUrl)) {
+    return [{ label: 'Code source', url: props.project.repoUrl.trim() }]
+  }
+  return []
+})
 
 const safeDemoUrl = computed(() =>
   isSafeUrl(props.project.demoUrl) ? props.project.demoUrl.trim() : '',
@@ -76,15 +87,16 @@ defineExpose({
           </li>
         </ul>
 
-        <div v-if="safeRepoUrl || safeDemoUrl" class="dossier-links">
+        <div v-if="safeRepoLinks.length || safeDemoUrl" class="dossier-links">
           <a
-            v-if="safeRepoUrl"
-            :href="safeRepoUrl"
+            v-for="repo in safeRepoLinks"
+            :key="repo.url"
+            :href="repo.url"
             target="_blank"
             rel="noopener noreferrer"
             class="btn-primary"
           >
-            Code source ↗
+            {{ repo.label }} ↗
           </a>
           <a
             v-if="safeDemoUrl"

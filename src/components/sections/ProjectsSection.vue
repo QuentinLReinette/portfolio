@@ -194,7 +194,7 @@ onUnmounted(() => {
   }
 
   .projects-strip.is-secondary {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     margin-top: var(--space-lg);
     border-top: 1px solid var(--color-hairline);
   }

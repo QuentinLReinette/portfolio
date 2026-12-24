@@ -51,7 +51,7 @@
             "layer": "Données & API",
             "detail": "Authentification et persistance via Supabase et Turso"
           },
-          { "layer": "Encadrement", "detail": "Revues de code, débogage et interventions en cours" }
+          { "layer": "Mentorat", "detail": "Revues de code, débogage et interventions en cours" }
         ],
         "stack": ["React", "Supabase", "Turso", "JavaScript"],
         "period": "1 an",
@@ -79,25 +79,34 @@
         "demoUrl": ""
       },
       {
-        "id": "forum-fullstack",
+        "id": "project-manager",
         "index": "03",
-        "name": "Forum Fullstack",
-        "type": "Fullstack · API",
+        "name": "Project Manager",
+        "type": "Fullstack · 2 dépôts",
         "featured": false,
-        "summary": "Forum web complet conçu de zéro avec gestion des comptes, sujets et discussions.",
-        "role": "Conception intégrale du serveur, du contrôle d'accès par session et de l'interface client.",
+        "summary": "Application collaborative de gestion de projet type Kanban, structurée en deux dépôts découplés client et serveur.",
+        "role": "Conception de l'API REST sécurisée (JWT, Bcrypt, transactions atomiques, pooling), propagation de contexte et intégration du client Kanban.",
         "architecture": [
-          { "layer": "Serveur", "detail": "API REST en Go avec routage et middleware d'auth" },
-          { "layer": "Client", "detail": "Vues dynamiques en JavaScript" },
+          { "layer": "Front-end", "detail": "Client collaboratif Kanban en React & TypeScript" },
           {
-            "layer": "Persistance",
-            "detail": "Schéma relationnel SQLite (utilisateurs, fils, messages)"
-          }
+            "layer": "API & Sécurité",
+            "detail": "Go, GORM, middleware JWT/CORS et propagation context."
+          },
+          { "layer": "Données & Infra", "detail": "MySQL 8.0, transactions et Docker Compose" }
         ],
-        "stack": ["Go", "JavaScript", "SQLite"],
+        "stack": ["Go", "React", "TypeScript", "MySQL", "Docker"],
         "period": "",
         "scope": "",
-        "repoUrl": "",
+        "repos": [
+          {
+            "label": "Code API (Go)",
+            "url": "https://github.com/QuentinLReinette/project-manager-api"
+          },
+          {
+            "label": "Code Front (React)",
+            "url": "https://github.com/QuentinLReinette/project-manager-web"
+          }
+        ],
         "demoUrl": ""
       },
       {
@@ -123,19 +132,44 @@
         "demoUrl": ""
       },
       {
-        "id": "homelab-proxmox",
+        "id": "hero-arena",
         "index": "05",
+        "name": "HeroArena",
+        "type": "Desktop · C# / MVVM",
+        "featured": false,
+        "summary": "Jeu de combat au tour par tour sous Windows, inspiré des classiques Pokémon, avec comptes joueurs et base de sorts.",
+        "role": "Architecture MVVM complète, moteur de combat asynchrone, gestion des héros/sorts et interface dynamique avec barres de PV et journal d'actions.",
+        "architecture": [
+          { "layer": "Interface", "detail": "WPF et pattern MVVM (CommunityToolkit.Mvvm)" },
+          {
+            "layer": "Moteur",
+            "detail": "Logique de combat asynchrone au tour par tour en C# / .NET"
+          },
+          {
+            "layer": "Persistance",
+            "detail": "Entity Framework Core et SQL Server (comptes, héros, sorts)"
+          }
+        ],
+        "stack": ["C#", ".NET", "WPF", "SQL Server"],
+        "period": "",
+        "scope": "",
+        "repoUrl": "https://github.com/QuentinLReinette/HeroArena",
+        "demoUrl": ""
+      },
+      {
+        "id": "homelab-proxmox",
+        "index": "06",
         "name": "Homelab Proxmox",
         "type": "Infra · Auto-hébergé",
         "featured": false,
         "summary": "Serveur personnel virtualisé sur mini PC pour héberger et tester mes environnements en continu.",
         "role": "Installation de la machine, isolation des services, gestion du partage réseau et maintenance courante.",
         "architecture": [
-          { "layer": "Hyperviseur", "detail": "Proxmox VE sur un petit PC dédié" },
-          { "layer": "Services", "detail": "Machines virtuelles Linux et conteneurs Docker" },
+          { "layer": "Hyperviseur", "detail": "Proxmox VE sur un PC dédié" },
+          { "layer": "Services", "detail": "Machines virtuelles et conteneurs Linux" },
           { "layer": "Réseau local", "detail": "Partages de fichiers sous Samba" }
         ],
-        "stack": ["Proxmox", "Linux", "Docker", "Samba"],
+        "stack": ["Proxmox", "Linux"],
         "period": "",
         "scope": "",
         "repoUrl": "",
@@ -153,23 +187,24 @@
           { "label": "React / React Native", "icon": "react" },
           { "label": "Angular", "icon": "angular" },
           { "label": "Vue.js", "icon": "vue.js" },
-          { "label": "JavaScript", "icon": "javascript" }
+          { "label": "JavaScript / TypeScript", "icon": "javascript" }
         ]
       },
       {
         "name": "Back-end & Données",
         "items": [
-          { "label": "Supabase / Turso", "icon": "supabase" },
-          { "label": "PHP / Laravel", "icon": "php" },
           { "label": "Go", "icon": "go" },
-          { "label": "SQL / SQLite", "icon": "sql" }
+          { "label": "C# / .NET", "icon": "csharp" },
+          { "label": "PHP / Laravel", "icon": "php" },
+          { "label": "SQL / Supabase / Turso", "icon": "sql" }
         ]
       },
       {
         "name": "Environnement & Déploiement",
         "items": [
           { "label": "Linux", "icon": "linux" },
-          { "label": "Docker", "icon": "docker" }
+          { "label": "Docker", "icon": "docker" },
+          { "label": "Proxmox", "icon": "proxmox" }
         ]
       }
     ],
@@ -178,7 +213,6 @@
       "items": [
         { "label": "Python", "icon": "python" },
         { "label": "Java", "icon": "java" },
-        { "label": "C#", "icon": "csharp" },
         { "label": "Flutter", "icon": "flutter" }
       ]
     }
