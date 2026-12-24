@@ -1,6 +1,6 @@
 ---
 name: Quentin Lucien-Reinette Portfolio
-description: Hairline-ruled technical plate portfolio for a Lyon-based Fullstack & Mobile software developer.
+description: Hairline-ruled technical plate portfolio for a Lyon-based software developer.
 colors:
   periwinkle-seal: '#dcddf3'
   periwinkle-seal-dark: '#262840'
@@ -114,7 +114,7 @@ components:
     backgroundColor: 'transparent'
     textColor: '{colors.graphite-ink}'
     rounded: '{rounded.none}'
-    padding: '1.5rem 1.35rem'
+    padding: '1.5rem 1.25rem'
   project-plate-selected:
     backgroundColor: '{colors.plate-surface}'
     textColor: '{colors.graphite-ink}'
@@ -176,7 +176,7 @@ An achromatic drafting palette of graphite ink on uncoated stock, paired with a 
 ### Neutral (Light Plate)
 
 - **Uncoated Stock** (`#f5f4f6`): Primary page canvas (`--color-bg`) and form input fill, subtly drifted across the viewport via a radial gradient from **Warm Stock Edge** (`#faf6f5`) at top-left to **Cool Stock Edge** (`#eef3ef`) at bottom-right.
-- **Plate Surface** (`#ffffff`): Elevated flat surfaces including the portrait frame mat, selected project plate, expanded project dossier, skill items, facts table, and contact form container.
+- **Plate Surface** (`#ffffff`): Elevated flat surfaces including the portrait frame mat, selected project plate, expanded project dossier, facts table, and contact form container.
 - **Recessed Stock** (`#efeff1`): Subtle inset fill for technology stack chips inside an expanded project dossier.
 - **Graphite Ink** (`#16181a`): Primary body text, headings, primary button fill, active navigation underline, `:focus-visible` outline (`--color-hairline-strong`), and registration crosshairs.
 - **Slate Caption** (`#4a4e54`): Secondary body copy, lead paragraphs, project summaries, metadata labels, and inactive navigation links.
@@ -216,9 +216,9 @@ An achromatic drafting palette of graphite ink on uncoated stock, paired with a 
 
 A single-column stacked plate flow bounded by `.plate-container` (`max-width: 1344px`, fluid horizontal gutter `clamp(1.25rem, 3.5vw, 3rem)`) beneath a sticky `72px` header (`--header-height: 72px`). Anchor targets apply `scroll-margin-top: calc(var(--header-height) + 1.5rem)` so sticky navigation never clips section headings.
 
-- **Spacing Scale:** Built on 7 custom properties from `--space-2xs` (`0.25rem`) through `--space-2xl` (`4.5rem`). Major sections (`Skills`, `About`, `Contact`) use `--space-2xl` (`4.5rem`) vertical rhythm; `Projects` uses `--space-xl` (`3rem`); `Hero` uses fluid `clamp(2rem, 4vw, 3.25rem)` so the 4-column project strip anchors cleanly near the first viewport fold.
+- **Spacing Scale:** Built on 7 custom properties from `--space-2xs` (`0.25rem`) through `--space-2xl` (`4.5rem`). Major sections (`Skills`, `About`, `Contact`) use `--space-2xl` (`4.5rem`) vertical rhythm; `Projects` uses `--space-xl` (`3rem`); `Hero` uses fluid `clamp(2rem, 4vw, 3.25rem)` so the featured experiences strip anchors cleanly near the first viewport fold.
 - **Breakpoints:**
-  - `480px`: Definition rows (`.arch-row`, `.fact-row`) transition from stacked single-column to 2-column label/value rows.
+  - `480px`: Hero primary/secondary buttons switch from full-width stacked to inline wrap; definition rows (`.arch-row`, `.fact-row`) transition from stacked single-column to 2-column label/value rows.
   - `640px`: Hero metadata expands to 3 columns.
   - `900px`: Desktop navigation replaces the mobile drawer; Skills becomes 3 columns; About (`1.15fr 1fr`) and Contact (`0.9fr 1.1fr`) split into 2-column grids with `4rem` gap.
   - `960px`: Hero adopts its asymmetric 2-column grid (`minmax(0, 1.45fr) minmax(300px, 380px)` with `3rem` gap).
@@ -229,7 +229,7 @@ A single-column stacked plate flow bounded by `.plate-container` (`max-width: 13
 
 This system uses **zero drop shadows** (`box-shadow` is never applied). Depth is strictly architectural and flat, constructed through:
 
-1. **1px Drafting Hairlines** (`--color-hairline`) separating major sections, table rows, and the 4-column project strip.
+1. **1px Drafting Hairlines** (`--color-hairline`) separating major sections, table rows, and the grouped experience and project strips.
 2. **1px Strong Ink Borders** (`--color-hairline-strong`) framing active states such as the expanded technical dossier and secondary buttons.
 3. **Tonal Plate Stepping** from Uncoated Stock (`#f5f4f6`) to Pure Plate Surface (`#ffffff`) for cards, forms, and the portrait mat, plus a fixed subtle radial stock drift (`--color-bg-warm` → `--color-bg` → `--color-bg-cool`).
 4. **Surface Scrim** (`rgba(22, 24, 26, 0.45)`) exclusively behind the open mobile navigation drawer.
@@ -282,17 +282,17 @@ Compact zero-radius monospace tags.
 
 ### Project Plate & Technical Dossier (`.project-plate`, `.project-dossier`)
 
-The signature interactive component: a 4-column hairline-divided strip of clickable project plates that expand a full-width architectural dossier below.
+The signature interactive component: grouped hairline-divided strips (`Expériences professionnelles` in 2 columns over `Projets techniques` in 3 columns at `≥1024px`, headed by `.mono-label` group titles) of clickable project plates that expand a full-width architectural dossier inline on mobile or beneath the active group on desktop.
 
-- **Project Plate:** Full-height `<button>` (`1.5rem 1.35rem` on desktop) showing monospace index, type badge (featured internship highlighted in Periwinkle Seal), title, summary, 3-item stack preview, and `+ Fiche` / `− Fermer` toggle. Selected plate steps to `--color-surface`; hover underlines the action cue.
-- **Technical Dossier:** Full-width `--color-surface` container bordered in `1px solid var(--color-hairline-strong)` with `clamp(1.25rem, 3vw, 2rem)` padding, pairing role, stack chips, and optional repo/demo buttons on the left with a `120px 1fr` hairline-ruled architecture layer table on the right.
+- **Project Plate:** Full-height card (`1.5rem 1.25rem` on desktop) with a stretched heading `<button>` showing monospace index, optional source-code indicator (`Code ↗` / `2 dépôts ↗`), type badge (featured experiences highlighted in Periwinkle Seal), title, summary, `·`-delimited 3-item stack preview, and `+ Fiche` / `− Fermer` toggle. Selected plate steps to `--color-surface` with a `2px solid var(--color-ink)` top bar on desktop (and inset `-0.75rem` bleed with `0.75rem` padding on mobile); hover underlines the action cue.
+- **Technical Dossier:** Full-width `--color-surface` container bordered in `1px solid var(--color-hairline-strong)` with `clamp(1.25rem, 3vw, 2rem)` padding, pairing optional `period · scope` metadata, role, stack chips, and single or multi-repository / demo buttons on the left with a `120px 1fr` hairline-ruled architecture layer table on the right. Dismissible via the close button or `Escape` inside `#projets`, restoring focus to the triggering plate.
 
 ### Form Controls & Feedback Banners (`.contact-form`, `input`, `textarea`, `.form-banner`)
 
-Structured French Formspree intake inside a `--color-surface` bordered frame (`clamp(1.25rem, 3vw, 2rem)` padding).
+Structured French Formspree intake inside a `--color-surface` bordered frame (`clamp(1.25rem, 3vw, 2rem)` padding) with silent `sessionStorage` draft restore and a hidden `_gotcha` honeypot field.
 
-- **Inputs & Textareas:** Full-width `0.75rem 0.875rem` padding, `0px` radius, `--color-bg` fill, `1px solid var(--color-input-border)` border (`textarea` `min-height: 130px`, vertical resize). Border shifts to `--color-ink` on `:focus` and `--color-error` on `[aria-invalid="true"]`.
-- **Feedback:** Inline `0.875rem` `--color-error` validation messages (`role="alert"`) and `1px`-bordered `.form-banner` boxes (`role="status"` for success, `role="alert"` for error).
+- **Inputs & Textareas:** Full-width `0.75rem 0.875rem` padding, `0px` radius, `--color-bg` fill, `1px solid var(--color-input-border)` border (`textarea` `min-height: 130px`, vertical resize, paired with a monospace `#contact-message-count` counter showing `length / 2000 · min. 10`). Border shifts to `--color-ink` on `:focus` and `--color-error` on `[aria-invalid="true"]`.
+- **Feedback:** Inline `0.875rem` `--color-error` field messages, permanently mounted `role="status"` and `role="alert"` live regions (hidden with `.sr-only` when inactive to avoid empty flex gaps), and `1px`-bordered `.form-banner` boxes with a direct email or LinkedIn fallback on error.
 
 ### Crosshair Portrait Stage (`.portrait-stage`, `.portrait-frame`)
 

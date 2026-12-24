@@ -23,7 +23,7 @@
   ],
   "hero": {
     "headline": "Concevoir des logiciels fiables, du back-end à l'interface.",
-    "lead": "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y effectue actuellement mon alternance en développant des applications web tout en encadrant des étudiants. Polyvalent (web, back-end, desktop), je conçois des logiciels maintenables du serveur jusqu'à l'interface.",
+    "lead": "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y effectue actuellement mon alternance en développant des applications web tout en encadrant des étudiants. Polyvalent (web, mobile, back-end), je recherche une alternance de 2 ans en développement logiciel dès septembre 2027.",
     "primaryCta": "Me contacter",
     "secondaryCta": "Explorer les projets",
     "portraitAlt": "Portrait de Quentin Lucien-Reinette",
@@ -157,7 +157,7 @@
   },
   "skills": {
     "title": "Compétences techniques",
-    "subtitle": "Stack de développement (web, back-end, desktop) démontrée en alternance, en stage et en projets, complétée par un socle système.",
+    "subtitle": "Stack de développement démontrée en alternance, en stage et en projets, complétée par un socle système.",
     "groups": [
       {
         "name": "Front-end",
