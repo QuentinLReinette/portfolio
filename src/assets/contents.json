@@ -204,7 +204,8 @@
         "items": [
           { "label": "Linux", "icon": "linux" },
           { "label": "Docker", "icon": "docker" },
-          { "label": "Proxmox", "icon": "proxmox" }
+          { "label": "Proxmox", "icon": "proxmox" },
+          { "label": "Git / GitHub Actions", "icon": "git" }
         ]
       }
     ],
