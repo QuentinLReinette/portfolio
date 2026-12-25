@@ -264,17 +264,20 @@ onUnmounted(() => {
       >
         <p class="form-note mono-label">{{ contact.requiredNote }}</p>
 
-        <input
-          v-model="honeypot"
-          type="text"
-          name="_gotcha"
-          class="sr-only"
-          tabindex="-1"
-          autocomplete="off"
-          data-lpignore="true"
-          data-1p-ignore="true"
-          aria-hidden="true"
-        />
+        <div class="sr-only" aria-hidden="true">
+          <label for="contact-gotcha">Ne pas remplir ce champ</label>
+          <input
+            id="contact-gotcha"
+            v-model="honeypot"
+            type="text"
+            name="_gotcha"
+            tabindex="-1"
+            autocomplete="off"
+            data-lpignore="true"
+            data-1p-ignore="true"
+            aria-hidden="true"
+          />
+        </div>
 
         <div class="field-group">
           <label for="contact-name" class="mono-label">{{ contact.fields.name }}</label>
