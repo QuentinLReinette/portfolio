@@ -236,7 +236,7 @@ const externalLinks = computed(() => {
   }
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1220px) {
   .hero-availability {
     display: none;
   }

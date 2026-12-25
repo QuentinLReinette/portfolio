@@ -134,6 +134,11 @@ test.describe('Portfolio regression suite', () => {
     await toggle.click()
     await expect(page.locator('#mobile-nav')).toHaveClass(/is-open/)
 
+    const drawerOverflowY = await page
+      .locator('#mobile-nav')
+      .evaluate((el) => getComputedStyle(el).overflowY)
+    expect(drawerOverflowY).toBe('auto')
+
     const inertStateOpen = await page.evaluate(() => ({
       skip: document.querySelector('.skip-link')?.inert,
       main: document.querySelector('main')?.inert,
@@ -254,7 +259,7 @@ test.describe('Portfolio regression suite', () => {
     }
   })
 
-  test('availability seal hands off cleanly between tablet (<1120px) and desktop (>=1120px)', async ({
+  test('availability seal hands off cleanly between tablet (<1220px) and desktop (>=1220px)', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 960, height: 900 })
@@ -262,9 +267,28 @@ test.describe('Portfolio regression suite', () => {
     await expect(page.locator('.hero-availability')).toBeVisible()
     await expect(page.locator('.site-header .availability-seal')).toBeHidden()
 
-    await page.setViewportSize({ width: 1200, height: 900 })
+    await page.setViewportSize({ width: 1280, height: 900 })
     await expect(page.locator('.hero-availability')).toBeHidden()
     await expect(page.locator('.site-header .availability-seal')).toBeVisible()
+  })
+
+  test('dark mode print resets ink and background tokens for legible PDF export', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/')
+    await page.locator('.theme-toggle').click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+
+    await page.emulateMedia({ media: 'print' })
+    const printTokens = await page.evaluate(() => {
+      const style = getComputedStyle(document.documentElement)
+      return {
+        bg: style.getPropertyValue('--color-bg').trim(),
+        ink: style.getPropertyValue('--color-ink').trim(),
+      }
+    })
+    expect(printTokens).toEqual({ bg: '#ffffff', ink: '#16181a' })
   })
 
   test('prefers-reduced-motion collapses duration tokens and disables smooth scrolling', async ({
@@ -299,8 +323,8 @@ test.describe('Portfolio regression suite', () => {
     const message = page.locator('#contact-message')
     const counter = page.locator('#contact-message-count')
 
-    await message.fill('   abc   ')
-    await expect(counter).toContainText('9 / 2000')
+    await message.fill('   abcde   ')
+    await expect(counter).toContainText('11 / 2000')
     await expect(counter).not.toHaveClass(/is-ready/)
 
     await message.fill('Bonjour, nous cherchons un alternant pour 2027.')

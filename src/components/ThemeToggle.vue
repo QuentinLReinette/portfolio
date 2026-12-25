@@ -44,7 +44,7 @@ onMounted(() => {
   min-height: 44px;
   padding: 0;
   background: transparent;
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--color-input-border);
   border-radius: 0;
   cursor: pointer;
   transition:
@@ -82,6 +82,13 @@ onMounted(() => {
   &.moon {
     -webkit-mask-image: url('../assets/icons/moon.svg');
     mask-image: url('../assets/icons/moon.svg');
+  }
+}
+
+@media (forced-colors: active) {
+  .theme-toggle-icon {
+    forced-color-adjust: none;
+    background-color: ButtonText;
   }
 }
 </style>

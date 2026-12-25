@@ -20,6 +20,7 @@ const submitStatus = ref('idle')
 const submitMessage = ref('')
 const validationSummary = ref('')
 const messageLength = ref(0)
+const trimmedMessageLength = ref(0)
 const honeypot = ref('')
 
 const directEmail = computed(() => {
@@ -87,6 +88,7 @@ function clearDraft() {
 
 function handleMessageInput(event) {
   messageLength.value = event.target.value.length
+  trimmedMessageLength.value = event.target.value.trim().length
   saveDraft()
 }
 
@@ -166,6 +168,7 @@ async function onSubmit(values) {
       submitMessage.value = contact.success
       formRef.value?.resetForm()
       messageLength.value = 0
+      trimmedMessageLength.value = 0
       honeypot.value = ''
       clearDraft()
     } else if (response.status === 429) {
@@ -213,6 +216,7 @@ onMounted(() => {
       )
       if (typeof draft.message === 'string') {
         messageLength.value = draft.message.length
+        trimmedMessageLength.value = draft.message.trim().length
       }
     }
   } catch {
@@ -266,7 +270,9 @@ onUnmounted(() => {
           name="_gotcha"
           class="sr-only"
           tabindex="-1"
-          autocomplete="new-password"
+          autocomplete="off"
+          data-lpignore="true"
+          data-1p-ignore="true"
           aria-hidden="true"
         />
 
@@ -320,7 +326,7 @@ onUnmounted(() => {
               class="mono-label char-count"
               :class="{
                 'is-ready':
-                  messageLength >= MIN_MESSAGE_LENGTH && messageLength < MAX_MESSAGE_LENGTH,
+                  trimmedMessageLength >= MIN_MESSAGE_LENGTH && messageLength < MAX_MESSAGE_LENGTH,
                 'is-limit': messageLength >= MAX_MESSAGE_LENGTH,
               }"
               aria-live="off"
@@ -454,9 +460,10 @@ onUnmounted(() => {
 
 .label-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.25rem 0.75rem;
 }
 
 .char-count {

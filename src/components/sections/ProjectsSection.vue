@@ -55,8 +55,18 @@ async function handleSelect(id) {
     return
   }
 
+  const triggerEl = document.getElementById(`trigger-${id}`)
+  const prevTop = triggerEl?.getBoundingClientRect().top
+
   selectedId.value = id
   await nextTick()
+
+  if (triggerEl && typeof prevTop === 'number') {
+    const delta = triggerEl.getBoundingClientRect().top - prevTop
+    if (Math.abs(delta) > 1) {
+      window.scrollBy({ top: delta, behavior: 'instant' })
+    }
+  }
 
   if (isDesktop.value) {
     if (selectedFeatured.value) {

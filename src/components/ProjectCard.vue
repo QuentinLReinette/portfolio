@@ -110,9 +110,10 @@ const repoBadge = computed(() => {
 
 .plate-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.4rem 0.75rem;
 }
 
 .plate-meta-left {
@@ -129,10 +130,12 @@ const repoBadge = computed(() => {
   padding: 0.15rem 0.45rem;
   border: 1px solid var(--color-hairline);
   color: var(--color-ink);
+  white-space: nowrap;
 }
 
 .plate-type {
   color: var(--color-ink-muted);
+  text-align: right;
 
   &.is-featured {
     padding: 0.2rem 0.5rem;

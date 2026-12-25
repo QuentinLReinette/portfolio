@@ -37,7 +37,9 @@ const externalLinks = computed(() => {
           {{ link.label }} <span aria-hidden="true">↗</span>
           <span class="sr-only"> (nouvel onglet)</span>
         </a>
-        <a href="#accueil" class="footer-link mono-label">Haut de page ↑</a>
+        <a href="#accueil" class="footer-link mono-label">
+          Haut de page <span aria-hidden="true">↑</span>
+        </a>
       </div>
     </div>
   </footer>

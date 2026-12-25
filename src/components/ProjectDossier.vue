@@ -71,7 +71,7 @@ defineExpose({
         <p ref="headingRef" class="dossier-title" tabindex="-1">{{ project.name }}</p>
       </div>
       <button type="button" class="btn-secondary dossier-close" @click="$emit('close')">
-        Fermer ×
+        Fermer <span aria-hidden="true">×</span>
       </button>
     </div>
 
@@ -110,6 +110,9 @@ defineExpose({
             <span class="sr-only"> (nouvel onglet)</span>
           </a>
         </div>
+        <p v-else-if="project.codeNote" class="mono-label dossier-code-note">
+          {{ project.codeNote }}
+        </p>
       </div>
 
       <div class="dossier-col">
@@ -210,6 +213,11 @@ defineExpose({
   margin-top: 0.75rem;
 }
 
+.dossier-code-note {
+  margin-top: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
 .arch-list {
   display: flex;
   flex-direction: column;
@@ -246,7 +254,7 @@ defineExpose({
 
 @media (min-width: 480px) {
   .arch-row {
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 155px 1fr;
     gap: 1rem;
   }
 }

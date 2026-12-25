@@ -57,7 +57,8 @@
         "period": "1 an",
         "scope": "",
         "repoUrl": "",
-        "demoUrl": ""
+        "demoUrl": "",
+        "codeNote": "Projets internes - code non public"
       },
       {
         "id": "le-geai-editions",
@@ -76,7 +77,8 @@
         "period": "",
         "scope": "",
         "repoUrl": "",
-        "demoUrl": ""
+        "demoUrl": "",
+        "codeNote": "Site client - dépôt privé"
       },
       {
         "id": "project-manager",
@@ -151,7 +153,8 @@
         "period": "",
         "scope": "",
         "repoUrl": "",
-        "demoUrl": ""
+        "demoUrl": "",
+        "codeNote": "Infrastructure personnelle auto-hébergée"
       }
     ]
   },
@@ -215,7 +218,7 @@
   },
   "contact": {
     "title": "Contact",
-    "lead": "Vous recrutez un alternant en développement logiciel à Lyon pour 2 ans dès septembre 2027 ? Envoyez un message directement ci-dessous.",
+    "lead": "Vous recrutez un alternant en développement logiciel à Lyon pour 2 ans dès septembre 2027 ? Envoyez un message directement via ce formulaire.",
     "requiredNote": "Tous les champs sont requis.",
     "fields": {
       "name": "Nom",

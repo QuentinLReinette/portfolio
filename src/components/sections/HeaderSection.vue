@@ -254,6 +254,7 @@ onUnmounted(() => {
   padding: 0;
   color: var(--color-ink-muted);
   text-decoration: none;
+  white-space: nowrap;
   transition: color var(--duration-fast) ease;
 
   &:hover,
@@ -294,7 +295,7 @@ onUnmounted(() => {
   min-height: 44px;
   padding: 0;
   background: transparent;
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--color-input-border);
   border-radius: 0;
   cursor: pointer;
 
@@ -362,6 +363,8 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 45;
   transform: translateX(100%);
   visibility: hidden;
@@ -397,6 +400,19 @@ onUnmounted(() => {
   }
 }
 
+@media (forced-colors: active) {
+  .menu-bars,
+  .menu-bars::before,
+  .menu-bars::after {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+
+  .menu-bars.is-open {
+    background-color: transparent;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mobile-drawer,
   .menu-bars,
@@ -418,7 +434,7 @@ onUnmounted(() => {
   }
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1220px) {
   .desktop-nav {
     gap: 2rem;
   }
