@@ -3,10 +3,13 @@ import contents from '@/assets/contents.json'
 
 const skills = contents.skills
 
-const iconModules = import.meta.glob('../../assets/icons/*.svg', {
-  eager: true,
-  import: 'default',
-})
+const iconModules = import.meta.glob(
+  ['../../assets/icons/*.svg', '!../../assets/icons/sun.svg', '!../../assets/icons/moon.svg'],
+  {
+    eager: true,
+    import: 'default',
+  },
+)
 
 function resolveIcon(iconName) {
   if (!iconName) return ''
@@ -34,6 +37,8 @@ function resolveIcon(iconName) {
                 aria-hidden="true"
                 width="20"
                 height="20"
+                loading="lazy"
+                decoding="async"
                 class="skill-icon"
               />
               <span class="skill-name">{{ item.label }}</span>
@@ -53,6 +58,8 @@ function resolveIcon(iconName) {
               aria-hidden="true"
               width="16"
               height="16"
+              loading="lazy"
+              decoding="async"
               class="secondary-icon"
             />
             <span class="secondary-name">{{ item.label }}</span>

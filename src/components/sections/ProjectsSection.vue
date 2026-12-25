@@ -96,7 +96,7 @@ onUnmounted(() => {
 
       <template v-if="projects.items?.length">
         <div v-if="featuredProjects.length" class="projects-group">
-          <h3 class="group-heading mono-label">Expériences professionnelles</h3>
+          <p class="group-heading mono-label">Expériences professionnelles</p>
           <div class="projects-strip is-featured">
             <div v-for="project in featuredProjects" :key="project.id" class="project-slot">
               <ProjectCard
@@ -122,7 +122,7 @@ onUnmounted(() => {
         </div>
 
         <div v-if="secondaryProjects.length" class="projects-group is-secondary-group">
-          <h3 class="group-heading mono-label">Projets techniques</h3>
+          <p class="group-heading mono-label">Projets techniques</p>
           <div class="projects-strip is-secondary">
             <div v-for="project in secondaryProjects" :key="project.id" class="project-slot">
               <ProjectCard

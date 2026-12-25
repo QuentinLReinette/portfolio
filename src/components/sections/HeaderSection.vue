@@ -315,6 +315,14 @@ onUnmounted(() => {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .menu-bars,
+  .menu-bars::before,
+  .menu-bars::after {
+    transition: none;
+  }
+}
+
 .drawer-backdrop {
   position: fixed;
   inset: var(--header-height) 0 0 0;
