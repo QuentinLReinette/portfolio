@@ -236,12 +236,18 @@ section[id] {
   .btn-primary,
   .btn-secondary,
   .availability-seal,
+  .hero-availability,
   .theme-toggle {
     border: 1px solid ButtonText;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+
   html {
     scroll-behavior: auto;
   }

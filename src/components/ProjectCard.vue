@@ -58,6 +58,9 @@ const repoBadge = computed(() => {
         <li v-for="tech in project.stack.slice(0, 3)" :key="tech" class="mono-label stack-token">
           {{ tech }}
         </li>
+        <li v-if="project.stack.length > 3" class="mono-label stack-token">
+          +{{ project.stack.length - 3 }}
+        </li>
       </ul>
       <span class="mono-label plate-action" aria-hidden="true">
         {{ isSelected ? '− Fermer' : '+ Fiche' }}
@@ -80,6 +83,7 @@ const repoBadge = computed(() => {
 
   &.is-selected {
     background-color: var(--color-surface);
+    border-left: 2px solid var(--color-ink);
     margin-inline: -0.75rem;
     padding-inline: 0.75rem;
   }
@@ -122,6 +126,8 @@ const repoBadge = computed(() => {
 }
 
 .plate-repo {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--color-hairline);
   color: var(--color-ink);
 }
 
@@ -213,6 +219,7 @@ const repoBadge = computed(() => {
     &.is-selected {
       margin-inline: 0;
       padding-inline: 1.25rem;
+      border-left: 0;
       border-top: 2px solid var(--color-ink);
       margin-top: -1px;
     }

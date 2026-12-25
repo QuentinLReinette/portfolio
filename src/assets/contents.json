@@ -23,7 +23,7 @@
   ],
   "hero": {
     "headline": "Concevoir des logiciels fiables, du back-end à l'interface.",
-    "lead": "Quentin Lucien-Reinette — étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y développe des applications web en alternance tout en accompagnant des étudiants. Polyvalent (web, applicatif, back-end), je m'adapte aussi bien aux interfaces qu'aux architectures serveur.",
+    "lead": "Quentin Lucien-Reinette - étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y développe des applications web en alternance tout en accompagnant des étudiants. Polyvalent (web, applicatif, back-end), je m'adapte aussi bien aux interfaces qu'aux architectures serveur.",
     "primaryCta": "Me contacter",
     "secondaryCta": "Explorer les projets",
     "portraitAlt": "Portrait de Quentin Lucien-Reinette",
@@ -206,7 +206,10 @@
     "facts": [
       { "label": "Formation", "value": "3e année Bachelor Développement · Lyon Ynov Campus" },
       { "label": "Langues", "value": "Français (natif) · Anglais (courant)" },
-      { "label": "Engagement", "value": "Volontariat européen · Mentorat B1/B2" },
+      {
+        "label": "Engagement",
+        "value": "Volontariat européen · Mentorat d'étudiants (1re/2e année)"
+      },
       { "label": "Zone", "value": "Lyon et métropole" }
     ]
   },

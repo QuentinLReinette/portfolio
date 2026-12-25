@@ -22,6 +22,7 @@ const externalLinks = computed(() => {
     <div class="plate-container hero-grid">
       <div class="hero-copy">
         <h1>{{ hero.headline }}</h1>
+        <p class="hero-availability mono-label">{{ profile.availability }}</p>
         <p class="hero-lead">{{ hero.lead }}</p>
 
         <div class="hero-actions">
@@ -88,6 +89,14 @@ const externalLinks = computed(() => {
   flex-direction: column;
   gap: 1.5rem;
   min-width: 0;
+}
+
+.hero-availability {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.45rem 0.8rem;
+  background-color: var(--color-seal-bg);
+  color: var(--color-seal-ink);
 }
 
 .hero-lead {
@@ -224,6 +233,12 @@ const externalLinks = computed(() => {
   .hero-grid {
     grid-template-columns: minmax(0, 1.45fr) minmax(300px, 380px);
     gap: 3rem;
+  }
+}
+
+@media (min-width: 1120px) {
+  .hero-availability {
+    display: none;
   }
 }
 </style>

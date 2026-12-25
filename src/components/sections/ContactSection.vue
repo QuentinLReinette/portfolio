@@ -86,7 +86,7 @@ function clearDraft() {
 }
 
 function handleMessageInput(event) {
-  messageLength.value = event.target.value.trim().length
+  messageLength.value = event.target.value.length
   saveDraft()
 }
 
@@ -212,7 +212,7 @@ onMounted(() => {
         false,
       )
       if (typeof draft.message === 'string') {
-        messageLength.value = draft.message.trim().length
+        messageLength.value = draft.message.length
       }
     }
   } catch {
@@ -315,7 +315,16 @@ onUnmounted(() => {
         <div class="field-group">
           <div class="label-row">
             <label for="contact-message" class="mono-label">{{ contact.fields.message }}</label>
-            <span id="contact-message-count" class="mono-label char-count" aria-live="off">
+            <span
+              id="contact-message-count"
+              class="mono-label char-count"
+              :class="{
+                'is-ready':
+                  messageLength >= MIN_MESSAGE_LENGTH && messageLength < MAX_MESSAGE_LENGTH,
+                'is-limit': messageLength >= MAX_MESSAGE_LENGTH,
+              }"
+              aria-live="off"
+            >
               {{ messageLength }} / {{ MAX_MESSAGE_LENGTH }} · min. {{ MIN_MESSAGE_LENGTH }}
             </span>
           </div>
@@ -452,6 +461,14 @@ onUnmounted(() => {
 
 .char-count {
   color: var(--color-ink-muted);
+
+  &.is-ready {
+    color: var(--color-ink);
+  }
+
+  &.is-limit {
+    color: var(--color-error);
+  }
 }
 
 .form-note {

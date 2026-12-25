@@ -68,7 +68,7 @@ defineExpose({
           {{ project.index }} / {{ project.type }}
           <template v-if="extraMeta"> · {{ extraMeta }}</template>
         </span>
-        <h4 ref="headingRef" class="dossier-title" tabindex="-1">{{ project.name }}</h4>
+        <p ref="headingRef" class="dossier-title" tabindex="-1">{{ project.name }}</p>
       </div>
       <button type="button" class="btn-secondary dossier-close" @click="$emit('close')">
         Fermer ×

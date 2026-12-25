@@ -69,14 +69,13 @@ async function handleSelect(id) {
   }
 }
 
-function handleEscape(event) {
-  if (event.key !== 'Escape' || !selectedId.value) return
+function handleEscape() {
+  if (!selectedId.value) return
   if (document.querySelector('main')?.inert) return
   closeDossier(true)
 }
 
 onMounted(() => {
-  window.addEventListener('keydown', handleEscape)
   mediaQuery = window.matchMedia('(min-width: 1024px)')
   isDesktop.value = mediaQuery.matches
   mediaQuery.addEventListener('change', handleMediaChange)
@@ -87,13 +86,12 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  window.removeEventListener('keydown', handleEscape)
   mediaQuery?.removeEventListener('change', handleMediaChange)
 })
 </script>
 
 <template>
-  <section id="projets" class="projects-section">
+  <section id="projets" class="projects-section" @keydown.escape="handleEscape">
     <div class="plate-container">
       <div class="section-header">
         <h2>{{ projects.title }}</h2>
