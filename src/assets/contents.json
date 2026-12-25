@@ -203,16 +203,13 @@
   "about": {
     "title": "À propos",
     "paragraphs": [
-      "Ce qui m'intéresse le plus dans le développement, c'est comprendre ce qui se passe réellement sous le capot : concevoir des architectures propres, lire un problème à la racine et livrer un code lisible par toute une équipe.",
-      "Accompagner d'autres étudiants au quotidien m'a appris à expliquer des choix techniques clairement et à relire du code avec rigueur. Mon expérience en volontariat européen et mon anglais courant m'ont aussi habitué à m'adapter vite à des contextes et des équipes variés."
+      "J'aime comprendre comment les outils que j'utilise fonctionnent vraiment : structurer un projet proprement, remonter à la cause d'un bug et écrire un code simple à reprendre.",
+      "En alternance sur mon campus, je développe des outils internes et j'accompagne des étudiants de 1re et 2e année. Avant ça, un volontariat européen m'a habitué à travailler en anglais dans des équipes variées."
     ],
     "facts": [
       { "label": "Formation", "value": "3e année Bachelor Développement · Lyon Ynov Campus" },
       { "label": "Langues", "value": "Français (natif) · Anglais (courant)" },
-      {
-        "label": "Engagement",
-        "value": "Volontariat européen · Mentorat d'étudiants (1re/2e année)"
-      },
+      { "label": "Statut", "value": "En alternance · Disponible sept. 2027" },
       { "label": "Zone", "value": "Lyon et métropole" }
     ]
   },
