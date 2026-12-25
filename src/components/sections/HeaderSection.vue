@@ -14,14 +14,18 @@ const drawerRef = ref(null)
 let observer = null
 
 function setBackgroundInert(inert) {
+  const skipLinkEl = document.querySelector('.skip-link')
   const mainEl = document.querySelector('main')
   const footerEl = document.querySelector('footer')
+  if (skipLinkEl) skipLinkEl.inert = inert
   if (mainEl) mainEl.inert = inert
   if (footerEl) footerEl.inert = inert
 }
 
 function closeMenu(restoreFocus = false) {
   if (!isMenuOpen.value) return
+  document.body.style.overflow = ''
+  setBackgroundInert(false)
   isMenuOpen.value = false
   if (restoreFocus && menuButtonRef.value) {
     menuButtonRef.value.focus()
@@ -83,13 +87,20 @@ onMounted(() => {
   ].filter(Boolean)
 
   if (sectionElements.length > 0 && 'IntersectionObserver' in window) {
+    const sectionOrder = sectionElements.map((el) => el.id)
+    const intersectingIds = new Set()
+
     observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (visible.length > 0) {
-          const topId = visible[0].target.id
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            intersectingIds.add(entry.target.id)
+          } else {
+            intersectingIds.delete(entry.target.id)
+          }
+        })
+        const topId = sectionOrder.find((id) => intersectingIds.has(id))
+        if (topId) {
           activeId.value = topId === 'accueil' ? '' : topId
         }
       },
@@ -116,7 +127,10 @@ onUnmounted(() => {
 <template>
   <header class="site-header">
     <div class="plate-container header-inner">
-      <a href="#accueil" class="brand mono-label">{{ profile.name }}</a>
+      <a href="#accueil" class="brand mono-label" :aria-label="profile.name">
+        <span class="brand-short" aria-hidden="true">{{ profile.shortName || profile.name }}</span>
+        <span class="brand-full" aria-hidden="true">{{ profile.name }}</span>
+      </a>
 
       <nav class="desktop-nav" aria-label="Navigation principale">
         <a
@@ -209,6 +223,20 @@ onUnmounted(() => {
 
   &:hover {
     text-decoration: underline;
+  }
+}
+
+.brand-full {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .brand-short {
+    display: none;
+  }
+
+  .brand-full {
+    display: inline;
   }
 }
 
@@ -312,14 +340,6 @@ onUnmounted(() => {
     &::after {
       transform: translateY(-6px) rotate(-45deg);
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-bars,
-  .menu-bars::before,
-  .menu-bars::after {
-    transition: none;
   }
 }
 

@@ -23,7 +23,7 @@
   ],
   "hero": {
     "headline": "Concevoir des logiciels fiables, du back-end à l'interface.",
-    "lead": "Étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y effectue actuellement mon alternance en développant des applications web tout en encadrant des étudiants. Polyvalent (web, mobile, back-end), je recherche une alternance de 2 ans en développement logiciel dès septembre 2027.",
+    "lead": "Quentin Lucien-Reinette — étudiant en 3e année de Bachelor Développement à Lyon Ynov Campus, j'y développe des applications web en alternance tout en accompagnant des étudiants. Polyvalent (web, applicatif, back-end), je m'adapte aussi bien aux interfaces qu'aux architectures serveur.",
     "primaryCta": "Me contacter",
     "secondaryCta": "Explorer les projets",
     "portraitAlt": "Portrait de Quentin Lucien-Reinette",
@@ -82,7 +82,7 @@
         "id": "project-manager",
         "index": "03",
         "name": "Project Manager",
-        "type": "Fullstack · 2 dépôts",
+        "type": "Fullstack · Kanban",
         "featured": false,
         "summary": "Application collaborative de gestion de projet type Kanban, structurée en deux dépôts découplés client et serveur.",
         "role": "Conception de l'API REST sécurisée (JWT, Bcrypt, transactions atomiques, pooling), propagation de contexte et intégration du client Kanban.",
@@ -204,16 +204,10 @@
       "Accompagner d'autres étudiants au quotidien m'a appris à expliquer des choix techniques clairement et à relire du code avec rigueur. Mon expérience en volontariat européen et mon anglais courant m'ont aussi habitué à m'adapter vite à des contextes et des équipes variés."
     ],
     "facts": [
-      {
-        "label": "En cours",
-        "value": "Alternance 1 an à Lyon Ynov Campus (projets web & mentorat)"
-      },
-      {
-        "label": "Expérience",
-        "value": "Stage Fullstack chez Le Geai éditions (Angular & Laravel)"
-      },
-      { "label": "International", "value": "Volontariat européen · Anglais courant" },
-      { "label": "Mobilité", "value": "Lyon et métropole · Alternance 2 ans dès septembre 2027" }
+      { "label": "Formation", "value": "3e année Bachelor Développement · Lyon Ynov Campus" },
+      { "label": "Langues", "value": "Français (natif) · Anglais (courant)" },
+      { "label": "Engagement", "value": "Volontariat européen · Mentorat B1/B2" },
+      { "label": "Zone", "value": "Lyon et métropole" }
     ]
   },
   "contact": {

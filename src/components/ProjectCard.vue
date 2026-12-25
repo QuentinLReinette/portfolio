@@ -31,14 +31,14 @@ const repoBadge = computed(() => {
     <div class="plate-head">
       <div class="plate-meta-left">
         <span class="mono-label plate-index">{{ project.index }}</span>
-        <span v-if="repoBadge" class="mono-label plate-repo">{{ repoBadge }} ↗</span>
+        <span v-if="repoBadge" class="mono-label plate-repo">{{ repoBadge }}</span>
       </div>
       <span class="mono-label plate-type" :class="{ 'is-featured': project.featured }">
         {{ project.type }}
       </span>
     </div>
 
-    <h3 class="plate-title">
+    <h4 class="plate-title">
       <button
         :id="`trigger-${project.id}`"
         type="button"
@@ -49,7 +49,7 @@ const repoBadge = computed(() => {
       >
         {{ project.name }}
       </button>
-    </h3>
+    </h4>
 
     <p class="plate-summary">{{ project.summary }}</p>
 
@@ -84,8 +84,23 @@ const repoBadge = computed(() => {
     padding-inline: 0.75rem;
   }
 
+  &:hover:not(.is-selected) {
+    background-color: var(--color-surface-subtle);
+  }
+
   &:hover .plate-action {
     text-decoration: underline;
+  }
+}
+
+@supports selector(:has(*)) {
+  .project-plate:has(.project-trigger:focus-visible) {
+    outline: 2px solid var(--color-hairline-strong);
+    outline-offset: -2px;
+  }
+
+  .project-plate:has(.project-trigger:focus-visible) .project-trigger:focus-visible {
+    outline: none;
   }
 }
 
@@ -121,6 +136,10 @@ const repoBadge = computed(() => {
 }
 
 .plate-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   color: var(--color-ink);
   overflow-wrap: break-word;
 }
@@ -190,10 +209,6 @@ const repoBadge = computed(() => {
     padding: 1.5rem 1.25rem;
     border-bottom: 0;
     border-right: 1px solid var(--color-hairline);
-
-    &:last-child {
-      border-right: 0;
-    }
 
     &.is-selected {
       margin-inline: 0;

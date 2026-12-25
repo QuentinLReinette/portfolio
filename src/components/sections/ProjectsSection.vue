@@ -9,10 +9,14 @@ const selectedId = ref(null)
 const isDesktop = ref(false)
 const featuredDossierRef = ref(null)
 const secondaryDossierRef = ref(null)
-let activeInlineDossier = null
+const inlineDossiers = new Map()
 
-function setActiveInlineDossier(el) {
-  activeInlineDossier = el
+function setInlineDossierRef(id, el) {
+  if (el) {
+    inlineDossiers.set(id, el)
+  } else {
+    inlineDossiers.delete(id)
+  }
 }
 
 let mediaQuery = null
@@ -61,17 +65,18 @@ async function handleSelect(id) {
       secondaryDossierRef.value?.scrollIntoViewAndFocus()
     }
   } else {
-    activeInlineDossier?.scrollIntoViewAndFocus()
+    inlineDossiers.get(id)?.scrollIntoViewAndFocus()
   }
 }
 
-function handleEscape() {
-  if (!selectedId.value) return
+function handleEscape(event) {
+  if (event.key !== 'Escape' || !selectedId.value) return
   if (document.querySelector('main')?.inert) return
   closeDossier(true)
 }
 
 onMounted(() => {
+  window.addEventListener('keydown', handleEscape)
   mediaQuery = window.matchMedia('(min-width: 1024px)')
   isDesktop.value = mediaQuery.matches
   mediaQuery.addEventListener('change', handleMediaChange)
@@ -82,12 +87,13 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  window.removeEventListener('keydown', handleEscape)
   mediaQuery?.removeEventListener('change', handleMediaChange)
 })
 </script>
 
 <template>
-  <section id="projets" class="projects-section" @keydown.escape="handleEscape">
+  <section id="projets" class="projects-section">
     <div class="plate-container">
       <div class="section-header">
         <h2>{{ projects.title }}</h2>
@@ -96,7 +102,7 @@ onUnmounted(() => {
 
       <template v-if="projects.items?.length">
         <div v-if="featuredProjects.length" class="projects-group">
-          <p class="group-heading mono-label">Expériences professionnelles</p>
+          <h3 class="group-heading mono-label">Expériences professionnelles</h3>
           <div class="projects-strip is-featured">
             <div v-for="project in featuredProjects" :key="project.id" class="project-slot">
               <ProjectCard
@@ -106,7 +112,7 @@ onUnmounted(() => {
               />
               <ProjectDossier
                 v-if="!isDesktop && selectedId === project.id"
-                :ref="setActiveInlineDossier"
+                :ref="(el) => setInlineDossierRef(project.id, el)"
                 :project="project"
                 @close="closeDossier(true)"
               />
@@ -122,7 +128,7 @@ onUnmounted(() => {
         </div>
 
         <div v-if="secondaryProjects.length" class="projects-group is-secondary-group">
-          <p class="group-heading mono-label">Projets techniques</p>
+          <h3 class="group-heading mono-label">Projets techniques</h3>
           <div class="projects-strip is-secondary">
             <div v-for="project in secondaryProjects" :key="project.id" class="project-slot">
               <ProjectCard
@@ -132,7 +138,7 @@ onUnmounted(() => {
               />
               <ProjectDossier
                 v-if="!isDesktop && selectedId === project.id"
-                :ref="setActiveInlineDossier"
+                :ref="(el) => setInlineDossierRef(project.id, el)"
                 :project="project"
                 @close="closeDossier(true)"
               />
@@ -208,6 +214,7 @@ onUnmounted(() => {
   .projects-strip.is-secondary {
     grid-template-columns: repeat(3, 1fr);
     border-top: 1px solid var(--color-hairline);
+    border-bottom: 1px solid var(--color-hairline);
   }
 
   .project-slot {

@@ -55,6 +55,10 @@ const schema = yup.object({
 })
 
 function saveDraft() {
+  if (submitStatus.value !== 'idle') {
+    submitStatus.value = 'idle'
+    submitMessage.value = ''
+  }
   void nextTick(() => {
     if (!formRef.value) return
     try {
@@ -231,7 +235,7 @@ onUnmounted(() => {
           <span class="mono-label">Email direct</span>
           <a :href="`mailto:${directEmail}`" class="direct-email-link">{{ directEmail }}</a>
         </p>
-        <p v-else-if="linkedinUrl" class="direct-contact">
+        <p v-if="linkedinUrl" class="direct-contact">
           <span class="mono-label">Autre canal</span>
           <a
             :href="linkedinUrl"
@@ -257,7 +261,6 @@ onUnmounted(() => {
         <p class="form-note mono-label">{{ contact.requiredNote }}</p>
 
         <input
-          id=""
           v-model="honeypot"
           type="text"
           name="_gotcha"
@@ -355,7 +358,7 @@ onUnmounted(() => {
               Ou écrivez directement à
               <a :href="`mailto:${directEmail}`">{{ directEmail }}</a>
             </p>
-            <p v-else-if="linkedinUrl" class="banner-fallback">
+            <p v-if="linkedinUrl" class="banner-fallback">
               Ou contactez-moi directement sur
               <a :href="linkedinUrl" target="_blank" rel="noopener noreferrer">
                 LinkedIn <span aria-hidden="true">↗</span>
@@ -366,7 +369,7 @@ onUnmounted(() => {
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn-primary" :disabled="isSubmitting">
+          <button type="submit" class="btn-primary" :aria-disabled="isSubmitting">
             {{ isSubmitting ? contact.submitting : contact.submit }}
           </button>
         </div>

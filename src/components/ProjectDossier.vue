@@ -68,7 +68,7 @@ defineExpose({
           {{ project.index }} / {{ project.type }}
           <template v-if="extraMeta"> · {{ extraMeta }}</template>
         </span>
-        <h3 ref="headingRef" tabindex="-1">{{ project.name }}</h3>
+        <h4 ref="headingRef" class="dossier-title" tabindex="-1">{{ project.name }}</h4>
       </div>
       <button type="button" class="btn-secondary dossier-close" @click="$emit('close')">
         Fermer ×
@@ -77,10 +77,10 @@ defineExpose({
 
     <div class="dossier-grid">
       <div class="dossier-col">
-        <h4 class="mono-label">Rôle &amp; contexte</h4>
+        <h5 class="mono-label">Rôle &amp; contexte</h5>
         <p>{{ project.role }}</p>
 
-        <h4 class="mono-label stack-heading">Stack complète</h4>
+        <h5 class="mono-label stack-heading">Stack complète</h5>
         <ul class="stack-list">
           <li v-for="tech in project.stack" :key="tech" class="mono-label stack-item">
             {{ tech }}
@@ -113,7 +113,7 @@ defineExpose({
       </div>
 
       <div class="dossier-col">
-        <h4 class="mono-label">Architecture</h4>
+        <h5 class="mono-label">Architecture</h5>
         <dl class="arch-list">
           <div v-for="entry in project.architecture" :key="entry.layer" class="arch-row">
             <dt class="mono-label">{{ entry.layer }}</dt>
@@ -150,6 +150,13 @@ defineExpose({
   margin-bottom: 0.35rem;
 }
 
+.dossier-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
 .dossier-close {
   padding: 0.5rem 1rem;
 }
@@ -167,7 +174,7 @@ defineExpose({
   gap: 0.75rem;
   min-width: 0;
 
-  h4 {
+  h5 {
     color: var(--color-ink-muted);
   }
 
