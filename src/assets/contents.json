@@ -1,57 +1,235 @@
 {
-  "hero": {
-    "title": "Quentin Lucien-Reinette",
-    "subtitle": "Développeur Logiciel en Alternance | Fullstack & Mobile"
+  "profile": {
+    "name": "Quentin Lucien-Reinette",
+    "shortName": "Quentin L.R.",
+    "role": "Développeur Logiciel",
+    "location": "Lyon, France",
+    "availability": "Lyon · Alternance 2 ans · Sept. 2027",
+    "rhythm": "2 sem. entreprise / 1 sem. formation",
+    "school": "3e année Bachelor Développement · Lyon Ynov Campus",
+    "languages": "Français (natif) · Anglais courant",
+    "email": "",
+    "links": {
+      "github": "https://github.com/QuentinLReinette",
+      "linkedin": "https://linkedin.com/in/quentin-lucien-reinette",
+      "cv": ""
+    }
   },
-  "about": {
-    "title": "À propos de moi",
-    "text": "De la configuration de serveurs sur Raspberry Pi au développement de bout en bout d'applications, j'aime comprendre comment les choses fonctionnent en coulisses. Actuellement en Bachelor Informatique à Lyon Ynov Campus, je cherche à transformer cette curiosité en expertise professionnelle. Fort d'une grande adaptabilité (volontariat européen, anglais courant), je recherche une alternance d'un an (rythme 2 semaines d'entreprise / 1 semaine en formation) dès l'été 2026 pour rejoindre une équipe stimulante. "
+  "navigation": [
+    { "id": "projets", "label": "Projets" },
+    { "id": "competences", "label": "Compétences" },
+    { "id": "a-propos", "label": "À propos" },
+    { "id": "contact", "label": "Contact" }
+  ],
+  "hero": {
+    "headline": "Concevoir des logiciels fiables, du back-end à l'interface.",
+    "lead": "Quentin Lucien-Reinette — en 3e année de Bachelor Développement à Lyon Ynov Campus, je construis des applications web en alternance et j'encadre des étudiants. Je travaille aussi bien sur le web, l'applicatif que le back-end.",
+    "primaryCta": "Me contacter",
+    "secondaryCta": "Explorer les projets",
+    "portraitAlt": "Portrait de Quentin Lucien-Reinette",
+    "meta": [
+      { "label": "Poste visé", "value": "Alternance 2 ans · Développeur Logiciel" },
+      { "label": "Rythme", "value": "2 sem. entreprise / 1 sem. formation" },
+      { "label": "Disponibilité", "value": "Lyon · Dès septembre 2027" }
+    ]
   },
   "projects": {
-    "title": "Projets",
-    "projectsList": [
+    "title": "Expériences & réalisations",
+    "subtitle": "Sélectionnez une entrée pour consulter son architecture, mon rôle et la stack utilisée.",
+    "items": [
       {
-        "name": "Application mobile (React Native)",
-        "description": "Création d'une application mobile avec vues dynamiques réparties sur 3 écrans. Intégration d'une base de données et gestion de l'authentification sécurisée via Supabase."
+        "id": "lyon-ynov-campus",
+        "index": "01",
+        "name": "Lyon Ynov Campus",
+        "type": "Alternance · En cours",
+        "featured": true,
+        "summary": "Développement d'applications web internes pour le campus et encadrement technique d'étudiants.",
+        "role": "Alternant développeur & mentor : livraison de projets internes, suivi technique des étudiants et animation de séances de cours.",
+        "architecture": [
+          { "layer": "Front-end", "detail": "Interfaces modulaires en React" },
+          {
+            "layer": "Données & API",
+            "detail": "Authentification et persistance via Supabase et Turso"
+          },
+          { "layer": "Mentorat", "detail": "Revues de code, débogage et interventions en cours" }
+        ],
+        "stack": ["React", "Supabase", "Turso", "JavaScript"],
+        "period": "Depuis août 2026",
+        "scope": "",
+        "repoUrl": "",
+        "demoUrl": "",
+        "codeNote": "Projets internes - code non public"
       },
       {
-        "name": "Forum Fullstack (Go, JavaScript)",
-        "description": "Développement complet d'un forum utilisant Go, JavaScript et SQLite. Conception d'une API REST, mise en place d'une base de données relationnelle et d'un système d'authentification."
+        "id": "le-geai-editions",
+        "index": "02",
+        "name": "Le Geai éditions",
+        "type": "Stage · Production",
+        "featured": true,
+        "summary": "Développement d'une application web éditoriale complète, du front-end au schéma de données.",
+        "role": "Stagiaire Fullstack : réalisation de bout en bout des écrans, des endpoints métier et du schéma de données.",
+        "architecture": [
+          { "layer": "Front-end", "detail": "Composants réactifs sous Angular" },
+          { "layer": "Back-end", "detail": "API et logique métier sous Laravel (PHP)" },
+          { "layer": "Données", "detail": "Base relationnelle SQL pour le catalogue éditorial" }
+        ],
+        "stack": ["Angular", "Laravel", "PHP", "SQL"],
+        "period": "3 mois · 2026",
+        "scope": "",
+        "repoUrl": "",
+        "demoUrl": "",
+        "codeNote": "Site client - dépôt privé"
       },
       {
-        "name": "Homelab et Administration Système",
-        "description": "Mise en place et auto-hébergement d'un serveur sur Raspberry Pi. Déploiement et gestion d'environnements sous Linux en utilisant Docker et Samba."
+        "id": "project-manager",
+        "index": "03",
+        "name": "Project Manager",
+        "type": "Fullstack · Kanban",
+        "featured": false,
+        "summary": "Application collaborative de gestion de projet type Kanban, structurée en deux dépôts découplés client et serveur.",
+        "role": "Conception de l'API REST sécurisée (JWT, Bcrypt, transactions atomiques, pooling), propagation de contexte et intégration du client Kanban.",
+        "architecture": [
+          { "layer": "Front-end", "detail": "Client collaboratif Kanban en React & TypeScript" },
+          {
+            "layer": "API & Sécurité",
+            "detail": "Go, GORM, middleware JWT/CORS et propagation de contexte"
+          },
+          { "layer": "Données & Infra", "detail": "MySQL 8.0, transactions et Docker Compose" }
+        ],
+        "stack": ["Go", "React", "TypeScript", "MySQL", "Docker"],
+        "period": "",
+        "scope": "",
+        "repos": [
+          {
+            "label": "Code API (Go)",
+            "url": "https://github.com/QuentinLReinette/project-manager-api"
+          },
+          {
+            "label": "Code Front (React)",
+            "url": "https://github.com/QuentinLReinette/project-manager-web"
+          }
+        ],
+        "demoUrl": ""
       },
       {
-        "name": "Développement de Jeu Vidéo (Unreal Engine)",
-        "description": "Développement de la logique de jeu et des interactions via les Blueprints sous Unreal Engine. Travail collaboratif sous Git au cours d'un projet étudiant."
+        "id": "hero-arena",
+        "index": "04",
+        "name": "HeroArena",
+        "type": "Desktop · C# / MVVM",
+        "featured": false,
+        "summary": "Jeu de combat au tour par tour sous Windows, inspiré des classiques Pokémon, avec comptes joueurs et base de sorts.",
+        "role": "Architecture MVVM complète, moteur de combat asynchrone, gestion des héros/sorts et interface dynamique avec barres de PV et journal d'actions.",
+        "architecture": [
+          { "layer": "Interface", "detail": "WPF et pattern MVVM (CommunityToolkit.Mvvm)" },
+          {
+            "layer": "Moteur",
+            "detail": "Logique de combat asynchrone au tour par tour en C# / .NET"
+          },
+          {
+            "layer": "Persistance",
+            "detail": "Entity Framework Core et SQL Server (comptes, héros, sorts)"
+          }
+        ],
+        "stack": ["C#", ".NET", "WPF", "SQL Server"],
+        "period": "",
+        "scope": "",
+        "repoUrl": "https://github.com/QuentinLReinette/HeroArena",
+        "demoUrl": ""
       },
       {
-        "name": "Développeur Fullstack chez Le Geai éditions (Angular, Laravel)",
-        "description": "Expérience professionnelle en tant que développeur fullstack lors d'un stage pour Le Geai éditions. Conception et réalisation d'un site vitrine moderne utilisant Angular en front-end et Laravel en back-end."
-      },
-      {
-        "name": "Portfolio Personnel (Vue.js)",
-        "description": "Création d'un portfolio personnel pour présenter mes projets et compétences. Utilisation de Vue.js pour une interface réactive et moderne, avec un design responsive adapté à tous les appareils."
+        "id": "homelab-proxmox",
+        "index": "05",
+        "name": "Homelab Proxmox",
+        "type": "Infra · Auto-hébergé",
+        "featured": false,
+        "summary": "Serveur personnel pour héberger et tester mes environnements en continu.",
+        "role": "Installation de la machine, isolation des services, accès distant sécurisé et maintenance courante.",
+        "architecture": [
+          { "layer": "Hyperviseur", "detail": "Proxmox VE sur un PC dédié" },
+          { "layer": "Services", "detail": "Machines virtuelles et conteneurs Linux" },
+          { "layer": "Réseau & Accès", "detail": "Accès distant sécurisé via Tailscale" }
+        ],
+        "stack": ["Proxmox", "Linux", "Tailscale"],
+        "period": "",
+        "scope": "",
+        "repoUrl": "",
+        "demoUrl": "",
+        "codeNote": "Infrastructure personnelle auto-hébergée"
       }
     ]
   },
-  "contact": {
-    "title": "Contactez-moi",
-    "text": "N'hésitez pas à me contacter."
+  "skills": {
+    "title": "Compétences techniques",
+    "subtitle": "Stack de développement démontrée en alternance, en stage et en projets, complétée par un socle système.",
+    "groups": [
+      {
+        "name": "Front-end",
+        "items": [
+          { "label": "React", "icon": "react" },
+          { "label": "Angular", "icon": "angular" },
+          { "label": "Vue.js", "icon": "vue.js" },
+          { "label": "JavaScript / TypeScript", "icon": "javascript" }
+        ]
+      },
+      {
+        "name": "Back-end & Données",
+        "items": [
+          { "label": "Go", "icon": "go" },
+          { "label": "C# / .NET", "icon": "csharp" },
+          { "label": "PHP / Laravel", "icon": "php" },
+          { "label": "SQL · Supabase · Turso", "icon": "sql" }
+        ]
+      },
+      {
+        "name": "Environnement & Déploiement",
+        "items": [
+          { "label": "Linux", "icon": "linux" },
+          { "label": "Docker", "icon": "docker" },
+          { "label": "Proxmox", "icon": "proxmox" },
+          { "label": "Git / GitHub Actions", "icon": "git" }
+        ]
+      }
+    ],
+    "secondary": {
+      "label": "Socle académique & complémentaires",
+      "items": [
+        { "label": "React Native", "icon": "react" },
+        { "label": "Python", "icon": "python" },
+        { "label": "Java", "icon": "java" },
+        { "label": "Flutter", "icon": "flutter" }
+      ]
+    }
   },
-  "skills": [
-    "Go",
-    "JavaScript",
-    "Python",
-    "PHP",
-    "Vue.js",
-    "React",
-    "Java",
-    "SQL",
-    "Flutter",
-    "Linux",
-    "Docker",
-    "C Sharp"
-  ]
+  "about": {
+    "title": "À propos",
+    "paragraphs": [
+      "J'aime comprendre comment les outils que j'utilise fonctionnent vraiment : structurer un projet proprement, remonter à la cause d'un bug et écrire un code simple à reprendre.",
+      "En alternance sur mon campus, je développe des outils internes et j'accompagne des étudiants de 1re et 2e année. Avant ça, un volontariat européen m'a habitué à travailler en anglais dans des équipes variées."
+    ],
+    "facts": [
+      { "label": "Formation", "value": "3e année Bachelor Développement · Lyon Ynov Campus" },
+      { "label": "Langues", "value": "Français natif · Anglais courant" },
+      { "label": "Statut", "value": "En alternance · Disponible sept. 2027" },
+      { "label": "Zone", "value": "Lyon et métropole" }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Vous recrutez un alternant en développement logiciel à Lyon pour 2 ans dès septembre 2027 ? Envoyez un message directement via ce formulaire.",
+    "requiredNote": "Tous les champs sont requis.",
+    "fields": {
+      "name": "Nom",
+      "email": "Email",
+      "message": "Message"
+    },
+    "submit": "Envoyer le message",
+    "submitting": "Envoi en cours...",
+    "success": "Message envoyé. Je vous répondrai rapidement.",
+    "errorGeneric": "Impossible d'envoyer le message pour le moment. Vos champs ont été conservés - vous pouvez réessayer.",
+    "errorOffline": "Aucune connexion Internet détectée. Vérifiez votre réseau puis réessayez ; vos champs sont conservés.",
+    "errorTimeout": "Le serveur met trop de temps à répondre. Vos champs sont conservés - vous pouvez réessayer.",
+    "errorRateLimit": "Trop de tentatives en peu de temps. Patientez quelques instants avant de réessayer.",
+    "errorValidation": "Le serveur a refusé les données saisies. Vérifiez votre adresse email et votre message.",
+    "errorConfig": "Le formulaire est temporairement indisponible. Vous pouvez me contacter directement via LinkedIn."
+  }
 }

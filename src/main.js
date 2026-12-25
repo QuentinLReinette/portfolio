@@ -1,12 +1,15 @@
 import './assets/main.css'
 
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
-
 import App from './App.vue'
 
-const app = createApp(App)
+createApp(App).mount('#app')
 
-app.use(createPinia())
-
-app.mount('#app')
+const cfToken = import.meta.env.VITE_CLOUDFLARE_ANALYTICS_TOKEN?.trim()
+if (cfToken) {
+  const script = document.createElement('script')
+  script.defer = true
+  script.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+  script.dataset.cfBeacon = JSON.stringify({ token: cfToken, spa: true })
+  document.body.appendChild(script)
+}
