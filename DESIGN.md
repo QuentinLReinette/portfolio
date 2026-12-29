@@ -186,7 +186,7 @@ An achromatic drafting palette of graphite ink on uncoated stock, paired with a 
 ### Neutral (Dark Plate)
 
 - **Deep-Ink Stock** (`#141618`): Dark plate canvas (`--color-bg`), drifting subtly from `#19181b` to `#131819`.
-- **Dark Plate Surface** (`#1b1e22`): Elevated flat plate fill on dark mode (`--color-surface`), with `#181b1f` for recessed stack chips.
+- **Dark Plate Surface** (`#1b1e22`): Elevated flat plate fill on dark mode (`--color-surface`), with `#20242a` for recessed stack chips.
 - **Chalk Ink** (`#efeee9`): Primary text, strong hairlines, focus rings, and inverted primary button fill on dark mode.
 - **Muted Chalk** (`#b4b7bc`): Secondary text, captions, and inactive navigation links on dark mode.
 - **Dark Hairline** (`#2d3138`): Structural 1px dividers on dark mode, with `#323740` for the portrait dot matrix and `#787f8a` (**Dark Field Border**) for form inputs.

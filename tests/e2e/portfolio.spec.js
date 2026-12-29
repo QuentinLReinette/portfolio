@@ -1,10 +1,6 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Portfolio regression suite', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.route('**/*fonts.g*.com/**', (route) => route.fulfill({ status: 200, body: '' }))
-  })
-
   test('loads with zero console errors and valid heading hierarchy', async ({ page }) => {
     const errors = []
     page.on('console', (msg) => {
@@ -339,5 +335,76 @@ test.describe('Portfolio regression suite', () => {
     await expect(page.locator('.form-banner.is-error a[href*="linkedin"]')).toBeVisible()
     await expect(page.locator('#contact-name')).toHaveValue('Camille')
     await context.setOffline(false)
+  })
+
+  test('mobile drawer nav click hands focus to target section', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    await page.locator('.menu-toggle').click()
+    await expect(page.locator('#mobile-nav')).toHaveClass(/is-open/)
+
+    await page.locator('#mobile-nav a[href="#contact"]').click()
+    await expect(page.locator('#mobile-nav')).not.toHaveClass(/is-open/)
+    await expect(page.locator('#contact')).toBeFocused()
+  })
+
+  test('corrupted localStorage theme recovers to valid light or dark value', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/')
+
+    await page.evaluate(() => {
+      localStorage.setItem('theme', 'invalid')
+    })
+    await page.reload()
+
+    const theme = await page.locator('html').getAttribute('data-theme')
+    expect(['light', 'dark']).toContain(theme)
+    await expect(page.locator('.theme-toggle')).toHaveAttribute(
+      'aria-pressed',
+      theme === 'dark' ? 'true' : 'false',
+    )
+  })
+
+  test('bottom-of-page scroll-spy keeps #contact active on tall viewports', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1100 })
+    await page.goto('/')
+
+    await page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight)
+    })
+
+    const contactNav = page.locator('.desktop-nav a[href="#contact"]')
+    await expect(contactNav).toHaveAttribute('aria-current', 'location')
+
+    // Wait a couple of animation frames / observer ticks to verify stability
+    await page.waitForTimeout(150)
+    await expect(contactNav).toHaveAttribute('aria-current', 'location')
+  })
+
+  test('SEO metadata, canonical, OG tags, and JSON-LD structured data are valid', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/')
+
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://quentin.lreinette.fr/',
+    )
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      'https://quentin.lreinette.fr/og-image.png',
+    )
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content')
+    expect(description).toBeTruthy()
+    expect(description.length).toBeLessThanOrEqual(155)
+
+    const jsonLdRaw = await page.locator('script[type="application/ld+json"]').textContent()
+    const jsonLd = JSON.parse(jsonLdRaw || '{}')
+    expect(jsonLd['@type']).toBe('ProfilePage')
+    expect(jsonLd.mainEntity?.['@type']).toBe('Person')
+    expect(jsonLd.mainEntity?.name).toBe('Quentin Lucien-Reinette')
   })
 })

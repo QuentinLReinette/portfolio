@@ -33,7 +33,7 @@ Versatile software developer (open across web, mobile, back-end, and fullstack r
 - **Core features to preserve:**
   - Single-page portfolio sections (`Accueil`, `À propos`, `Compétences`, `Projets`, `Contact`) with section navigation.
   - Light / dark theme toggle with system preference detection, `localStorage` persistence, and zero-flash load script in `index.html`.
-  - Validated contact form (`vee-validate` + `yup`) submitting to Formspree.
+  - Validated contact form (native Vue validation) submitting to Formspree.
   - Static build deployed to GitHub Pages via GitHub Actions.
 - **Content & copy state:**
   - Confirmed target is a **2-year software development alternance** (open across web, mobile, back-end, or fullstack), starting **September 2027** (rhythm: 2 weeks in company / 1 week in training).
