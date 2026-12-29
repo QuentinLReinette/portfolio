@@ -37,7 +37,7 @@ async function handleNavClick(id) {
 
 function handleBrandClick() {
   if (isMenuOpen.value) {
-    handleNavClick('accueil')
+    void handleNavClick('accueil')
   }
 }
 
