@@ -29,7 +29,8 @@
       ;(function () {
         let savedTheme = null
         try {
-          savedTheme = localStorage.getItem('theme')
+          const raw = localStorage.getItem('theme')
+          savedTheme = raw === 'dark' || raw === 'light' ? raw : null
         } catch {
           savedTheme = null
         }
