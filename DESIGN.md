@@ -186,7 +186,7 @@ An achromatic drafting palette of graphite ink on uncoated stock, paired with a 
 ### Neutral (Dark Plate)
 
 - **Deep-Ink Stock** (`#141618`): Dark plate canvas (`--color-bg`), drifting subtly from `#19181b` to `#131819`.
-- **Dark Plate Surface** (`#1b1e22`): Elevated flat plate fill on dark mode (`--color-surface`), with `#181b1f` for recessed stack chips.
+- **Dark Plate Surface** (`#1b1e22`): Elevated flat plate fill on dark mode (`--color-surface`), with `#20242a` for recessed stack chips.
 - **Chalk Ink** (`#efeee9`): Primary text, strong hairlines, focus rings, and inverted primary button fill on dark mode.
 - **Muted Chalk** (`#b4b7bc`): Secondary text, captions, and inactive navigation links on dark mode.
 - **Dark Hairline** (`#2d3138`): Structural 1px dividers on dark mode, with `#323740` for the portrait dot matrix and `#787f8a` (**Dark Field Border**) for form inputs.
@@ -205,7 +205,7 @@ An achromatic drafting palette of graphite ink on uncoated stock, paired with a 
 
 - **Display** (`h1`, 400 weight, `clamp(2.5rem, 5.2vw, 4.75rem)`, line-height `0.99`, tracking `-0.025em`, `text-wrap: balance`): Hero headline only; light regular weight at large scale keeps the opening plate crisp rather than heavy.
 - **Headline** (`h2`, 500 weight, `clamp(1.65rem, 2.6vw, 2.25rem)`, line-height `1.12`, tracking `-0.02em`): Primary section headings (`Projets`, `Compétences`, `À propos`, `Contact`).
-- **Title** (`h3`, 600 weight, `1.25rem`, line-height `1.25`, tracking `-0.01em`): Project plate titles and expanded dossier headers.
+- **Title** (`.heading-sm`, 600 weight, `1.25rem`, line-height `1.25`, tracking `-0.01em`): Project plate titles and expanded dossier headers.
 - **Body** (`body`, 400 weight, `1.0625rem` / `--text-body`, line-height `1.55`, max measure `68ch`, `text-wrap: pretty`): Default editorial prose, hero lead copy, and form inputs.
 - **Body Small** (`--text-sm`, 400 weight, `0.9375rem`, line-height `1.5`): Section subtitles, project summaries, skill labels, metadata values, and inline form status banners.
 - **Caption** (`--text-xs`, 400 weight, `0.875rem`, line-height `1.45`): Inline field validation messages and registration crosshair marks.
@@ -223,7 +223,7 @@ A single-column stacked plate flow bounded by `.plate-container` (`max-width: 13
   - `900px`: Desktop navigation replaces the mobile drawer; Skills becomes 3 columns; About (`1.15fr 1fr`) and Contact (`0.9fr 1.1fr`) split into 2-column grids with `4rem` gap.
   - `960px`: Hero adopts its asymmetric 2-column grid (`minmax(0, 1.45fr) minmax(300px, 380px)` with `3rem` gap).
   - `1024px`: Featured experiences sit in a 2-column strip over a 3-column projects strip; expanded project dossier splits into 2 columns (`1fr 1.15fr`, `3rem` gap).
-  - `1120px`: Availability seal appears inline in the sticky header bar; desktop nav spacing widens from `1.25rem` to `2rem`.
+  - `1220px`: Availability seal hands off from `.hero-availability` (`<1220px`) to inline `.availability-seal` in the sticky header bar (`≥1220px`); desktop nav spacing widens from `1.25rem` to `2rem`.
 
 ## Elevation & Depth
 
@@ -261,7 +261,7 @@ Sharp rectangular ink-inversion controls with `44px` minimum height, `0.75rem 1.
 
 ### Icon Buttons (`.theme-toggle`, `.menu-toggle`)
 
-Square `44px × 44px` zero-radius header controls with `1px solid var(--color-hairline)` border.
+Square `44px × 44px` zero-radius header controls with `1px solid var(--color-input-border)` border.
 
 - **Theme Toggle:** Masks `sun.svg` / `moon.svg` (`1.15rem`) in `--color-ink`; on `:hover`, inverts background and border to `--color-ink` and icon to `--color-bg`.
 - **Menu Toggle:** Three-bar CSS icon (`18px × 1.5px`) that morphs into an `×` when `is-open`; border darkens to `--color-ink` on `:hover`.
@@ -277,7 +277,7 @@ Sticky `72px` header on `--color-bg` with a `1px` bottom hairline.
 
 Compact zero-radius monospace tags.
 
-- **Availability Seal:** `0.5rem 0.85rem` padding in Periwinkle Seal (`--color-seal-bg` / `--color-seal-ink`), displayed inline in the header at `≥1120px` and at the top of the mobile drawer.
+- **Availability Seal:** `0.5rem 0.85rem` padding in Periwinkle Seal (`--color-seal-bg` / `--color-seal-ink`), displayed in the hero (`.hero-availability`) below `1220px`, handing off to the inline header seal (`.availability-seal`) at `≥1220px`, and mirrored at the top of the mobile drawer (`.drawer-seal`).
 - **Stack Chips:** `0.35rem 0.65rem` padding on Recessed Stock (`--color-surface-subtle`) with a `1px solid var(--color-hairline)` border inside expanded project dossiers.
 
 ### Project Plate & Technical Dossier (`.project-plate`, `.project-dossier`)
@@ -285,7 +285,7 @@ Compact zero-radius monospace tags.
 The signature interactive component: grouped hairline-divided strips (`Expériences professionnelles` in 2 columns over `Projets techniques` in 3 columns at `≥1024px`, headed by `.mono-label` group titles) of clickable project plates that expand a full-width architectural dossier inline on mobile or beneath the active group on desktop.
 
 - **Project Plate:** Full-height card (`1.5rem 1.25rem` on desktop) with a stretched heading `<button>` showing monospace index, optional source-code indicator (`Code` / `2 dépôts`), type badge (featured experiences highlighted in Periwinkle Seal), title, summary, `·`-delimited 3-item stack preview, and `+ Fiche` / `− Fermer` toggle. Hover tints unselected plates to `--color-surface-subtle` and underlines the action cue; selected plate steps to `--color-surface` with a `2px solid var(--color-ink)` top bar on desktop (and inset `-0.75rem` bleed with `0.75rem` padding on mobile).
-- **Technical Dossier:** Full-width `--color-surface` container bordered in `1px solid var(--color-hairline-strong)` with `clamp(1.25rem, 3vw, 2rem)` padding, pairing optional `period · scope` metadata, role, stack chips, and single or multi-repository / demo buttons on the left with a `120px 1fr` hairline-ruled architecture layer table on the right. Dismissible via the close button or `Escape` inside `#projets`, restoring focus to the triggering plate.
+- **Technical Dossier:** Full-width `--color-surface` container bordered in `1px solid var(--color-hairline-strong)` with `clamp(1.25rem, 3vw, 2rem)` padding, pairing optional `period · scope` metadata, role, stack chips, and single or multi-repository / demo buttons on the left with a `155px 1fr` hairline-ruled architecture layer table on the right. Dismissible via the close button or `Escape` inside `#projets`, restoring focus to the triggering plate.
 
 ### Form Controls & Feedback Banners (`.contact-form`, `input`, `textarea`, `.form-banner`)
 

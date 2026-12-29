@@ -5,7 +5,7 @@ const about = contents.about
 </script>
 
 <template>
-  <section id="a-propos" class="about-section">
+  <section id="a-propos" tabindex="-1" class="about-section">
     <div class="plate-container about-grid">
       <div class="about-narrative">
         <h2>{{ about.title }}</h2>
@@ -15,7 +15,7 @@ const about = contents.about
       </div>
 
       <dl class="facts-table">
-        <div v-for="fact in about.facts" :key="fact.label" class="fact-row">
+        <div v-for="fact in about.facts" :key="fact.label" class="kv-row fact-row">
           <dt class="mono-label">{{ fact.label }}</dt>
           <dd>{{ fact.value }}</dd>
         </div>
@@ -51,40 +51,17 @@ const about = contents.about
 }
 
 .facts-table {
+  --kv-key-width: 115px;
   border-top: 1px solid var(--color-hairline-strong);
   border-bottom: 1px solid var(--color-hairline);
   background-color: var(--color-surface);
 }
 
 .fact-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.35rem;
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--color-hairline);
-
-  &:last-child {
-    border-bottom: 0;
-  }
-
-  dt {
-    color: var(--color-ink-muted);
-    padding-top: 0.15rem;
-  }
 
   dd {
-    min-width: 0;
-    font-size: var(--text-sm);
     font-weight: 500;
-    color: var(--color-ink);
-    overflow-wrap: break-word;
-  }
-}
-
-@media (min-width: 480px) {
-  .fact-row {
-    grid-template-columns: 115px 1fr;
-    gap: 1rem;
   }
 }
 

@@ -1,7 +1,12 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 
-const theme = ref('light')
+const theme = ref(
+  typeof document !== 'undefined' &&
+    document.documentElement.getAttribute('data-theme') === 'dark'
+    ? 'dark'
+    : 'light',
+)
 
 function toggleTheme() {
   theme.value = theme.value === 'dark' ? 'light' : 'dark'
@@ -12,16 +17,12 @@ function toggleTheme() {
     // Ignore storage errors in private browsing or restricted contexts
   }
 }
-
-onMounted(() => {
-  theme.value = document.documentElement.getAttribute('data-theme') || 'light'
-})
 </script>
 
 <template>
   <button
     type="button"
-    class="theme-toggle"
+    class="theme-toggle no-print"
     aria-label="Mode sombre"
     :aria-pressed="theme === 'dark'"
     :title="theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'"
@@ -86,7 +87,12 @@ onMounted(() => {
 }
 
 @media (forced-colors: active) {
-  .theme-toggle-icon {
+  .theme-toggle {
+    border: 1px solid ButtonText;
+  }
+
+  .theme-toggle-icon,
+  .theme-toggle:hover .theme-toggle-icon {
     forced-color-adjust: none;
     background-color: ButtonText;
   }

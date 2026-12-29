@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { isSafeUrl } from '@/utils/url'
+import { getSafeRepoLinks } from '@/utils/url'
 
 const props = defineProps({
   project: {
@@ -16,12 +16,9 @@ const props = defineProps({
 defineEmits(['select'])
 
 const repoBadge = computed(() => {
-  if (Array.isArray(props.project.repos)) {
-    const count = props.project.repos.filter((repo) => repo && isSafeUrl(repo.url)).length
-    if (count > 1) return `${count} dépôts`
-    if (count === 1) return 'Code'
-  }
-  if (isSafeUrl(props.project.repoUrl)) return 'Code'
+  const count = getSafeRepoLinks(props.project).length
+  if (count > 1) return `${count} dépôts`
+  if (count === 1) return 'Code'
   return ''
 })
 </script>
@@ -38,7 +35,7 @@ const repoBadge = computed(() => {
       </span>
     </div>
 
-    <h4 class="plate-title">
+    <h4 class="plate-title heading-sm">
       <button
         :id="`trigger-${project.id}`"
         type="button"
@@ -145,10 +142,6 @@ const repoBadge = computed(() => {
 }
 
 .plate-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
   color: var(--color-ink);
   overflow-wrap: break-word;
 }
@@ -210,6 +203,12 @@ const repoBadge = computed(() => {
   color: var(--color-ink);
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+@media (forced-colors: active) {
+  .plate-type.is-featured {
+    border: 1px solid CanvasText;
+  }
 }
 
 @media (min-width: 1024px) {

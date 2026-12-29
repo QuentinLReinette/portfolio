@@ -2,30 +2,23 @@
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import contents from '@/assets/contents.json'
 import ThemeToggle from '@/components/ThemeToggle.vue'
+import { useScrollSpy } from '@/composables/useScrollSpy'
 
 const navItems = contents.navigation
 const profile = contents.profile
+const [brandFirst, ...brandRest] = profile.name.split(' ')
+const brandLast = brandRest.join(' ')
 
-const activeId = ref('')
-const isMenuOpen = ref(false)
+const isMenuOpen = defineModel('menuOpen', { default: false })
 const menuButtonRef = ref(null)
 const drawerRef = ref(null)
 
-let observer = null
+const { activeId } = useScrollSpy(navItems)
 
-function setBackgroundInert(inert) {
-  const skipLinkEl = document.querySelector('.skip-link')
-  const mainEl = document.querySelector('main')
-  const footerEl = document.querySelector('footer')
-  if (skipLinkEl) skipLinkEl.inert = inert
-  if (mainEl) mainEl.inert = inert
-  if (footerEl) footerEl.inert = inert
-}
+let desktopMediaQuery = null
 
 function closeMenu(restoreFocus = false) {
   if (!isMenuOpen.value) return
-  document.body.style.overflow = ''
-  setBackgroundInert(false)
   isMenuOpen.value = false
   if (restoreFocus && menuButtonRef.value) {
     menuButtonRef.value.focus()
@@ -36,8 +29,16 @@ function toggleMenu() {
   isMenuOpen.value = !isMenuOpen.value
 }
 
-function handleNavClick() {
+async function handleNavClick(id) {
   closeMenu(false)
+  await nextTick()
+  document.getElementById(id)?.focus({ preventScroll: true })
+}
+
+function handleBrandClick() {
+  if (isMenuOpen.value) {
+    void handleNavClick('accueil')
+  }
 }
 
 function handleKeydown(event) {
@@ -47,92 +48,48 @@ function handleKeydown(event) {
   }
 }
 
-function handleResize() {
-  if (window.innerWidth >= 900 && isMenuOpen.value) {
+function handleDesktopChange(event) {
+  if (event.matches && isMenuOpen.value) {
     closeMenu(false)
   }
 }
 
-function handleScroll() {
-  if (window.scrollY < 40) {
-    activeId.value = ''
-    return
-  }
-  const nearBottom =
-    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
-  if (nearBottom) {
-    activeId.value = 'contact'
-  }
-}
-
-watch(isMenuOpen, async (open) => {
-  document.body.style.overflow = open ? 'hidden' : ''
-  setBackgroundInert(open)
-  if (open) {
-    await nextTick()
-    const firstLink = drawerRef.value?.querySelector('a')
-    firstLink?.focus()
-  }
-})
+watch(
+  isMenuOpen,
+  async (open) => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    if (open) {
+      await nextTick()
+      if (!isMenuOpen.value) return
+      drawerRef.value?.querySelector('a')?.focus()
+    }
+  },
+  { flush: 'sync' },
+)
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
-  window.addEventListener('resize', handleResize)
-  window.addEventListener('scroll', handleScroll, { passive: true })
 
-  const heroEl = document.getElementById('accueil')
-  const sectionElements = [
-    heroEl,
-    ...navItems.map((item) => document.getElementById(item.id)),
-  ].filter(Boolean)
-
-  if (sectionElements.length > 0 && 'IntersectionObserver' in window) {
-    const sectionOrder = sectionElements.map((el) => el.id)
-    const intersectingIds = new Set()
-
-    observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            intersectingIds.add(entry.target.id)
-          } else {
-            intersectingIds.delete(entry.target.id)
-          }
-        })
-        const topId = sectionOrder.find((id) => intersectingIds.has(id))
-        if (topId) {
-          activeId.value = topId === 'accueil' ? '' : topId
-        }
-      },
-      { rootMargin: '-20% 0px -60% 0px', threshold: 0 },
-    )
-
-    sectionElements.forEach((el) => observer.observe(el))
-  }
+  desktopMediaQuery = window.matchMedia('(min-width: 900px)')
+  desktopMediaQuery.addEventListener('change', handleDesktopChange)
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
-  window.removeEventListener('resize', handleResize)
-  window.removeEventListener('scroll', handleScroll)
+  desktopMediaQuery?.removeEventListener('change', handleDesktopChange)
   document.body.style.overflow = ''
-  setBackgroundInert(false)
-  if (observer) {
-    observer.disconnect()
-    observer = null
-  }
 })
 </script>
 
 <template>
   <header class="site-header">
     <div class="plate-container header-inner">
-      <a href="#accueil" class="brand mono-label" :aria-label="profile.name">
-        <span class="brand-short" aria-hidden="true">{{ profile.shortName || profile.name }}</span>
-        <span class="brand-full" aria-hidden="true">{{ profile.name }}</span>
+      <a href="#accueil" class="brand mono-label" @click="handleBrandClick">
+        <span>{{ brandFirst }}</span>
+        <span v-if="brandLast">{{ brandLast }}</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Navigation principale">
+      <nav class="desktop-nav no-print" aria-label="Navigation principale">
         <a
           v-for="item in navItems"
           :key="item.id"
@@ -151,7 +108,7 @@ onUnmounted(() => {
         <button
           ref="menuButtonRef"
           type="button"
-          class="menu-toggle"
+          class="menu-toggle no-print"
           :aria-expanded="isMenuOpen"
           aria-controls="mobile-nav"
           :aria-label="isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
@@ -164,7 +121,7 @@ onUnmounted(() => {
 
     <div
       v-if="isMenuOpen"
-      class="drawer-backdrop"
+      class="drawer-backdrop no-print"
       aria-hidden="true"
       @click="closeMenu(true)"
     ></div>
@@ -172,7 +129,7 @@ onUnmounted(() => {
     <nav
       id="mobile-nav"
       ref="drawerRef"
-      class="mobile-drawer"
+      class="mobile-drawer no-print"
       :class="{ 'is-open': isMenuOpen }"
       :inert="!isMenuOpen"
       aria-label="Navigation mobile"
@@ -185,7 +142,7 @@ onUnmounted(() => {
         class="drawer-link mono-label"
         :class="{ 'is-active': activeId === item.id }"
         :aria-current="activeId === item.id ? 'location' : undefined"
-        @click="handleNavClick"
+        @click="handleNavClick(item.id)"
       >
         {{ item.label }}
       </a>
@@ -212,31 +169,25 @@ onUnmounted(() => {
 
 .brand {
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   min-height: 44px;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   color: var(--color-ink);
   text-decoration: none;
-  white-space: nowrap;
+  line-height: 1.25;
 
   &:hover {
     text-decoration: underline;
   }
 }
 
-.brand-full {
-  display: none;
-}
-
 @media (min-width: 480px) {
-  .brand-short {
-    display: none;
-  }
-
-  .brand-full {
-    display: inline;
+  .brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.45em;
+    white-space: nowrap;
   }
 }
 
@@ -268,8 +219,7 @@ onUnmounted(() => {
     left: 0;
     right: 0;
     bottom: 6px;
-    height: 1.5px;
-    background-color: var(--color-ink);
+    border-bottom: 1.5px solid currentColor;
   }
 }
 
@@ -401,6 +351,12 @@ onUnmounted(() => {
 }
 
 @media (forced-colors: active) {
+  .availability-seal,
+  .drawer-seal,
+  .menu-toggle {
+    border: 1px solid ButtonText;
+  }
+
   .menu-bars,
   .menu-bars::before,
   .menu-bars::after {
@@ -413,12 +369,9 @@ onUnmounted(() => {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mobile-drawer,
-  .menu-bars,
-  .menu-bars::before,
-  .menu-bars::after {
-    transition: none;
+@media print {
+  .site-header {
+    position: static;
   }
 }
 

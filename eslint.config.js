@@ -27,7 +27,7 @@ export default defineConfig([
   },
 
   {
-    files: ['playwright.config.js', 'tests/**/*.js'],
+    files: ['vite.config.js', 'playwright.config.js', 'tests/**/*.js'],
     languageOptions: {
       globals: {
         ...globals.node,

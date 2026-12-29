@@ -2,7 +2,13 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Portfolio regression suite', () => {
   test.beforeEach(async ({ page }) => {
-    await page.route('**/*fonts.g*.com/**', (route) => route.fulfill({ status: 200, body: '' }))
+    await page.route('**/formspree.io/**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      }),
+    )
   })
 
   test('loads with zero console errors and valid heading hierarchy', async ({ page }) => {
@@ -89,8 +95,9 @@ test.describe('Portfolio regression suite', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
 
-    await expect(page.locator('.brand-short')).toBeVisible()
-    await expect(page.locator('.brand-full')).toBeHidden()
+    await expect(page.locator('.brand')).toBeVisible()
+    await expect(page.locator('.brand')).toContainText('Quentin')
+    await expect(page.locator('.brand')).toContainText('Lucien-Reinette')
 
     const sealBox = await page.locator('.hero-availability').boundingBox()
     expect(sealBox).not.toBeNull()
@@ -162,6 +169,9 @@ test.describe('Portfolio regression suite', () => {
   test('contact form restores draft silently, validates, and clears banner on edit', async ({
     page,
   }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'onLine', { get: () => true, configurable: true })
+    })
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto('/')
 
@@ -182,11 +192,51 @@ test.describe('Portfolio regression suite', () => {
     await expect(page.locator('#contact-email-error')).toBeVisible()
     await expect(page.locator('#contact-email')).toBeFocused()
 
-    // Valid submit shows banner (config error in local build without Formspree env) and editing clears it
+    // Valid submit hits mocked 200 Formspree endpoint, clears inputs + draft, and editing clears banner
     await page.locator('#contact-email').fill('camille@entreprise.fr')
     await page.locator('#contact-message').fill('Bonjour, votre profil nous intéresse pour 2027.')
     await page.locator('.contact-form button[type="submit"]').click()
-    await expect(page.locator('.form-banner')).toBeVisible()
+    await expect(page.locator('.form-banner.is-success')).toBeVisible()
+    await expect(page.locator('#contact-name')).toHaveValue('')
+    await expect(page.locator('#contact-email')).toHaveValue('')
+    await expect(page.locator('#contact-message')).toHaveValue('')
+    const draftAfterSuccess = await page.evaluate(() =>
+      sessionStorage.getItem('portfolio_contact_draft'),
+    )
+    expect(draftAfterSuccess).toBeNull()
+
+    await page.locator('#contact-name').fill('Camille Dupont')
+    await expect(page.locator('.form-banner')).toHaveCount(0)
+  })
+
+  test('contact form handles 429 rate-limit error, preserves inputs, and clears banner on edit', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'onLine', { get: () => true, configurable: true })
+    })
+    await page.route('**/formspree.io/**', (route) =>
+      route.fulfill({
+        status: 429,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'Too many requests' }),
+      }),
+    )
+
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/')
+
+    await page.locator('#contact-name').fill('Camille')
+    await page.locator('#contact-email').fill('camille@entreprise.fr')
+    await page.locator('#contact-message').fill('Bonjour, votre profil nous intéresse pour 2027.')
+    await page.locator('.contact-form button[type="submit"]').click()
+
+    await expect(page.locator('.form-banner.is-error')).toContainText('Trop de tentatives')
+    await expect(page.locator('#contact-name')).toHaveValue('Camille')
+    await expect(page.locator('#contact-email')).toHaveValue('camille@entreprise.fr')
+    await expect(page.locator('#contact-message')).toHaveValue(
+      'Bonjour, votre profil nous intéresse pour 2027.',
+    )
 
     await page.locator('#contact-name').fill('Camille Dupont')
     await expect(page.locator('.form-banner')).toHaveCount(0)
@@ -339,5 +389,106 @@ test.describe('Portfolio regression suite', () => {
     await expect(page.locator('.form-banner.is-error a[href*="linkedin"]')).toBeVisible()
     await expect(page.locator('#contact-name')).toHaveValue('Camille')
     await context.setOffline(false)
+  })
+
+  test('mobile drawer nav click hands focus to target section', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    await page.locator('.menu-toggle').click()
+    await expect(page.locator('#mobile-nav')).toHaveClass(/is-open/)
+
+    await page.locator('#mobile-nav a[href="#contact"]').click()
+    await expect(page.locator('#mobile-nav')).not.toHaveClass(/is-open/)
+    await expect(page.locator('#contact')).toBeFocused()
+  })
+
+  test('clicking brand while mobile drawer is open closes drawer and unlocks scroll', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    await page.locator('.menu-toggle').click()
+    await expect(page.locator('#mobile-nav')).toHaveClass(/is-open/)
+    expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden')
+
+    await page.locator('.brand').click()
+    await expect(page.locator('#mobile-nav')).not.toHaveClass(/is-open/)
+    expect(await page.evaluate(() => document.body.style.overflow)).toBe('')
+  })
+
+  test('corrupted localStorage theme recovers to valid light or dark value', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/')
+
+    await page.evaluate(() => {
+      localStorage.setItem('theme', 'invalid')
+    })
+    await page.reload()
+
+    const theme = await page.locator('html').getAttribute('data-theme')
+    expect(['light', 'dark']).toContain(theme)
+    await expect(page.locator('.theme-toggle')).toHaveAttribute(
+      'aria-pressed',
+      theme === 'dark' ? 'true' : 'false',
+    )
+  })
+
+  test('bottom-of-page scroll-spy keeps #contact active and recovers when scrolling up', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 1100 })
+    await page.goto('/')
+
+    await page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight)
+    })
+
+    const contactNav = page.locator('.desktop-nav a[href="#contact"]')
+    await expect(contactNav).toHaveAttribute('aria-current', 'location')
+
+    // Wait two animation frames to verify stability without an arbitrary timeout
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    )
+    await expect(contactNav).toHaveAttribute('aria-current', 'location')
+
+    // Scrolling back up to #a-propos must immediately switch active nav from #contact to #a-propos
+    await page.locator('#a-propos').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    )
+    await expect(page.locator('.desktop-nav a[href="#a-propos"]')).toHaveAttribute(
+      'aria-current',
+      'location',
+    )
+    await expect(contactNav).not.toHaveAttribute('aria-current', 'location')
+  })
+
+  test('SEO metadata, canonical, OG tags, and JSON-LD structured data are valid', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/')
+
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://quentin.lreinette.fr/',
+    )
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      'https://quentin.lreinette.fr/og-image.png',
+    )
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content')
+    expect(description).toBeTruthy()
+    expect(description.length).toBeLessThanOrEqual(155)
+
+    const jsonLdRaw = await page.locator('script[type="application/ld+json"]').textContent()
+    const jsonLd = JSON.parse(jsonLdRaw || '{}')
+    expect(jsonLd['@type']).toBe('ProfilePage')
+    expect(jsonLd.mainEntity?.['@type']).toBe('Person')
+    expect(jsonLd.mainEntity?.name).toBe('Quentin Lucien-Reinette')
   })
 })

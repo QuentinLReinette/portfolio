@@ -24,42 +24,41 @@ Versatile software developer (open across web, mobile, back-end, and fullstack r
 ## Operating Context
 
 - Evaluated asynchronously by recruiters and engineering leads alongside a CV, LinkedIn profile, and GitHub repositories during alternance screening.
-- Hosted as a static site on GitHub Pages (`vite.config.js` `base: '/'`), deployed via GitHub Actions, with Cloudflare Web Analytics (`index.html`).
+- Hosted as a static site on GitHub Pages (`vite.config.js` `base: '/'`, `https://quentin.lreinette.fr/`), deployed via GitHub Actions, with Cloudflare Web Analytics (`src/main.js`).
 - Contact inquiries are delivered serverlessly through Formspree (`VITE_FORMSPREE_URL`).
 
 ## Capabilities and Constraints
 
 - **Language:** French-only (`lang="fr"`). Keep all user-facing copy in French.
 - **Core features to preserve:**
-  - Single-page portfolio sections (`Accueil`, `À propos`, `Compétences`, `Projets`, `Contact`) with section navigation.
+  - Single-page portfolio sections (`Accueil`, `Projets`, `Compétences`, `À propos`, `Contact`) with section navigation.
   - Light / dark theme toggle with system preference detection, `localStorage` persistence, and zero-flash load script in `index.html`.
-  - Validated contact form (`vee-validate` + `yup`) submitting to Formspree.
+  - Validated contact form (native Vue validation) submitting to Formspree.
   - Static build deployed to GitHub Pages via GitHub Actions.
 - **Content & copy state:**
   - Confirmed target is a **2-year software development alternance** (open across web, mobile, back-end, or fullstack), starting **September 2027** (rhythm: 2 weeks in company / 1 week in training).
   - Currently in **3rd year of Bachelor Développement** at Lyon Ynov Campus and currently in a **1-year alternance** at Lyon Ynov Campus (web projects with React, Supabase, Turso + student mentorship).
 - **Pending / undecided:**
-  - Exact URLs for GitHub repositories, LinkedIn profile, downloadable CV PDF, direct email, and live project demos are planned by the user but not yet in the repository.
+  - Downloadable CV PDF, direct email address, and live project demo URLs are planned by the user but not yet in the repository.
 
 ## Brand Commitments
 
-- **Identity:** Personal brand under the name **Quentin Lucien-Reinette** (page title `Quentin L.R.`).
-- **Assets:** Profile portrait (`src/assets/photo.webp`), favicon (`public/favicon.ico`), and 12 technology icons (`src/assets/icons/`).
+- **Identity:** Personal brand under the name **Quentin Lucien-Reinette** (page title `Quentin Lucien-Reinette · Développeur Logiciel à Lyon (Alternance)`).
+- **Assets:** Profile portrait (`src/assets/photo.webp`), favicon (`public/favicon.ico`), OpenGraph preview (`public/og-image.png`), and 15 technology icons (`src/assets/icons/`).
 - **Voice:** Direct, grounded, French first-person technical voice focused on concrete engineering work rather than hype.
 
 ## Evidence on Hand
 
 - **Profile photo:** `src/assets/photo.webp`
 - **Bio & structured copy:** `src/assets/contents.json`
-- **6 documented entries (in `src/assets/contents.json`):**
+- **5 documented entries (in `src/assets/contents.json`):**
   1. Lyon Ynov Campus (current 1-year alternance: internal web projects with React, Supabase, Turso + student technical mentorship & occasional classes)
   2. Le Geai éditions (internship: Angular front-end + Laravel back-end showcase site)
   3. Project Manager (decoupled 2-repo Kanban app: React client + Go/GORM/MySQL 8.0 REST API with JWT, transactions, context propagation, Docker Compose)
-  4. Application mobile (React Native + Supabase, 3 dynamic screens, auth & DB)
-  5. HeroArena (C#/.NET WPF MVVM turn-based Pokémon-inspired game with async battle engine, EF Core, SQL Server)
-  6. Homelab Proxmox (Proxmox VE hypervisor on a dedicated PC, Linux VMs/containers, Tailscale remote access)
-- **14 skill icons (`src/assets/icons/`):** Angular, Vue.js, React, JavaScript, Go, PHP, SQL, Supabase, Linux, Docker, Python, Java, C Sharp, Flutter.
-- **Absences (do not fabricate):** No testimonials, metrics/benchmarks, project screenshots, live demo URLs, GitHub repo URLs, LinkedIn URL, or CV PDF file are in the repo yet. Do not invent links, quotes, or dates.
+  4. HeroArena (C#/.NET WPF MVVM turn-based Pokémon-inspired game with async battle engine, EF Core, SQL Server)
+  5. Homelab Proxmox (Proxmox VE hypervisor on a dedicated PC, Linux VMs/containers, Tailscale remote access)
+- **15 skill icons (`src/assets/icons/`):** Angular, Vue.js, React, JavaScript, Go, PHP, SQL, Linux, Docker, Proxmox, Git, Python, Java, C Sharp, Flutter.
+- **Absences (do not fabricate):** No testimonials, metrics/benchmarks, project screenshots, live demo URLs, direct email, or CV PDF file are in the repo yet. Do not invent links, quotes, or dates.
 
 ## Product Principles
 

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { isSafeUrl } from '@/utils/url'
+import ExternalLink from '@/components/ExternalLink.vue'
+import { isSafeUrl, getSafeRepoLinks } from '@/utils/url'
 
 const props = defineProps({
   project: {
@@ -14,20 +15,7 @@ defineEmits(['close'])
 const rootRef = ref(null)
 const headingRef = ref(null)
 
-const safeRepoLinks = computed(() => {
-  if (Array.isArray(props.project.repos) && props.project.repos.length > 0) {
-    return props.project.repos
-      .filter((repo) => repo && isSafeUrl(repo.url))
-      .map((repo) => ({
-        label: repo.label || 'Code source',
-        url: repo.url.trim(),
-      }))
-  }
-  if (isSafeUrl(props.project.repoUrl)) {
-    return [{ label: 'Code source', url: props.project.repoUrl.trim() }]
-  }
-  return []
-})
+const safeRepoLinks = computed(() => getSafeRepoLinks(props.project))
 
 const safeDemoUrl = computed(() =>
   isSafeUrl(props.project.demoUrl) ? props.project.demoUrl.trim() : '',
@@ -68,9 +56,9 @@ defineExpose({
           {{ project.index }} / {{ project.type }}
           <template v-if="extraMeta"> · {{ extraMeta }}</template>
         </span>
-        <p ref="headingRef" class="dossier-title" tabindex="-1">{{ project.name }}</p>
+        <p ref="headingRef" class="dossier-title heading-sm" tabindex="-1">{{ project.name }}</p>
       </div>
-      <button type="button" class="btn-secondary dossier-close" @click="$emit('close')">
+      <button type="button" class="btn-secondary dossier-close no-print" @click="$emit('close')">
         Fermer <span aria-hidden="true">×</span>
       </button>
     </div>
@@ -88,27 +76,17 @@ defineExpose({
         </ul>
 
         <div v-if="safeRepoLinks.length || safeDemoUrl" class="dossier-links">
-          <a
+          <ExternalLink
             v-for="repo in safeRepoLinks"
             :key="repo.url"
             :href="repo.url"
-            target="_blank"
-            rel="noopener noreferrer"
             class="btn-primary"
           >
-            {{ repo.label }} <span aria-hidden="true">↗</span>
-            <span class="sr-only"> (nouvel onglet)</span>
-          </a>
-          <a
-            v-if="safeDemoUrl"
-            :href="safeDemoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary"
-          >
-            Démo en ligne <span aria-hidden="true">↗</span>
-            <span class="sr-only"> (nouvel onglet)</span>
-          </a>
+            {{ repo.label }}
+          </ExternalLink>
+          <ExternalLink v-if="safeDemoUrl" :href="safeDemoUrl" class="btn-secondary">
+            Démo en ligne
+          </ExternalLink>
         </div>
         <p v-else-if="project.codeNote" class="mono-label dossier-code-note">
           {{ project.codeNote }}
@@ -116,9 +94,9 @@ defineExpose({
       </div>
 
       <div class="dossier-col">
-        <h5 class="mono-label">Architecture</h5>
+        <h5 class="mono-label">{{ project.detailsTitle || 'Architecture' }}</h5>
         <dl class="arch-list">
-          <div v-for="entry in project.architecture" :key="entry.layer" class="arch-row">
+          <div v-for="entry in project.architecture" :key="entry.layer" class="kv-row arch-row">
             <dt class="mono-label">{{ entry.layer }}</dt>
             <dd>{{ entry.detail }}</dd>
           </div>
@@ -151,13 +129,6 @@ defineExpose({
   display: block;
   color: var(--color-ink-muted);
   margin-bottom: 0.35rem;
-}
-
-.dossier-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
 }
 
 .dossier-close {
@@ -221,41 +192,18 @@ defineExpose({
 .arch-list {
   display: flex;
   flex-direction: column;
+  --kv-key-width: 155px;
 }
 
 .arch-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.35rem;
   padding-block: 0.75rem;
-  border-bottom: 1px solid var(--color-hairline);
 
   &:first-child {
     padding-top: 0;
   }
 
   &:last-child {
-    border-bottom: 0;
     padding-bottom: 0;
-  }
-
-  dt {
-    color: var(--color-ink-muted);
-    padding-top: 0.15rem;
-  }
-
-  dd {
-    min-width: 0;
-    font-size: var(--text-sm);
-    color: var(--color-ink);
-    overflow-wrap: break-word;
-  }
-}
-
-@media (min-width: 480px) {
-  .arch-row {
-    grid-template-columns: 155px 1fr;
-    gap: 1rem;
   }
 }
 

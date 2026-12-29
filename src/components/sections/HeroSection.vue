@@ -1,24 +1,16 @@
 <script setup>
-import { computed } from 'vue'
 import contents from '@/assets/contents.json'
 import profileImage from '@/assets/photo.webp'
-import { isSafeUrl } from '@/utils/url'
+import ExternalLink from '@/components/ExternalLink.vue'
+import { getProfileExternalLinks } from '@/utils/url'
 
 const hero = contents.hero
 const profile = contents.profile
-
-const externalLinks = computed(() => {
-  const { github, linkedin, cv } = profile.links || {}
-  return [
-    isSafeUrl(github) ? { label: 'GitHub', href: github.trim() } : null,
-    isSafeUrl(linkedin) ? { label: 'LinkedIn', href: linkedin.trim() } : null,
-    isSafeUrl(cv) ? { label: 'CV (PDF)', href: cv.trim() } : null,
-  ].filter(Boolean)
-})
+const externalLinks = getProfileExternalLinks(profile.links)
 </script>
 
 <template>
-  <section id="accueil" class="hero-section">
+  <section id="accueil" tabindex="-1" class="hero-section">
     <div class="plate-container hero-grid">
       <div class="hero-copy">
         <h1>{{ hero.headline }}</h1>
@@ -30,17 +22,14 @@ const externalLinks = computed(() => {
           <a href="#projets" class="btn-secondary">{{ hero.secondaryCta }}</a>
 
           <div v-if="externalLinks.length > 0" class="hero-external">
-            <a
+            <ExternalLink
               v-for="link in externalLinks"
               :key="link.label"
               :href="link.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="external-link mono-label"
+              class="external-link text-link mono-label"
             >
-              {{ link.label }} <span aria-hidden="true">↗</span>
-              <span class="sr-only"> (nouvel onglet)</span>
-            </a>
+              {{ link.label }}
+            </ExternalLink>
           </div>
         </div>
 
@@ -113,8 +102,8 @@ const externalLinks = computed(() => {
 }
 
 @media (max-width: 479px) {
-  .hero-actions :deep(.btn-primary),
-  .hero-actions :deep(.btn-secondary) {
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
     width: 100%;
   }
 }
@@ -125,18 +114,6 @@ const externalLinks = computed(() => {
   align-items: center;
   gap: 1.25rem;
   margin-left: 0;
-}
-
-.external-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--color-ink);
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 .hero-meta {
@@ -239,6 +216,12 @@ const externalLinks = computed(() => {
 @media (min-width: 1220px) {
   .hero-availability {
     display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-availability {
+    border: 1px solid ButtonText;
   }
 }
 </style>

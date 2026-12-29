@@ -2,13 +2,8 @@
   "profile": {
     "name": "Quentin Lucien-Reinette",
     "shortName": "Quentin L.R.",
-    "role": "Développeur Logiciel",
     "location": "Lyon, France",
     "availability": "Lyon · Alternance 2 ans · Sept. 2027",
-    "rhythm": "2 sem. entreprise / 1 sem. formation",
-    "school": "3e année Bachelor Développement · Lyon Ynov Campus",
-    "languages": "Français (natif) · Anglais courant",
-    "email": "",
     "links": {
       "github": "https://github.com/QuentinLReinette",
       "linkedin": "https://linkedin.com/in/quentin-lucien-reinette",
@@ -23,10 +18,10 @@
   ],
   "hero": {
     "headline": "Concevoir des logiciels fiables, du back-end à l'interface.",
-    "lead": "Quentin Lucien-Reinette — en 3e année de Bachelor Développement à Lyon Ynov Campus, je construis des applications web en alternance et j'encadre des étudiants. Je travaille aussi bien sur le web, l'applicatif que le back-end.",
+    "lead": "En 3e année de Bachelor Développement à Lyon Ynov Campus, je construis des applications web en alternance et j'encadre des étudiants. Je travaille sur le web, l'applicatif et le back-end.",
     "primaryCta": "Me contacter",
     "secondaryCta": "Explorer les projets",
-    "portraitAlt": "Portrait de Quentin Lucien-Reinette",
+    "portraitAlt": "Portrait de Quentin Lucien-Reinette, développeur logiciel",
     "meta": [
       { "label": "Poste visé", "value": "Alternance 2 ans · Développeur Logiciel" },
       { "label": "Rythme", "value": "2 sem. entreprise / 1 sem. formation" },
@@ -45,6 +40,7 @@
         "featured": true,
         "summary": "Développement d'applications web internes pour le campus et encadrement technique d'étudiants.",
         "role": "Alternant développeur & mentor : livraison de projets internes, suivi technique des étudiants et animation de séances de cours.",
+        "detailsTitle": "Architecture & missions",
         "architecture": [
           { "layer": "Front-end", "detail": "Interfaces modulaires en React" },
           {
@@ -58,7 +54,7 @@
         "scope": "",
         "repoUrl": "",
         "demoUrl": "",
-        "codeNote": "Projets internes - code non public"
+        "codeNote": "Projets internes · code non public"
       },
       {
         "id": "le-geai-editions",
@@ -66,7 +62,7 @@
         "name": "Le Geai éditions",
         "type": "Stage · Production",
         "featured": true,
-        "summary": "Développement d'une application web éditoriale complète, du front-end au schéma de données.",
+        "summary": "Développement d'une application web éditoriale complète, de l'interface jusqu'au back-end.",
         "role": "Stagiaire Fullstack : réalisation de bout en bout des écrans, des endpoints métier et du schéma de données.",
         "architecture": [
           { "layer": "Front-end", "detail": "Composants réactifs sous Angular" },
@@ -78,7 +74,7 @@
         "scope": "",
         "repoUrl": "",
         "demoUrl": "",
-        "codeNote": "Site client - dépôt privé"
+        "codeNote": "Site client · dépôt privé"
       },
       {
         "id": "project-manager",
@@ -160,7 +156,7 @@
   },
   "skills": {
     "title": "Compétences techniques",
-    "subtitle": "Stack de développement démontrée en alternance, en stage et en projets, complétée par un socle système.",
+    "subtitle": "Technologies utilisées en alternance, en stage et sur mes projets, complétées par un socle système.",
     "groups": [
       {
         "name": "Front-end",
@@ -225,9 +221,9 @@
     "submit": "Envoyer le message",
     "submitting": "Envoi en cours...",
     "success": "Message envoyé. Je vous répondrai rapidement.",
-    "errorGeneric": "Impossible d'envoyer le message pour le moment. Vos champs ont été conservés - vous pouvez réessayer.",
+    "errorGeneric": "Impossible d'envoyer le message pour le moment. Vos champs ont été conservés, vous pouvez réessayer.",
     "errorOffline": "Aucune connexion Internet détectée. Vérifiez votre réseau puis réessayez ; vos champs sont conservés.",
-    "errorTimeout": "Le serveur met trop de temps à répondre. Vos champs sont conservés - vous pouvez réessayer.",
+    "errorTimeout": "Le serveur met trop de temps à répondre. Vos champs sont conservés, vous pouvez réessayer.",
     "errorRateLimit": "Trop de tentatives en peu de temps. Patientez quelques instants avant de réessayer.",
     "errorValidation": "Le serveur a refusé les données saisies. Vérifiez votre adresse email et votre message.",
     "errorConfig": "Le formulaire est temporairement indisponible. Vous pouvez me contacter directement via LinkedIn."
