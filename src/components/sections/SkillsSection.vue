@@ -15,6 +15,19 @@ function resolveIcon(iconName) {
   if (!iconName) return ''
   return iconModules[`../../assets/icons/${iconName}.svg`] || ''
 }
+
+const skillGroups = (skills.groups || []).map((group) => ({
+  ...group,
+  items: (group.items || []).map((item) => ({
+    ...item,
+    iconSrc: resolveIcon(item.icon),
+  })),
+}))
+
+const secondaryItems = (skills.secondary?.items || []).map((item) => ({
+  ...item,
+  iconSrc: resolveIcon(item.icon),
+}))
 </script>
 
 <template>
@@ -26,13 +39,13 @@ function resolveIcon(iconName) {
       </div>
 
       <div class="skills-columns">
-        <div v-for="group in skills.groups" :key="group.name" class="skill-group">
+        <div v-for="group in skillGroups" :key="group.name" class="skill-group">
           <h3 class="group-title mono-label">{{ group.name }}</h3>
           <ul class="skill-list">
             <li v-for="item in group.items" :key="item.label" class="skill-item">
               <img
-                v-if="resolveIcon(item.icon)"
-                :src="resolveIcon(item.icon)"
+                v-if="item.iconSrc"
+                :src="item.iconSrc"
                 alt=""
                 aria-hidden="true"
                 width="20"
@@ -47,13 +60,13 @@ function resolveIcon(iconName) {
         </div>
       </div>
 
-      <div v-if="skills.secondary?.items?.length" class="skills-secondary">
+      <div v-if="secondaryItems.length" class="skills-secondary">
         <h3 class="secondary-title mono-label">{{ skills.secondary.label }}</h3>
         <ul class="secondary-list">
-          <li v-for="item in skills.secondary.items" :key="item.label" class="secondary-item">
+          <li v-for="item in secondaryItems" :key="item.label" class="secondary-item">
             <img
-              v-if="resolveIcon(item.icon)"
-              :src="resolveIcon(item.icon)"
+              v-if="item.iconSrc"
+              :src="item.iconSrc"
               alt=""
               aria-hidden="true"
               width="16"

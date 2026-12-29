@@ -1,5 +1,6 @@
 <script setup>
 import contents from '@/assets/contents.json'
+import ExternalLink from '@/components/ExternalLink.vue'
 import { getProfileExternalLinks } from '@/utils/url'
 
 const profile = contents.profile
@@ -17,17 +18,14 @@ const externalLinks = getProfileExternalLinks(profile.links)
       </div>
 
       <div class="footer-links no-print">
-        <a
+        <ExternalLink
           v-for="link in externalLinks"
           :key="link.label"
           :href="link.href"
-          target="_blank"
-          rel="noopener noreferrer"
           class="footer-link text-link mono-label"
         >
-          {{ link.label }} <span aria-hidden="true">↗</span>
-          <span class="sr-only"> (nouvel onglet)</span>
-        </a>
+          {{ link.label }}
+        </ExternalLink>
         <a href="#accueil" class="footer-link text-link mono-label">
           Haut de page <span aria-hidden="true">↑</span>
         </a>

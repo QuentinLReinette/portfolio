@@ -35,7 +35,7 @@ const repoBadge = computed(() => {
       </span>
     </div>
 
-    <h4 class="plate-title">
+    <h4 class="plate-title heading-sm">
       <button
         :id="`trigger-${project.id}`"
         type="button"
@@ -142,10 +142,6 @@ const repoBadge = computed(() => {
 }
 
 .plate-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
   color: var(--color-ink);
   overflow-wrap: break-word;
 }

@@ -16,6 +16,13 @@
   line-height: 1.3;
 }
 
+.heading-sm {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
 .btn-primary,
 .btn-secondary {
   display: inline-flex;

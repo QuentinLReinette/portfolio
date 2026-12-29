@@ -1,5 +1,5 @@
 <script setup>
-import { ref, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import contents from '@/assets/contents.json'
 import ProjectCard from '@/components/ProjectCard.vue'
 import ProjectDossier from '@/components/ProjectDossier.vue'
@@ -44,9 +44,14 @@ function setInlineDossierRef(id, el) {
   }
 }
 
-function getSelectedForGroup(group) {
-  return group.items.find((item) => item.id === selectedId.value) || null
-}
+const selectedByGroup = computed(() =>
+  Object.fromEntries(
+    projectGroups.map((group) => [
+      group.key,
+      group.items.find((item) => item.id === selectedId.value) || null,
+    ]),
+  ),
+)
 
 let mediaQuery = null
 
@@ -99,7 +104,6 @@ async function handleSelect(id) {
 
 function handleEscape() {
   if (!selectedId.value) return
-  if (document.querySelector('main')?.inert) return
   closeDossier(true)
 }
 
@@ -108,8 +112,8 @@ onMounted(() => {
   isDesktop.value = mediaQuery.matches
   mediaQuery.addEventListener('change', handleMediaChange)
 
-  if (isDesktop.value && allItems.length) {
-    selectedId.value = allItems[0].id
+  if (isDesktop.value && projectGroups[0]?.items[0]) {
+    selectedId.value = projectGroups[0].items[0].id
   }
 })
 
@@ -153,9 +157,9 @@ onUnmounted(() => {
           </div>
 
           <ProjectDossier
-            v-if="isDesktop && getSelectedForGroup(group)"
+            v-if="isDesktop && selectedByGroup[group.key]"
             :ref="(el) => setDesktopDossierRef(group.key, el)"
-            :project="getSelectedForGroup(group)"
+            :project="selectedByGroup[group.key]"
             @close="closeDossier(true)"
           />
         </div>

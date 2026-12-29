@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
+import ExternalLink from '@/components/ExternalLink.vue'
 import { isSafeUrl, getSafeRepoLinks } from '@/utils/url'
 
 const props = defineProps({
@@ -55,7 +56,7 @@ defineExpose({
           {{ project.index }} / {{ project.type }}
           <template v-if="extraMeta"> · {{ extraMeta }}</template>
         </span>
-        <p ref="headingRef" class="dossier-title" tabindex="-1">{{ project.name }}</p>
+        <p ref="headingRef" class="dossier-title heading-sm" tabindex="-1">{{ project.name }}</p>
       </div>
       <button type="button" class="btn-secondary dossier-close" @click="$emit('close')">
         Fermer <span aria-hidden="true">×</span>
@@ -75,27 +76,17 @@ defineExpose({
         </ul>
 
         <div v-if="safeRepoLinks.length || safeDemoUrl" class="dossier-links">
-          <a
+          <ExternalLink
             v-for="repo in safeRepoLinks"
             :key="repo.url"
             :href="repo.url"
-            target="_blank"
-            rel="noopener noreferrer"
             class="btn-primary"
           >
-            {{ repo.label }} <span aria-hidden="true">↗</span>
-            <span class="sr-only"> (nouvel onglet)</span>
-          </a>
-          <a
-            v-if="safeDemoUrl"
-            :href="safeDemoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary"
-          >
-            Démo en ligne <span aria-hidden="true">↗</span>
-            <span class="sr-only"> (nouvel onglet)</span>
-          </a>
+            {{ repo.label }}
+          </ExternalLink>
+          <ExternalLink v-if="safeDemoUrl" :href="safeDemoUrl" class="btn-secondary">
+            Démo en ligne
+          </ExternalLink>
         </div>
         <p v-else-if="project.codeNote" class="mono-label dossier-code-note">
           {{ project.codeNote }}
@@ -138,13 +129,6 @@ defineExpose({
   display: block;
   color: var(--color-ink-muted);
   margin-bottom: 0.35rem;
-}
-
-.dossier-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
 }
 
 .dossier-close {

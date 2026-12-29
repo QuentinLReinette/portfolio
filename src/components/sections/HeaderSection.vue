@@ -2,28 +2,18 @@
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import contents from '@/assets/contents.json'
 import ThemeToggle from '@/components/ThemeToggle.vue'
+import { useScrollSpy } from '@/composables/useScrollSpy'
 
 const navItems = contents.navigation
 const profile = contents.profile
-const lastNavId = navItems.at(-1)?.id || ''
 
-const activeId = ref('')
-const isMenuOpen = ref(false)
+const isMenuOpen = defineModel('menuOpen', { default: false })
 const menuButtonRef = ref(null)
 const drawerRef = ref(null)
 
-let observer = null
-let scrollFrameId = null
-let desktopMediaQuery = null
+const { activeId } = useScrollSpy(navItems)
 
-function setBackgroundInert(inert) {
-  const skipLinkEl = document.querySelector('.skip-link')
-  const mainEl = document.querySelector('main')
-  const footerEl = document.querySelector('footer')
-  if (skipLinkEl) skipLinkEl.inert = inert
-  if (mainEl) mainEl.inert = inert
-  if (footerEl) footerEl.inert = inert
-}
+let desktopMediaQuery = null
 
 function closeMenu(restoreFocus = false) {
   if (!isMenuOpen.value) return
@@ -56,35 +46,14 @@ function handleDesktopChange(event) {
   }
 }
 
-function isNearBottom() {
-  return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
-}
-
-function updateScrollState() {
-  scrollFrameId = null
-  if (window.scrollY < 40) {
-    activeId.value = ''
-    return
-  }
-  if (isNearBottom() && lastNavId) {
-    activeId.value = lastNavId
-  }
-}
-
-function handleScroll() {
-  if (scrollFrameId !== null) return
-  scrollFrameId = window.requestAnimationFrame(updateScrollState)
-}
-
 watch(
   isMenuOpen,
   async (open) => {
     document.body.style.overflow = open ? 'hidden' : ''
-    setBackgroundInert(open)
     if (open) {
       await nextTick()
-      const firstLink = drawerRef.value?.querySelector('a')
-      firstLink?.focus()
+      if (!isMenuOpen.value) return
+      drawerRef.value?.querySelector('a')?.focus()
     }
   },
   { flush: 'sync' },
@@ -92,64 +61,15 @@ watch(
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
-  window.addEventListener('scroll', handleScroll, { passive: true })
 
   desktopMediaQuery = window.matchMedia('(min-width: 900px)')
   desktopMediaQuery.addEventListener('change', handleDesktopChange)
-
-  const heroEl = document.getElementById('accueil')
-  const sectionElements = [
-    heroEl,
-    ...navItems.map((item) => document.getElementById(item.id)),
-  ].filter(Boolean)
-
-  if (sectionElements.length > 0 && 'IntersectionObserver' in window) {
-    const sectionOrder = sectionElements.map((el) => el.id)
-    const intersectingIds = new Set()
-
-    observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            intersectingIds.add(entry.target.id)
-          } else {
-            intersectingIds.delete(entry.target.id)
-          }
-        })
-        if (window.scrollY < 40) {
-          activeId.value = ''
-          return
-        }
-        if (isNearBottom() && lastNavId) {
-          activeId.value = lastNavId
-          return
-        }
-        const topId = sectionOrder.find((id) => intersectingIds.has(id))
-        if (topId) {
-          activeId.value = topId === 'accueil' ? '' : topId
-        }
-      },
-      { rootMargin: '-20% 0px -60% 0px', threshold: 0 },
-    )
-
-    sectionElements.forEach((el) => observer.observe(el))
-  }
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
-  window.removeEventListener('scroll', handleScroll)
   desktopMediaQuery?.removeEventListener('change', handleDesktopChange)
-  if (scrollFrameId !== null) {
-    window.cancelAnimationFrame(scrollFrameId)
-    scrollFrameId = null
-  }
   document.body.style.overflow = ''
-  setBackgroundInert(false)
-  if (observer) {
-    observer.disconnect()
-    observer = null
-  }
 })
 </script>
 

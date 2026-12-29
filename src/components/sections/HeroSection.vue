@@ -1,6 +1,7 @@
 <script setup>
 import contents from '@/assets/contents.json'
 import profileImage from '@/assets/photo.webp'
+import ExternalLink from '@/components/ExternalLink.vue'
 import { getProfileExternalLinks } from '@/utils/url'
 
 const hero = contents.hero
@@ -9,7 +10,7 @@ const externalLinks = getProfileExternalLinks(profile.links)
 </script>
 
 <template>
-  <section id="accueil" class="hero-section">
+  <section id="accueil" tabindex="-1" class="hero-section">
     <div class="plate-container hero-grid">
       <div class="hero-copy">
         <h1>{{ hero.headline }}</h1>
@@ -21,17 +22,14 @@ const externalLinks = getProfileExternalLinks(profile.links)
           <a href="#projets" class="btn-secondary">{{ hero.secondaryCta }}</a>
 
           <div v-if="externalLinks.length > 0" class="hero-external">
-            <a
+            <ExternalLink
               v-for="link in externalLinks"
               :key="link.label"
               :href="link.href"
-              target="_blank"
-              rel="noopener noreferrer"
               class="external-link text-link mono-label"
             >
-              {{ link.label }} <span aria-hidden="true">↗</span>
-              <span class="sr-only"> (nouvel onglet)</span>
-            </a>
+              {{ link.label }}
+            </ExternalLink>
           </div>
         </div>
 
