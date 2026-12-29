@@ -59,3 +59,11 @@ Ensure you have Node.js installed.
    ```bash
    npm run build
    ```
+
+4. **Run tests & lint**:
+
+   ```bash
+   npm run lint
+   npm run test:unit
+   npm run test:e2e
+   ```

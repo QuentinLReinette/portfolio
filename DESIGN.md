@@ -223,7 +223,7 @@ A single-column stacked plate flow bounded by `.plate-container` (`max-width: 13
   - `900px`: Desktop navigation replaces the mobile drawer; Skills becomes 3 columns; About (`1.15fr 1fr`) and Contact (`0.9fr 1.1fr`) split into 2-column grids with `4rem` gap.
   - `960px`: Hero adopts its asymmetric 2-column grid (`minmax(0, 1.45fr) minmax(300px, 380px)` with `3rem` gap).
   - `1024px`: Featured experiences sit in a 2-column strip over a 3-column projects strip; expanded project dossier splits into 2 columns (`1fr 1.15fr`, `3rem` gap).
-  - `1120px`: Availability seal appears inline in the sticky header bar; desktop nav spacing widens from `1.25rem` to `2rem`.
+  - `1220px`: Availability seal appears inline in the sticky header bar; desktop nav spacing widens from `1.25rem` to `2rem`.
 
 ## Elevation & Depth
 
@@ -277,7 +277,7 @@ Sticky `72px` header on `--color-bg` with a `1px` bottom hairline.
 
 Compact zero-radius monospace tags.
 
-- **Availability Seal:** `0.5rem 0.85rem` padding in Periwinkle Seal (`--color-seal-bg` / `--color-seal-ink`), displayed inline in the header at `≥1120px` and at the top of the mobile drawer.
+- **Availability Seal:** `0.5rem 0.85rem` padding in Periwinkle Seal (`--color-seal-bg` / `--color-seal-ink`), displayed inline in the header at `≥1220px` and at the top of the mobile drawer.
 - **Stack Chips:** `0.35rem 0.65rem` padding on Recessed Stock (`--color-surface-subtle`) with a `1px solid var(--color-hairline)` border inside expanded project dossiers.
 
 ### Project Plate & Technical Dossier (`.project-plate`, `.project-dossier`)
@@ -285,7 +285,7 @@ Compact zero-radius monospace tags.
 The signature interactive component: grouped hairline-divided strips (`Expériences professionnelles` in 2 columns over `Projets techniques` in 3 columns at `≥1024px`, headed by `.mono-label` group titles) of clickable project plates that expand a full-width architectural dossier inline on mobile or beneath the active group on desktop.
 
 - **Project Plate:** Full-height card (`1.5rem 1.25rem` on desktop) with a stretched heading `<button>` showing monospace index, optional source-code indicator (`Code` / `2 dépôts`), type badge (featured experiences highlighted in Periwinkle Seal), title, summary, `·`-delimited 3-item stack preview, and `+ Fiche` / `− Fermer` toggle. Hover tints unselected plates to `--color-surface-subtle` and underlines the action cue; selected plate steps to `--color-surface` with a `2px solid var(--color-ink)` top bar on desktop (and inset `-0.75rem` bleed with `0.75rem` padding on mobile).
-- **Technical Dossier:** Full-width `--color-surface` container bordered in `1px solid var(--color-hairline-strong)` with `clamp(1.25rem, 3vw, 2rem)` padding, pairing optional `period · scope` metadata, role, stack chips, and single or multi-repository / demo buttons on the left with a `120px 1fr` hairline-ruled architecture layer table on the right. Dismissible via the close button or `Escape` inside `#projets`, restoring focus to the triggering plate.
+- **Technical Dossier:** Full-width `--color-surface` container bordered in `1px solid var(--color-hairline-strong)` with `clamp(1.25rem, 3vw, 2rem)` padding, pairing optional `period · scope` metadata, role, stack chips, and single or multi-repository / demo buttons on the left with a `155px 1fr` hairline-ruled architecture layer table on the right. Dismissible via the close button or `Escape` inside `#projets`, restoring focus to the triggering plate.
 
 ### Form Controls & Feedback Banners (`.contact-form`, `input`, `textarea`, `.form-banner`)
 

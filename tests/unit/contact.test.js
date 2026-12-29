@@ -205,4 +205,34 @@ describe('submitContactForm', () => {
     const result = await promise
     assert.deepEqual(result, { ok: false, aborted: true })
   })
+
+  it('returns errorGeneric on unexpected network failure while online', async () => {
+    const result = await submitContactForm(
+      { endpoint: 'https://formspree.io/f/test123', values: validValues },
+      {
+        fetchImpl: async () => {
+          throw new TypeError('Failed to fetch')
+        },
+        isOnline: () => true,
+      },
+    )
+
+    assert.deepEqual(result, { ok: false, errorKey: 'errorGeneric' })
+  })
+
+  it('returns errorOffline when network drops mid-request', async () => {
+    let online = true
+    const result = await submitContactForm(
+      { endpoint: 'https://formspree.io/f/test123', values: validValues },
+      {
+        fetchImpl: async () => {
+          online = false
+          throw new TypeError('NetworkError')
+        },
+        isOnline: () => online,
+      },
+    )
+
+    assert.deepEqual(result, { ok: false, errorKey: 'errorOffline' })
+  })
 })
