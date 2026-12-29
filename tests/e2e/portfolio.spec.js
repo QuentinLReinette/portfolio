@@ -1,6 +1,16 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Portfolio regression suite', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/formspree.io/**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      }),
+    )
+  })
+
   test('loads with zero console errors and valid heading hierarchy', async ({ page }) => {
     const errors = []
     page.on('console', (msg) => {
@@ -366,7 +376,9 @@ test.describe('Portfolio regression suite', () => {
     )
   })
 
-  test('bottom-of-page scroll-spy keeps #contact active on tall viewports', async ({ page }) => {
+  test('bottom-of-page scroll-spy keeps #contact active and recovers when scrolling up', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 1100 })
     await page.goto('/')
 
@@ -377,9 +389,22 @@ test.describe('Portfolio regression suite', () => {
     const contactNav = page.locator('.desktop-nav a[href="#contact"]')
     await expect(contactNav).toHaveAttribute('aria-current', 'location')
 
-    // Wait a couple of animation frames / observer ticks to verify stability
-    await page.waitForTimeout(150)
+    // Wait two animation frames to verify stability without an arbitrary timeout
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    )
     await expect(contactNav).toHaveAttribute('aria-current', 'location')
+
+    // Scrolling back up to #a-propos must immediately switch active nav from #contact to #a-propos
+    await page.locator('#a-propos').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    )
+    await expect(page.locator('.desktop-nav a[href="#a-propos"]')).toHaveAttribute(
+      'aria-current',
+      'location',
+    )
+    await expect(contactNav).not.toHaveAttribute('aria-current', 'location')
   })
 
   test('SEO metadata, canonical, OG tags, and JSON-LD structured data are valid', async ({
