@@ -169,6 +169,9 @@ test.describe('Portfolio regression suite', () => {
   test('contact form restores draft silently, validates, and clears banner on edit', async ({
     page,
   }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'onLine', { get: () => true, configurable: true })
+    })
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto('/')
 
@@ -189,11 +192,51 @@ test.describe('Portfolio regression suite', () => {
     await expect(page.locator('#contact-email-error')).toBeVisible()
     await expect(page.locator('#contact-email')).toBeFocused()
 
-    // Valid submit shows banner (config error in local build without Formspree env) and editing clears it
+    // Valid submit hits mocked 200 Formspree endpoint, clears inputs + draft, and editing clears banner
     await page.locator('#contact-email').fill('camille@entreprise.fr')
     await page.locator('#contact-message').fill('Bonjour, votre profil nous intéresse pour 2027.')
     await page.locator('.contact-form button[type="submit"]').click()
-    await expect(page.locator('.form-banner')).toBeVisible()
+    await expect(page.locator('.form-banner.is-success')).toBeVisible()
+    await expect(page.locator('#contact-name')).toHaveValue('')
+    await expect(page.locator('#contact-email')).toHaveValue('')
+    await expect(page.locator('#contact-message')).toHaveValue('')
+    const draftAfterSuccess = await page.evaluate(() =>
+      sessionStorage.getItem('portfolio_contact_draft'),
+    )
+    expect(draftAfterSuccess).toBeNull()
+
+    await page.locator('#contact-name').fill('Camille Dupont')
+    await expect(page.locator('.form-banner')).toHaveCount(0)
+  })
+
+  test('contact form handles 429 rate-limit error, preserves inputs, and clears banner on edit', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'onLine', { get: () => true, configurable: true })
+    })
+    await page.route('**/formspree.io/**', (route) =>
+      route.fulfill({
+        status: 429,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'Too many requests' }),
+      }),
+    )
+
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/')
+
+    await page.locator('#contact-name').fill('Camille')
+    await page.locator('#contact-email').fill('camille@entreprise.fr')
+    await page.locator('#contact-message').fill('Bonjour, votre profil nous intéresse pour 2027.')
+    await page.locator('.contact-form button[type="submit"]').click()
+
+    await expect(page.locator('.form-banner.is-error')).toContainText('Trop de tentatives')
+    await expect(page.locator('#contact-name')).toHaveValue('Camille')
+    await expect(page.locator('#contact-email')).toHaveValue('camille@entreprise.fr')
+    await expect(page.locator('#contact-message')).toHaveValue(
+      'Bonjour, votre profil nous intéresse pour 2027.',
+    )
 
     await page.locator('#contact-name').fill('Camille Dupont')
     await expect(page.locator('.form-banner')).toHaveCount(0)
@@ -358,6 +401,21 @@ test.describe('Portfolio regression suite', () => {
     await page.locator('#mobile-nav a[href="#contact"]').click()
     await expect(page.locator('#mobile-nav')).not.toHaveClass(/is-open/)
     await expect(page.locator('#contact')).toBeFocused()
+  })
+
+  test('clicking brand while mobile drawer is open closes drawer and unlocks scroll', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    await page.locator('.menu-toggle').click()
+    await expect(page.locator('#mobile-nav')).toHaveClass(/is-open/)
+    expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden')
+
+    await page.locator('.brand').click()
+    await expect(page.locator('#mobile-nav')).not.toHaveClass(/is-open/)
+    expect(await page.evaluate(() => document.body.style.overflow)).toBe('')
   })
 
   test('corrupted localStorage theme recovers to valid light or dark value', async ({ page }) => {

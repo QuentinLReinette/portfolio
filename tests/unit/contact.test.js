@@ -27,6 +27,11 @@ describe('validateField', () => {
     assert.equal(validateField('email', '   '), "L'email est requis")
     assert.equal(validateField('email', 'not-an-email'), 'Veuillez saisir une adresse email valide')
     assert.equal(validateField('email', 'user@domain.c'), 'Veuillez saisir une adresse email valide')
+    assert.equal(validateField('email', 'user@..com'), 'Veuillez saisir une adresse email valide')
+    assert.equal(
+      validateField('email', 'user@domain..com'),
+      'Veuillez saisir une adresse email valide',
+    )
     assert.equal(
       validateField('email', `${'a'.repeat(MAX_EMAIL_LENGTH)}@example.com`),
       `L'email ne peut pas dépasser ${MAX_EMAIL_LENGTH} caractères`,
@@ -204,6 +209,51 @@ describe('submitContactForm', () => {
     controller.abort()
     const result = await promise
     assert.deepEqual(result, { ok: false, aborted: true })
+  })
+
+  it('returns aborted: true when externally aborted with a custom reason', async () => {
+    const controller = new AbortController()
+    const promise = submitContactForm(
+      { endpoint: 'https://formspree.io/f/test123', values: validValues },
+      {
+        controller,
+        timeoutMs: 5000,
+        isOnline: () => true,
+        fetchImpl: (_url, { signal }) =>
+          new Promise((_resolve, reject) => {
+            signal.addEventListener('abort', () => {
+              reject(signal.reason)
+            })
+          }),
+      },
+    )
+
+    controller.abort('unmount')
+    const result = await promise
+    assert.deepEqual(result, { ok: false, aborted: true })
+  })
+
+  it('coerces non-string values safely to empty strings in FormData', async () => {
+    let capturedBody = null
+
+    const result = await submitContactForm(
+      {
+        endpoint: 'https://formspree.io/f/test123',
+        values: { name: 123, email: null, message: undefined },
+      },
+      {
+        fetchImpl: async (_url, options) => {
+          capturedBody = options.body
+          return { ok: true, status: 200 }
+        },
+        isOnline: () => true,
+      },
+    )
+
+    assert.deepEqual(result, { ok: true })
+    assert.equal(capturedBody.get('name'), '')
+    assert.equal(capturedBody.get('email'), '')
+    assert.equal(capturedBody.get('message'), '')
   })
 
   it('returns errorGeneric on unexpected network failure while online', async () => {

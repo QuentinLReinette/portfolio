@@ -31,7 +31,7 @@ Versatile software developer (open across web, mobile, back-end, and fullstack r
 
 - **Language:** French-only (`lang="fr"`). Keep all user-facing copy in French.
 - **Core features to preserve:**
-  - Single-page portfolio sections (`Accueil`, `À propos`, `Compétences`, `Projets`, `Contact`) with section navigation.
+  - Single-page portfolio sections (`Accueil`, `Projets`, `Compétences`, `À propos`, `Contact`) with section navigation.
   - Light / dark theme toggle with system preference detection, `localStorage` persistence, and zero-flash load script in `index.html`.
   - Validated contact form (native Vue validation) submitting to Formspree.
   - Static build deployed to GitHub Pages via GitHub Actions.
@@ -43,7 +43,7 @@ Versatile software developer (open across web, mobile, back-end, and fullstack r
 
 ## Brand Commitments
 
-- **Identity:** Personal brand under the name **Quentin Lucien-Reinette** (page title `Quentin L.R.`).
+- **Identity:** Personal brand under the name **Quentin Lucien-Reinette** (page title `Quentin Lucien-Reinette · Développeur Logiciel à Lyon (Alternance)`).
 - **Assets:** Profile portrait (`src/assets/photo.webp`), favicon (`public/favicon.ico`), OpenGraph preview (`public/og-image.png`), and 15 technology icons (`src/assets/icons/`).
 - **Voice:** Direct, grounded, French first-person technical voice focused on concrete engineering work rather than hype.
 

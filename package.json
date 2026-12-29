@@ -14,7 +14,7 @@
     "lint:fix": "eslint . --fix --cache",
     "format": "prettier --write src/",
     "test:unit": "node --test tests/unit/*.test.js",
-    "pretest:e2e": "npm run build",
+    "pretest:e2e": "VITE_FORMSPREE_URL=https://formspree.io/f/e2e-test npm run build",
     "test:e2e": "playwright test",
     "test": "npm run test:unit && npm run test:e2e"
   },
