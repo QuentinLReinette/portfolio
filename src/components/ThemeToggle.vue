@@ -2,8 +2,7 @@
 import { ref } from 'vue'
 
 const theme = ref(
-  typeof document !== 'undefined' &&
-    document.documentElement.getAttribute('data-theme') === 'dark'
+  typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark'
     ? 'dark'
     : 'light',
 )

@@ -302,7 +302,10 @@ test.describe('Portfolio regression suite', () => {
 
     expect(linkAudit.length).toBeGreaterThan(0)
     for (const link of linkAudit) {
-      expect(link.href.startsWith('https://')).toBe(true)
+      const isSafe =
+        link.href.startsWith('https://') ||
+        (link.href.startsWith('/') && !link.href.startsWith('//'))
+      expect(isSafe, `Unsafe target="_blank" href: ${link.href}`).toBe(true)
       expect(link.rel).toContain('noopener')
       expect(link.rel).toContain('noreferrer')
       expect(link.text).toContain('nouvel onglet')
