@@ -35,6 +35,12 @@ async function handleNavClick(id) {
   document.getElementById(id)?.focus({ preventScroll: true })
 }
 
+function handleBrandClick() {
+  if (isMenuOpen.value) {
+    handleNavClick('accueil')
+  }
+}
+
 function handleKeydown(event) {
   if (event.key === 'Escape' && isMenuOpen.value) {
     event.stopImmediatePropagation()
@@ -78,12 +84,12 @@ onUnmounted(() => {
 <template>
   <header class="site-header">
     <div class="plate-container header-inner">
-      <a href="#accueil" class="brand mono-label">
+      <a href="#accueil" class="brand mono-label" @click="handleBrandClick">
         <span>{{ brandFirst }}</span>
         <span v-if="brandLast">{{ brandLast }}</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Navigation principale">
+      <nav class="desktop-nav no-print" aria-label="Navigation principale">
         <a
           v-for="item in navItems"
           :key="item.id"
@@ -213,8 +219,7 @@ onUnmounted(() => {
     left: 0;
     right: 0;
     bottom: 6px;
-    height: 1.5px;
-    background-color: var(--color-ink);
+    border-bottom: 1.5px solid currentColor;
   }
 }
 
@@ -347,6 +352,7 @@ onUnmounted(() => {
 
 @media (forced-colors: active) {
   .availability-seal,
+  .drawer-seal,
   .menu-toggle {
     border: 1px solid ButtonText;
   }

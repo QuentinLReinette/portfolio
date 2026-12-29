@@ -23,8 +23,12 @@ const projectGroups = [
   },
 ].filter((group) => group.items.length > 0)
 
-const selectedId = ref(null)
-const isDesktop = ref(false)
+const isDesktop = ref(
+  typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
+)
+const selectedId = ref(
+  isDesktop.value && projectGroups[0]?.items[0] ? projectGroups[0].items[0].id : null,
+)
 const desktopDossiers = new Map()
 const inlineDossiers = new Map()
 
@@ -84,6 +88,7 @@ async function handleSelect(id) {
 
   selectedId.value = id
   await nextTick()
+  if (selectedId.value !== id) return
 
   if (triggerEl && typeof prevTop === 'number') {
     const delta = triggerEl.getBoundingClientRect().top - prevTop
@@ -111,10 +116,6 @@ onMounted(() => {
   mediaQuery = window.matchMedia('(min-width: 1024px)')
   isDesktop.value = mediaQuery.matches
   mediaQuery.addEventListener('change', handleMediaChange)
-
-  if (isDesktop.value && projectGroups[0]?.items[0]) {
-    selectedId.value = projectGroups[0].items[0].id
-  }
 })
 
 onUnmounted(() => {
@@ -214,7 +215,6 @@ onUnmounted(() => {
 
   .projects-strip.is-secondary {
     grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--color-hairline);
     border-bottom: 1px solid var(--color-hairline);
   }
 

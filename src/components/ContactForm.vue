@@ -158,6 +158,7 @@ onUnmounted(() => {
 <template>
   <form
     class="contact-form no-print"
+    aria-labelledby="contact-heading"
     :aria-busy="isSubmitting"
     novalidate
     @submit.prevent="handleSubmit"
@@ -247,7 +248,7 @@ onUnmounted(() => {
         :maxlength="MAX_MESSAGE_LENGTH"
         :aria-invalid="Boolean(errors.message)"
         :aria-describedby="
-          errors.message ? 'contact-message-count contact-message-error' : 'contact-message-count'
+          errors.message ? 'contact-message-error contact-message-count' : 'contact-message-count'
         "
         @input="handleFieldInput('message')"
         @blur="handleFieldBlur('message')"

@@ -20,10 +20,11 @@ export async function submitContactForm(
     return { ok: false, errorKey: 'errorConfig' }
   }
 
+  const toTrimmedString = (value) => (typeof value === 'string' ? value.trim() : '')
   const formData = new FormData()
-  formData.append('name', values.name.trim())
-  formData.append('email', values.email.trim())
-  formData.append('message', values.message.trim())
+  formData.append('name', toTrimmedString(values?.name))
+  formData.append('email', toTrimmedString(values?.email))
+  formData.append('message', toTrimmedString(values?.message))
   if (honeypot) {
     formData.append('_gotcha', honeypot)
   }
@@ -52,7 +53,7 @@ export async function submitContactForm(
     if (timedOut) {
       return { ok: false, errorKey: 'errorTimeout' }
     }
-    if (error?.name === 'AbortError') {
+    if (error?.name === 'AbortError' || controller.signal.aborted) {
       return { ok: false, aborted: true }
     }
     if (!isOnline()) {

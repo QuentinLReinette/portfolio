@@ -138,13 +138,6 @@ h2 {
   letter-spacing: -0.02em;
 }
 
-h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
 p {
   max-width: 68ch;
   text-wrap: pretty;
@@ -199,6 +192,7 @@ section[id] {
   transform: translateY(-200%);
   transition: transform var(--duration-fast) ease;
 
+  &:focus,
   &:focus-visible {
     transform: translateY(0);
   }
@@ -208,6 +202,10 @@ section[id] {
   .btn-primary,
   .btn-secondary {
     border: 1px solid ButtonText;
+  }
+
+  .skip-link {
+    border: 1px solid LinkText;
   }
 }
 

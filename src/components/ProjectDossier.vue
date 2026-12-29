@@ -58,7 +58,7 @@ defineExpose({
         </span>
         <p ref="headingRef" class="dossier-title heading-sm" tabindex="-1">{{ project.name }}</p>
       </div>
-      <button type="button" class="btn-secondary dossier-close" @click="$emit('close')">
+      <button type="button" class="btn-secondary dossier-close no-print" @click="$emit('close')">
         Fermer <span aria-hidden="true">×</span>
       </button>
     </div>

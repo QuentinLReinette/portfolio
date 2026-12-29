@@ -205,6 +205,12 @@ const repoBadge = computed(() => {
   flex-shrink: 0;
 }
 
+@media (forced-colors: active) {
+  .plate-type.is-featured {
+    border: 1px solid CanvasText;
+  }
+}
+
 @media (min-width: 1024px) {
   .project-plate {
     height: 100%;

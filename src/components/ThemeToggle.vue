@@ -1,7 +1,12 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 
-const theme = ref('light')
+const theme = ref(
+  typeof document !== 'undefined' &&
+    document.documentElement.getAttribute('data-theme') === 'dark'
+    ? 'dark'
+    : 'light',
+)
 
 function toggleTheme() {
   theme.value = theme.value === 'dark' ? 'light' : 'dark'
@@ -12,10 +17,6 @@ function toggleTheme() {
     // Ignore storage errors in private browsing or restricted contexts
   }
 }
-
-onMounted(() => {
-  theme.value = document.documentElement.getAttribute('data-theme') || 'light'
-})
 </script>
 
 <template>

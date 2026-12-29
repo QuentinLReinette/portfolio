@@ -67,10 +67,7 @@ export function useContactDraft(form, { storageKey, debounceMs = 350 }) {
 
   onUnmounted(() => {
     window.removeEventListener('pagehide', flushDraft)
-    if (draftTimer !== null) {
-      clearTimeout(draftTimer)
-      draftTimer = null
-    }
+    flushDraft()
   })
 
   return {

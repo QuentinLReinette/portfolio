@@ -14,7 +14,7 @@ const linkedinUrl = isSafeUrl(profile.links?.linkedin) ? profile.links.linkedin.
   <section id="contact" tabindex="-1" class="contact-section">
     <div class="plate-container contact-grid">
       <div class="contact-intro">
-        <h2>{{ contact.title }}</h2>
+        <h2 id="contact-heading">{{ contact.title }}</h2>
         <p class="contact-lead">{{ contact.lead }}</p>
         <p v-if="linkedinUrl" class="direct-contact">
           <span class="mono-label">Autre canal</span>

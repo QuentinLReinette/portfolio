@@ -5,7 +5,7 @@ export const MAX_MESSAGE_LENGTH = 2000
 export const CONTACT_FIELDS = Object.freeze(['name', 'email', 'message'])
 
 // Linear-time pattern (no nested quantifiers / ReDoS risk)
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const EMAIL_PATTERN = /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/
 
 export function validateField(field, rawValue) {
   const value = typeof rawValue === 'string' ? rawValue.trim() : ''
