@@ -1,0 +1,220 @@
+<script setup>
+import { ref, computed } from 'vue'
+import ExternalLink from '@/components/ExternalLink.vue'
+import { isSafeUrl, getSafeRepoLinks } from '@/utils/url'
+
+const props = defineProps({
+  project: {
+    type: Object,
+    required: true,
+  },
+})
+
+defineEmits(['close'])
+
+const rootRef = ref(null)
+const headingRef = ref(null)
+
+const safeRepoLinks = computed(() => getSafeRepoLinks(props.project))
+
+const safeDemoUrl = computed(() =>
+  isSafeUrl(props.project.demoUrl) ? props.project.demoUrl.trim() : '',
+)
+
+const extraMeta = computed(() =>
+  [props.project.period, props.project.scope]
+    .map((val) => (typeof val === 'string' ? val.trim() : ''))
+    .filter(Boolean)
+    .join(' · '),
+)
+
+defineExpose({
+  scrollIntoViewAndFocus() {
+    if (rootRef.value) {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      rootRef.value.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'nearest',
+      })
+    }
+    headingRef.value?.focus({ preventScroll: true })
+  },
+})
+</script>
+
+<template>
+  <div
+    :id="`dossier-${project.id}`"
+    ref="rootRef"
+    class="project-dossier"
+    role="region"
+    :aria-label="`Dossier technique : ${project.name}`"
+  >
+    <div class="dossier-head">
+      <div>
+        <span class="mono-label dossier-kicker">
+          {{ project.index }} / {{ project.type }}
+          <template v-if="extraMeta"> · {{ extraMeta }}</template>
+        </span>
+        <p ref="headingRef" class="dossier-title heading-sm" tabindex="-1">{{ project.name }}</p>
+      </div>
+      <button type="button" class="btn-secondary dossier-close no-print" @click="$emit('close')">
+        Fermer <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="dossier-grid">
+      <div class="dossier-col">
+        <h5 class="mono-label">Rôle &amp; contexte</h5>
+        <p>{{ project.role }}</p>
+
+        <h5 class="mono-label stack-heading">Stack complète</h5>
+        <ul class="stack-list">
+          <li v-for="tech in project.stack" :key="tech" class="mono-label stack-item">
+            {{ tech }}
+          </li>
+        </ul>
+
+        <div v-if="safeRepoLinks.length || safeDemoUrl" class="dossier-links">
+          <ExternalLink
+            v-for="repo in safeRepoLinks"
+            :key="repo.url"
+            :href="repo.url"
+            class="btn-primary"
+          >
+            {{ repo.label }}
+          </ExternalLink>
+          <ExternalLink v-if="safeDemoUrl" :href="safeDemoUrl" class="btn-secondary">
+            Démo en ligne
+          </ExternalLink>
+        </div>
+        <p v-else-if="project.codeNote" class="mono-label dossier-code-note">
+          {{ project.codeNote }}
+        </p>
+      </div>
+
+      <div class="dossier-col">
+        <h5 class="mono-label">{{ project.detailsTitle || 'Architecture' }}</h5>
+        <dl class="arch-list">
+          <div v-for="entry in project.architecture" :key="entry.layer" class="kv-row arch-row">
+            <dt class="mono-label">{{ entry.layer }}</dt>
+            <dd>{{ entry.detail }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.project-dossier {
+  margin-block: var(--space-md) var(--space-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline-strong);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.dossier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.dossier-kicker {
+  display: block;
+  color: var(--color-ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.dossier-close {
+  padding: 0.5rem 1rem;
+}
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-top: 1.5rem;
+}
+
+.dossier-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+
+  h5 {
+    color: var(--color-ink-muted);
+  }
+
+  p {
+    color: var(--color-ink);
+    overflow-wrap: break-word;
+  }
+}
+
+.stack-heading {
+  margin-top: 0.75rem;
+}
+
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.stack-item {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-ink);
+}
+
+.dossier-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.dossier-code-note {
+  margin-top: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.arch-list {
+  display: flex;
+  flex-direction: column;
+  --kv-key-width: 155px;
+}
+
+.arch-row {
+  padding-block: 0.75rem;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-dossier {
+    margin-block: var(--space-lg) 0;
+  }
+
+  .dossier-grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3rem;
+  }
+}
+</style>

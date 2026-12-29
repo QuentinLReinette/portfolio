@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T17:32:00Z",
+  "title": "Design System: Quentin Lucien-Reinette Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "periwinkle-seal": {
+        "role": "primary",
+        "displayName": "Periwinkle Seal",
+        "canonical": "#dcddf3",
+        "tonalRamp": [
+          "#1d1e30",
+          "#333552",
+          "#4e517a",
+          "#6e72a3",
+          "#9396c4",
+          "#b8bae0",
+          "#dcddf3",
+          "#f0f1fa"
+        ]
+      },
+      "periwinkle-seal-dark": {
+        "role": "primary",
+        "displayName": "Deep Periwinkle Seal",
+        "canonical": "#262840",
+        "tonalRamp": [
+          "#171828",
+          "#262840",
+          "#3c3f63",
+          "#575b88",
+          "#787cad",
+          "#9fa3cc",
+          "#c7cae8",
+          "#e8eaf8"
+        ]
+      },
+      "periwinkle-seal-ink-dark": {
+        "role": "primary",
+        "displayName": "Luminous Seal Ink",
+        "canonical": "#e4e6ff",
+        "tonalRamp": [
+          "#1d1f33",
+          "#36395c",
+          "#54588a",
+          "#777cb5",
+          "#9da1d6",
+          "#c2c5ed",
+          "#e4e6ff",
+          "#f3f4ff"
+        ]
+      },
+      "alert-crimson": {
+        "role": "semantic",
+        "displayName": "Alert Crimson",
+        "canonical": "#b91c1c",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fca5a5",
+          "#fef2f2"
+        ]
+      },
+      "alert-crimson-tint": {
+        "role": "semantic",
+        "displayName": "Alert Crimson Tint",
+        "canonical": "#fef2f2",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#f87171",
+          "#fecaca",
+          "#fef2f2"
+        ]
+      },
+      "alert-crimson-dark": {
+        "role": "semantic",
+        "displayName": "Dark Alert Crimson",
+        "canonical": "#fca5a5",
+        "tonalRamp": [
+          "#2a181a",
+          "#5c1f22",
+          "#8a292d",
+          "#b83a3f",
+          "#de5b60",
+          "#f28185",
+          "#fca5a5",
+          "#fee2e2"
+        ]
+      },
+      "confirm-forest": {
+        "role": "semantic",
+        "displayName": "Confirm Forest",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#22c55e",
+          "#4ade80",
+          "#86efac",
+          "#f0fdf4"
+        ]
+      },
+      "confirm-forest-tint": {
+        "role": "semantic",
+        "displayName": "Confirm Forest Tint",
+        "canonical": "#f0fdf4",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#15803d",
+          "#16a34a",
+          "#4ade80",
+          "#86efac",
+          "#bbf7d0",
+          "#f0fdf4"
+        ]
+      },
+      "confirm-forest-dark": {
+        "role": "semantic",
+        "displayName": "Dark Confirm Forest",
+        "canonical": "#86efac",
+        "tonalRamp": [
+          "#14261c",
+          "#1c452d",
+          "#246640",
+          "#2f8c56",
+          "#44b372",
+          "#62d490",
+          "#86efac",
+          "#dcfce7"
+        ]
+      },
+      "uncoated-stock": {
+        "role": "neutral",
+        "displayName": "Uncoated Stock",
+        "canonical": "#f5f4f6",
+        "tonalRamp": [
+          "#232226",
+          "#3f3e44",
+          "#5e5d64",
+          "#818087",
+          "#a6a5ac",
+          "#cac9cf",
+          "#e3e2e7",
+          "#f5f4f6"
+        ]
+      },
+      "warm-stock-edge": {
+        "role": "neutral",
+        "displayName": "Warm Stock Edge",
+        "canonical": "#faf6f5",
+        "tonalRamp": [
+          "#292423",
+          "#47403e",
+          "#69605d",
+          "#8c827f",
+          "#b0a6a3",
+          "#d4cac7",
+          "#ebe4e2",
+          "#faf6f5"
+        ]
+      },
+      "cool-stock-edge": {
+        "role": "neutral",
+        "displayName": "Cool Stock Edge",
+        "canonical": "#eef3ef",
+        "tonalRamp": [
+          "#202621",
+          "#3a453c",
+          "#58665b",
+          "#798a7c",
+          "#9cad9f",
+          "#c0cfc3",
+          "#dce6de",
+          "#eef3ef"
+        ]
+      },
+      "plate-surface": {
+        "role": "neutral",
+        "displayName": "Plate Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#242424",
+          "#424242",
+          "#636363",
+          "#858585",
+          "#a8a8a8",
+          "#cccccc",
+          "#ebebeb",
+          "#ffffff"
+        ]
+      },
+      "recessed-stock": {
+        "role": "neutral",
+        "displayName": "Recessed Stock",
+        "canonical": "#efeff1",
+        "tonalRamp": [
+          "#222226",
+          "#3e3e44",
+          "#5c5c64",
+          "#7e7e87",
+          "#a2a2ab",
+          "#c6c6ce",
+          "#dfdfea",
+          "#efeff1"
+        ]
+      },
+      "graphite-ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "#16181a",
+        "tonalRamp": [
+          "#16181a",
+          "#2c3034",
+          "#464b52",
+          "#656b74",
+          "#878e98",
+          "#abb1ba",
+          "#d0d4da",
+          "#edeff2"
+        ]
+      },
+      "slate-caption": {
+        "role": "neutral",
+        "displayName": "Slate Caption",
+        "canonical": "#4a4e54",
+        "tonalRamp": [
+          "#1d1f22",
+          "#34373c",
+          "#4a4e54",
+          "#686d75",
+          "#898f98",
+          "#adb2ba",
+          "#d1d5db",
+          "#eef0f2"
+        ]
+      },
+      "drafting-hairline": {
+        "role": "neutral",
+        "displayName": "Drafting Hairline",
+        "canonical": "#c9c7c4",
+        "tonalRamp": [
+          "#262523",
+          "#444240",
+          "#64625e",
+          "#878480",
+          "#a9a6a2",
+          "#c9c7c4",
+          "#e3e1de",
+          "#f4f3f1"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Border",
+        "canonical": "#6e737b",
+        "tonalRamp": [
+          "#1e2024",
+          "#363940",
+          "#51555e",
+          "#6e737b",
+          "#8f949d",
+          "#b2b6be",
+          "#d5d8dd",
+          "#eff0f3"
+        ]
+      },
+      "deep-ink-stock": {
+        "role": "neutral",
+        "displayName": "Deep-Ink Stock",
+        "canonical": "#141618",
+        "tonalRamp": [
+          "#141618",
+          "#292d31",
+          "#42484e",
+          "#606770",
+          "#828992",
+          "#a6adb6",
+          "#cbd0d6",
+          "#eceef1"
+        ]
+      },
+      "dark-plate-surface": {
+        "role": "neutral",
+        "displayName": "Dark Plate Surface",
+        "canonical": "#1b1e22",
+        "tonalRamp": [
+          "#1b1e22",
+          "#31363d",
+          "#4b525c",
+          "#69717d",
+          "#8a929e",
+          "#aeb4be",
+          "#d2d6dc",
+          "#eef0f3"
+        ]
+      },
+      "chalk-ink": {
+        "role": "neutral",
+        "displayName": "Chalk Ink",
+        "canonical": "#efeee9",
+        "tonalRamp": [
+          "#262522",
+          "#45443f",
+          "#66645e",
+          "#898780",
+          "#aba9a2",
+          "#cdcbc4",
+          "#e3e2dc",
+          "#efeee9"
+        ]
+      },
+      "muted-chalk": {
+        "role": "neutral",
+        "displayName": "Muted Chalk",
+        "canonical": "#b4b7bc",
+        "tonalRamp": [
+          "#212224",
+          "#3b3d41",
+          "#585b60",
+          "#787b82",
+          "#979ba2",
+          "#b4b7bc",
+          "#d6d8dc",
+          "#eff0f2"
+        ]
+      },
+      "dark-hairline": {
+        "role": "neutral",
+        "displayName": "Dark Hairline",
+        "canonical": "#2d3138",
+        "tonalRamp": [
+          "#1c1e23",
+          "#2d3138",
+          "#474d58",
+          "#656d7a",
+          "#868e9c",
+          "#aab1bd",
+          "#cfd3db",
+          "#edeff3"
+        ]
+      },
+      "dark-field-border": {
+        "role": "neutral",
+        "displayName": "Dark Field Border",
+        "canonical": "#787f8a",
+        "tonalRamp": [
+          "#1f2126",
+          "#373b42",
+          "#535862",
+          "#787f8a",
+          "#959ca6",
+          "#b6bcc4",
+          "#d7dbe0",
+          "#eff1f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline (h1) only; light regular weight at large scale with tight tracking."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary section headings (h2) across Projects, Skills, About, and Contact."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project plate titles and expanded technical dossier headers (h3)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default editorial prose, hero lead copy, and form inputs with tabular numerals and 68ch max measure."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Section subtitles, project summaries, skill names, key-fact values, and form status banners."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Inline field validation errors and registration crosshair marks."
+      },
+      "mono-label": {
+        "displayName": "Mono Label",
+        "purpose": "Uppercase wide-tracked navigation links, seals, indices, metadata keys, and chips."
+      },
+      "mono-control": {
+        "displayName": "Mono Control",
+        "purpose": "Uppercase monospace labels inside primary and secondary action buttons."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-plate",
+        "value": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "purpose": "Exponential deceleration for theme palette transitions and mobile drawer slide."
+      },
+      {
+        "name": "duration-fast",
+        "value": "140ms",
+        "purpose": "Snappy button ink inversions, link color shifts, and input border focus feedback."
+      },
+      {
+        "name": "duration-base",
+        "value": "280ms",
+        "purpose": "Theme surface transitions and mobile navigation drawer entrance/exit."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "nav",
+        "value": "900px"
+      },
+      {
+        "name": "hero",
+        "value": "960px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1120px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast ink-filled rectangular CTA that inverts on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Me contacter</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 44px; padding: 0.75rem 1.5rem; border-radius: 0; background-color: var(--color-ink, #16181a); color: var(--color-bg, #f5f4f6); border: 1px solid var(--color-ink, #16181a); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; } .ds-btn-primary:hover:not(:disabled) { background-color: transparent; color: var(--color-ink, #16181a); } .ds-btn-primary:active:not(:disabled) { opacity: 0.85; } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-hairline-strong, #16181a); outline-offset: 3px; } .ds-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "1px ink-outlined rectangular control for secondary navigation and dossier dismissal.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Déplier les projets</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 44px; padding: 0.75rem 1.5rem; border-radius: 0; background-color: transparent; color: var(--color-ink, #16181a); border: 1px solid var(--color-hairline-strong, #16181a); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; } .ds-btn-secondary:hover:not(:disabled) { background-color: var(--color-ink, #16181a); color: var(--color-bg, #f5f4f6); } .ds-btn-secondary:active:not(:disabled) { opacity: 0.85; } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-hairline-strong, #16181a); outline-offset: 3px; } .ds-btn-secondary:disabled { opacity: 0.55; cursor: not-allowed; }"
+    },
+    {
+      "name": "Availability Seal",
+      "kind": "chip",
+      "refersTo": "availability-seal",
+      "description": "Periwinkle status badge announcing 2-year alternance availability in the header and drawer.",
+      "html": "<span class=\"ds-availability-seal\">Alternance 2 ans · Lyon · Sept. 2027</span>",
+      "css": ".ds-availability-seal { display: inline-block; padding: 0.5rem 0.85rem; border-radius: 0; background-color: var(--color-seal-bg, #dcddf3); color: var(--color-seal-ink, #16181a); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; line-height: 1.3; white-space: nowrap; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "icon-button",
+      "description": "Sticky 72px hairline-bordered header bar with active-underline monospace links and 44px theme toggle.",
+      "html": "<header class=\"ds-header\"><a href=\"#\" class=\"ds-brand\">Quentin Lucien-Reinette</a><nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link ds-is-active\">Projets</a><a href=\"#\" class=\"ds-nav-link\">Compétences</a><a href=\"#\" class=\"ds-nav-link\">Contact</a></nav><button type=\"button\" class=\"ds-icon-btn\" aria-label=\"Passer en mode sombre\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg></button></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 72px; padding: 0 1.5rem; background-color: var(--color-bg, #f5f4f6); border-bottom: 1px solid var(--color-hairline, #c9c7c4); font-family: 'JetBrains Mono', ui-monospace, monospace; } .ds-brand { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-ink, #16181a); text-decoration: none; } .ds-brand:hover { text-decoration: underline; } .ds-nav { display: flex; align-items: center; gap: 1.75rem; } .ds-nav-link { position: relative; padding: 0.4rem 0; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-ink-muted, #4a4e54); text-decoration: none; transition: color 140ms ease; } .ds-nav-link:hover, .ds-nav-link.ds-is-active { color: var(--color-ink, #16181a); } .ds-nav-link.ds-is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; background-color: var(--color-ink, #16181a); } .ds-nav-link:focus-visible, .ds-icon-btn:focus-visible { outline: 2px solid var(--color-hairline-strong, #16181a); outline-offset: 3px; } .ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; background: transparent; color: var(--color-ink, #16181a); border: 1px solid var(--color-hairline, #c9c7c4); border-radius: 0; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; } .ds-icon-btn:hover { background-color: var(--color-ink, #16181a); border-color: var(--color-ink, #16181a); color: var(--color-bg, #f5f4f6); } .ds-icon-btn:active { opacity: 0.85; }"
+    },
+    {
+      "name": "Project Plate",
+      "kind": "card",
+      "refersTo": "project-plate",
+      "description": "Hairline-separated interactive project summary plate that toggles its technical dossier.",
+      "html": "<article class=\"ds-project-plate\"><button type=\"button\" class=\"ds-project-trigger\"><div class=\"ds-plate-head\"><div class=\"ds-plate-meta\"><span class=\"ds-mono ds-muted\">03</span><span class=\"ds-mono\">2 dépôts</span></div><span class=\"ds-mono ds-muted\">Projet · Fullstack</span></div><h3 class=\"ds-plate-title\">Project Manager</h3><p class=\"ds-plate-summary\">Application Kanban découplée : API REST en Go/GORM/MySQL et client React/TypeScript.</p><div class=\"ds-plate-footer\"><span class=\"ds-mono ds-muted\">Go · React · TypeScript</span><span class=\"ds-mono ds-action\">+ Fiche</span></div></button></article>",
+      "css": ".ds-project-plate { max-width: 340px; border-top: 1px solid var(--color-hairline, #c9c7c4); border-bottom: 1px solid var(--color-hairline, #c9c7c4); background: transparent; transition: background-color 140ms ease; } .ds-project-plate:hover { background-color: var(--color-surface, #ffffff); } .ds-project-trigger { display: flex; flex-direction: column; gap: 0.875rem; width: 100%; padding: 1.5rem 1.25rem; text-align: left; background: transparent; border: 0; cursor: pointer; font-family: 'Archivo', sans-serif; } .ds-project-trigger:focus-visible { outline: 2px solid var(--color-hairline-strong, #16181a); outline-offset: 3px; } .ds-project-trigger:hover .ds-action { text-decoration: underline; } .ds-project-trigger:active { opacity: 0.9; } .ds-plate-head, .ds-plate-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; } .ds-plate-meta { display: flex; align-items: center; gap: 0.65rem; } .ds-plate-footer { padding-top: 0.875rem; border-top: 1px solid var(--color-hairline, #c9c7c4); } .ds-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-ink, #16181a); } .ds-muted { color: var(--color-ink-muted, #4a4e54); } .ds-featured { padding: 0.2rem 0.5rem; background-color: var(--color-seal-bg, #dcddf3); color: var(--color-seal-ink, #16181a); } .ds-plate-title { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--color-ink, #16181a); } .ds-plate-summary { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-muted, #4a4e54); }"
+    },
+    {
+      "name": "Technical Dossier",
+      "kind": "custom",
+      "refersTo": "project-dossier",
+      "description": "Expanded full-width plate bordered in strong ink detailing role, stack chips, and architecture layers.",
+      "html": "<div class=\"ds-dossier\"><div class=\"ds-dossier-head\"><div><span class=\"ds-dossier-kicker\">01 / Stage · Production</span><h3 class=\"ds-dossier-title\">Le Geai éditions</h3></div><button type=\"button\" class=\"ds-dossier-close\">Fermer ×</button></div><dl class=\"ds-arch-list\"><div class=\"ds-arch-row\"><dt>Front-end</dt><dd>Application Angular modulaire et responsive.</dd></div><div class=\"ds-arch-row\"><dt>Back-end</dt><dd>API et administration Laravel avec persistance relationnelle.</dd></div></dl></div>",
+      "css": ".ds-dossier { padding: 1.75rem; background-color: var(--color-surface, #ffffff); border: 1px solid var(--color-hairline-strong, #16181a); font-family: 'Archivo', sans-serif; color: var(--color-ink, #16181a); } .ds-dossier-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--color-hairline, #c9c7c4); } .ds-dossier-kicker { display: block; margin-bottom: 0.35rem; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-ink-muted, #4a4e54); } .ds-dossier-title { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; } .ds-dossier-close { min-height: 44px; padding: 0.5rem 1rem; border-radius: 0; background: transparent; color: var(--color-ink, #16181a); border: 1px solid var(--color-hairline-strong, #16181a); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; } .ds-dossier-close:hover { background-color: var(--color-ink, #16181a); color: var(--color-bg, #f5f4f6); } .ds-dossier-close:focus-visible { outline: 2px solid var(--color-hairline-strong, #16181a); outline-offset: 3px; } .ds-arch-list { margin: 1.25rem 0 0; padding: 0; display: flex; flex-direction: column; } .ds-arch-row { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--color-hairline, #c9c7c4); } .ds-arch-row:last-child { border-bottom: 0; padding-bottom: 0; } .ds-arch-row dt { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-ink-muted, #4a4e54); padding-top: 0.15rem; } .ds-arch-row dd { margin: 0; font-size: 0.9375rem; line-height: 1.5; }"
+    },
+    {
+      "name": "Form Input",
+      "kind": "input",
+      "refersTo": "form-input",
+      "description": "Zero-radius text field with high-contrast 1px border, monospace label, and crimson error state.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email\" class=\"ds-label\">Email</label><input id=\"ds-email\" type=\"email\" class=\"ds-input\" placeholder=\"recruteur@entreprise.fr\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.45rem; max-width: 420px; } .ds-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-ink, #16181a); } .ds-input { width: 100%; box-sizing: border-box; padding: 0.75rem 0.875rem; background-color: var(--color-bg, #f5f4f6); color: var(--color-ink, #16181a); border: 1px solid var(--color-input-border, #6e737b); border-radius: 0; font-family: 'Archivo', sans-serif; font-size: 1.0625rem; transition: border-color 140ms ease; } .ds-input:hover { border-color: var(--color-ink, #16181a); } .ds-input:focus { border-color: var(--color-ink, #16181a); outline: none; } .ds-input:focus-visible { outline: 2px solid var(--color-hairline-strong, #16181a); outline-offset: 3px; } .ds-input[aria-invalid='true'] { border-color: var(--color-error, #b91c1c); }"
+    },
+    {
+      "name": "Stack Chip",
+      "kind": "chip",
+      "refersTo": "stack-chip",
+      "description": "Recessed-stock monospace technology tag bordered with a 1px drafting hairline.",
+      "html": "<span class=\"ds-stack-chip\">React</span>",
+      "css": ".ds-stack-chip { display: inline-block; padding: 0.35rem 0.65rem; border-radius: 0; border: 1px solid var(--color-hairline, #c9c7c4); background-color: var(--color-surface-subtle, #efeff1); color: var(--color-ink, #16181a); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; line-height: 1.3; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Registered Technical Plate",
+    "overview": "This portfolio treats software engineering work like an architectural print plate: hairline-ruled, crosshair-registered, and immediately scannable by technical recruiters. Uncoated near-white stock in light mode and a matched deep-ink plate in dark mode let typography, project architecture, and untinted portrait photography carry the page without decorative chrome.\n\nThe system explicitly rejects glowing dark-mode developer clichés, neon gradients, 3D scroll gimmicks, rounded pill buttons, and `create-vue` starter green accents. Every element earns its space through structural alignment, high-contrast ink hierarchy, and direct French engineering copy.",
+    "keyCharacteristics": [
+      "Orthogonal zero-radius geometry across all controls, inputs, badges, and plates.",
+      "1px hairline rules and tonal stock stepping instead of drop shadows.",
+      "A single periwinkle seal accent reserved strictly for status and featured markers.",
+      "Crisp grotesque display typography (`Archivo`) paired with uppercase technical labels (`JetBrains Mono`).",
+      "First-class light and dark plates with zero-flash theme initialization and WCAG AA contrast throughout."
+    ],
+    "rules": [
+      {
+        "name": "The Single-Accent Seal Rule",
+        "body": "Reserve Periwinkle Seal (`#dcddf3` light / `#262840` dark) exclusively for high-signal status markers - the alternance availability seal, the featured internship badge, and text selection. Every other surface, control, and rule remains achromatic ink on uncoated stock.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat-Plate Rule",
+        "body": "Never use drop shadows (`box-shadow`) to separate containers. Establish hierarchy solely with 1px hairlines, 1px ink borders on active/expanded plates, and tonal steps between uncoated stock (`#f5f4f6`) and pure plate surface (`#ffffff`).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Zero-Radius Rule",
+        "body": "Keep every interactive control, card, input, badge, and container at strictly `0px` corner radius. Precision comes from crisp orthogonal geometry, 1px rules, and `+` corner registration crosshairs rather than rounded pills or soft corners.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep all interactive controls, inputs, badges, and cards at `0px` border-radius with `1px` structural hairlines.",
+      "Do preserve `44px × 44px` minimum touch targets and the `2px solid` (`3px` offset) `:focus-visible` outline on every interactive element.",
+      "Do restrict Periwinkle Seal (`#dcddf3` light / `#262840` dark) to status seals, featured badges, and text selection.",
+      "Do maintain WCAG AA contrast (`≥4.5:1` text, `≥3:1` form borders) across both `:root` light and `[data-theme=\"dark\"]` plates.",
+      "Do respect `@media (prefers-reduced-motion: reduce)` by collapsing transitions and disabling smooth scrolling.",
+      "Do keep portrait photography untinted and unobstructed inside its crosshair-registered mat."
+    ],
+    "donts": [
+      "Don't add `box-shadow` elevation, glassmorphism blur, or neon glow effects to cards, buttons, or headers.",
+      "Don't introduce rounded pill shapes, decorative gradients, or legacy `create-vue` green accents.",
+      "Don't overlap badges, stamps, or floating bubbles onto the portrait photo corners.",
+      "Don't hardcode colors that bypass CSS custom properties in `src/assets/base.css`, or break the zero-flash `<head>` theme script in `index.html`.",
+      "Don't render placeholder external links, fake metrics, or fabricated project URLs when config slots in `contents.json` are empty."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "94354fd7db44219678435dc6adbb0f34a6af067ec6d384cf6a0c4996d17bba77"
+  }
+}
