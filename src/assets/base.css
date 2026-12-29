@@ -48,40 +48,13 @@
   --duration-base: 280ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --color-bg: #141618;
-    --color-bg-warm: #19181b;
-    --color-bg-cool: #131819;
-    --color-surface: #1b1e22;
-    --color-surface-subtle: #20242a;
-
-    --color-ink: #efeee9;
-    --color-ink-muted: #b4b7bc;
-    --color-hairline: #2d3138;
-    --color-hairline-strong: #efeee9;
-    --color-input-border: #787f8a;
-    --color-dot: #323740;
-
-    --color-seal-bg: #262840;
-    --color-seal-ink: #e4e6ff;
-
-    --color-error: #fca5a5;
-    --color-error-bg: #2a181a;
-    --color-success: #86efac;
-    --color-success-bg: #14261c;
-    --color-backdrop: rgba(0, 0, 0, 0.65);
-  }
-}
-
 :root[data-theme='dark'] {
   color-scheme: dark;
   --color-bg: #141618;
   --color-bg-warm: #19181b;
   --color-bg-cool: #131819;
   --color-surface: #1b1e22;
-  --color-surface-subtle: #181b1f;
+  --color-surface-subtle: #20242a;
 
   --color-ink: #efeee9;
   --color-ink-muted: #b4b7bc;
@@ -129,9 +102,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   caret-color: var(--color-ink);
-  transition:
-    color var(--duration-base) var(--ease-plate),
-    background-color var(--duration-base) var(--ease-plate);
+  transition: color var(--duration-base) var(--ease-plate);
 }
 
 ::selection {
@@ -246,6 +217,7 @@ section[id] {
 @media print {
   :root,
   :root[data-theme='dark'] {
+    color-scheme: light;
     --color-bg: #ffffff;
     --color-surface: #ffffff;
     --color-surface-subtle: #efeff1;
@@ -267,6 +239,7 @@ section[id] {
   }
 
   .skip-link,
+  .no-print,
   .theme-toggle,
   .menu-toggle,
   .mobile-drawer,
@@ -285,9 +258,5 @@ section[id] {
 
   html {
     scroll-behavior: auto;
-  }
-
-  .skip-link {
-    transition: none;
   }
 }

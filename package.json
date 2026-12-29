@@ -17,6 +17,8 @@
     "test": "npm run test:unit && npm run test:e2e"
   },
   "dependencies": {
+    "@fontsource/archivo": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
     "vee-validate": "^4.15.1",
     "vue": "^3.5.22",
     "yup": "^1.7.1"

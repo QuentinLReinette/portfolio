@@ -1,3 +1,7 @@
+import '@fontsource/archivo/latin-400.css'
+import '@fontsource/archivo/latin-500.css'
+import '@fontsource/archivo/latin-600.css'
+import '@fontsource/jetbrains-mono/latin-500.css'
 import './assets/main.css'
 
 import { createApp } from 'vue'

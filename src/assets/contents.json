@@ -2,12 +2,8 @@
   "profile": {
     "name": "Quentin Lucien-Reinette",
     "shortName": "Quentin L.R.",
-    "role": "Développeur Logiciel",
     "location": "Lyon, France",
     "availability": "Lyon · Alternance 2 ans · Sept. 2027",
-    "rhythm": "2 sem. entreprise / 1 sem. formation",
-    "school": "3e année Bachelor Développement · Lyon Ynov Campus",
-    "languages": "Français (natif) · Anglais courant",
     "email": "",
     "links": {
       "github": "https://github.com/QuentinLReinette",
@@ -26,7 +22,7 @@
     "lead": "Quentin Lucien-Reinette — en 3e année de Bachelor Développement à Lyon Ynov Campus, je construis des applications web en alternance et j'encadre des étudiants. Je travaille aussi bien sur le web, l'applicatif que le back-end.",
     "primaryCta": "Me contacter",
     "secondaryCta": "Explorer les projets",
-    "portraitAlt": "Portrait de Quentin Lucien-Reinette",
+    "portraitAlt": "Portrait de Quentin Lucien-Reinette, développeur logiciel",
     "meta": [
       { "label": "Poste visé", "value": "Alternance 2 ans · Développeur Logiciel" },
       { "label": "Rythme", "value": "2 sem. entreprise / 1 sem. formation" },

@@ -13,7 +13,14 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  build: {
+    assetsInlineLimit(filePath) {
+      if (/(?:^|[\\/])(sun|moon)\.svg$/.test(filePath)) return true
+      if (filePath.endsWith('.svg')) return false
+      return undefined
     },
   },
 })
