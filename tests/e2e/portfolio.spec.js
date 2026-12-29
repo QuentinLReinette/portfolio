@@ -95,8 +95,9 @@ test.describe('Portfolio regression suite', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
 
-    await expect(page.locator('.brand-short')).toBeVisible()
-    await expect(page.locator('.brand-full')).toBeHidden()
+    await expect(page.locator('.brand')).toBeVisible()
+    await expect(page.locator('.brand')).toContainText('Quentin')
+    await expect(page.locator('.brand')).toContainText('Lucien-Reinette')
 
     const sealBox = await page.locator('.hero-availability').boundingBox()
     expect(sealBox).not.toBeNull()

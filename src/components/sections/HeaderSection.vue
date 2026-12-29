@@ -6,6 +6,8 @@ import { useScrollSpy } from '@/composables/useScrollSpy'
 
 const navItems = contents.navigation
 const profile = contents.profile
+const [brandFirst, ...brandRest] = profile.name.split(' ')
+const brandLast = brandRest.join(' ')
 
 const isMenuOpen = defineModel('menuOpen', { default: false })
 const menuButtonRef = ref(null)
@@ -77,8 +79,8 @@ onUnmounted(() => {
   <header class="site-header">
     <div class="plate-container header-inner">
       <a href="#accueil" class="brand mono-label">
-        <span class="brand-short">{{ profile.shortName || profile.name }}</span>
-        <span class="brand-full">{{ profile.name }}</span>
+        <span>{{ brandFirst }}</span>
+        <span v-if="brandLast">{{ brandLast }}</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Navigation principale">
@@ -161,31 +163,25 @@ onUnmounted(() => {
 
 .brand {
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   min-height: 44px;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   color: var(--color-ink);
   text-decoration: none;
-  white-space: nowrap;
+  line-height: 1.25;
 
   &:hover {
     text-decoration: underline;
   }
 }
 
-.brand-full {
-  display: none;
-}
-
 @media (min-width: 480px) {
-  .brand-short {
-    display: none;
-  }
-
-  .brand-full {
-    display: inline;
+  .brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.45em;
+    white-space: nowrap;
   }
 }
 

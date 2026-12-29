@@ -20,10 +20,6 @@ const props = defineProps({
     type: Object,
     required: true,
   },
-  directEmail: {
-    type: String,
-    default: '',
-  },
   linkedinUrl: {
     type: String,
     default: '',
@@ -274,10 +270,6 @@ onUnmounted(() => {
     <div role="alert" :class="{ 'sr-only': submitStatus !== 'error' }">
       <div v-if="submitStatus === 'error'" class="form-banner is-error">
         <p>{{ submitMessage }}</p>
-        <p v-if="directEmail" class="banner-fallback">
-          Ou écrivez directement à
-          <a :href="`mailto:${directEmail}`">{{ directEmail }}</a>
-        </p>
         <p v-if="linkedinUrl" class="banner-fallback">
           Ou contactez-moi directement sur
           <ExternalLink :href="linkedinUrl">LinkedIn</ExternalLink>

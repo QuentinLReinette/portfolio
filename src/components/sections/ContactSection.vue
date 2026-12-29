@@ -7,8 +7,6 @@ import { isSafeUrl } from '@/utils/url'
 const contact = contents.contact
 const profile = contents.profile
 
-const rawEmail = (profile.email || '').trim()
-const directEmail = rawEmail.includes('@') ? rawEmail : ''
 const linkedinUrl = isSafeUrl(profile.links?.linkedin) ? profile.links.linkedin.trim() : ''
 </script>
 
@@ -18,12 +16,6 @@ const linkedinUrl = isSafeUrl(profile.links?.linkedin) ? profile.links.linkedin.
       <div class="contact-intro">
         <h2>{{ contact.title }}</h2>
         <p class="contact-lead">{{ contact.lead }}</p>
-        <p v-if="directEmail" class="direct-contact">
-          <span class="mono-label">Email direct</span>
-          <a :href="`mailto:${directEmail}`" class="text-link direct-email-link">
-            {{ directEmail }}
-          </a>
-        </p>
         <p v-if="linkedinUrl" class="direct-contact">
           <span class="mono-label">Autre canal</span>
           <ExternalLink :href="linkedinUrl" class="text-link direct-email-link">
@@ -32,7 +24,7 @@ const linkedinUrl = isSafeUrl(profile.links?.linkedin) ? profile.links.linkedin.
         </p>
       </div>
 
-      <ContactForm :contact="contact" :direct-email="directEmail" :linkedin-url="linkedinUrl" />
+      <ContactForm :contact="contact" :linkedin-url="linkedinUrl" />
     </div>
   </section>
 </template>

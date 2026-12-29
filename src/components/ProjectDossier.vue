@@ -94,7 +94,7 @@ defineExpose({
       </div>
 
       <div class="dossier-col">
-        <h5 class="mono-label">Architecture</h5>
+        <h5 class="mono-label">{{ project.detailsTitle || 'Architecture' }}</h5>
         <dl class="arch-list">
           <div v-for="entry in project.architecture" :key="entry.layer" class="kv-row arch-row">
             <dt class="mono-label">{{ entry.layer }}</dt>
