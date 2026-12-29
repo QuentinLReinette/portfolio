@@ -1,19 +1,10 @@
 <script setup>
-import { computed } from 'vue'
 import contents from '@/assets/contents.json'
-import { isSafeUrl } from '@/utils/url'
+import { getProfileExternalLinks } from '@/utils/url'
 
 const profile = contents.profile
 const currentYear = new Date().getFullYear()
-
-const externalLinks = computed(() => {
-  const { github, linkedin, cv } = profile.links || {}
-  return [
-    isSafeUrl(github) ? { label: 'GitHub', href: github.trim() } : null,
-    isSafeUrl(linkedin) ? { label: 'LinkedIn', href: linkedin.trim() } : null,
-    isSafeUrl(cv) ? { label: 'CV (PDF)', href: cv.trim() } : null,
-  ].filter(Boolean)
-})
+const externalLinks = getProfileExternalLinks(profile.links)
 </script>
 
 <template>
@@ -25,19 +16,19 @@ const externalLinks = computed(() => {
         <span>{{ profile.location }}</span>
       </div>
 
-      <div class="footer-links">
+      <div class="footer-links no-print">
         <a
           v-for="link in externalLinks"
           :key="link.label"
           :href="link.href"
           target="_blank"
           rel="noopener noreferrer"
-          class="footer-link mono-label"
+          class="footer-link text-link mono-label"
         >
           {{ link.label }} <span aria-hidden="true">↗</span>
           <span class="sr-only"> (nouvel onglet)</span>
         </a>
-        <a href="#accueil" class="footer-link mono-label">
+        <a href="#accueil" class="footer-link text-link mono-label">
           Haut de page <span aria-hidden="true">↑</span>
         </a>
       </div>
@@ -77,17 +68,5 @@ const externalLinks = computed(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 1.5rem;
-}
-
-.footer-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--color-ink);
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 </style>

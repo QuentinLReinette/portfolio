@@ -21,7 +21,7 @@ onMounted(() => {
 <template>
   <button
     type="button"
-    class="theme-toggle"
+    class="theme-toggle no-print"
     aria-label="Mode sombre"
     :aria-pressed="theme === 'dark'"
     :title="theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'"
@@ -86,7 +86,12 @@ onMounted(() => {
 }
 
 @media (forced-colors: active) {
-  .theme-toggle-icon {
+  .theme-toggle {
+    border: 1px solid ButtonText;
+  }
+
+  .theme-toggle-icon,
+  .theme-toggle:hover .theme-toggle-icon {
     forced-color-adjust: none;
     background-color: ButtonText;
   }

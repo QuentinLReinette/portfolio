@@ -5,6 +5,7 @@ import ThemeToggle from '@/components/ThemeToggle.vue'
 
 const navItems = contents.navigation
 const profile = contents.profile
+const lastNavId = navItems.at(-1)?.id || ''
 
 const activeId = ref('')
 const isMenuOpen = ref(false)
@@ -12,6 +13,8 @@ const menuButtonRef = ref(null)
 const drawerRef = ref(null)
 
 let observer = null
+let scrollFrameId = null
+let desktopMediaQuery = null
 
 function setBackgroundInert(inert) {
   const skipLinkEl = document.querySelector('.skip-link')
@@ -24,8 +27,6 @@ function setBackgroundInert(inert) {
 
 function closeMenu(restoreFocus = false) {
   if (!isMenuOpen.value) return
-  document.body.style.overflow = ''
-  setBackgroundInert(false)
   isMenuOpen.value = false
   if (restoreFocus && menuButtonRef.value) {
     menuButtonRef.value.focus()
@@ -36,8 +37,10 @@ function toggleMenu() {
   isMenuOpen.value = !isMenuOpen.value
 }
 
-function handleNavClick() {
+async function handleNavClick(id) {
   closeMenu(false)
+  await nextTick()
+  document.getElementById(id)?.focus({ preventScroll: true })
 }
 
 function handleKeydown(event) {
@@ -47,38 +50,52 @@ function handleKeydown(event) {
   }
 }
 
-function handleResize() {
-  if (window.innerWidth >= 900 && isMenuOpen.value) {
+function handleDesktopChange(event) {
+  if (event.matches && isMenuOpen.value) {
     closeMenu(false)
   }
 }
 
-function handleScroll() {
+function isNearBottom() {
+  return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+}
+
+function updateScrollState() {
+  scrollFrameId = null
   if (window.scrollY < 40) {
     activeId.value = ''
     return
   }
-  const nearBottom =
-    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
-  if (nearBottom) {
-    activeId.value = 'contact'
+  if (isNearBottom() && lastNavId) {
+    activeId.value = lastNavId
   }
 }
 
-watch(isMenuOpen, async (open) => {
-  document.body.style.overflow = open ? 'hidden' : ''
-  setBackgroundInert(open)
-  if (open) {
-    await nextTick()
-    const firstLink = drawerRef.value?.querySelector('a')
-    firstLink?.focus()
-  }
-})
+function handleScroll() {
+  if (scrollFrameId !== null) return
+  scrollFrameId = window.requestAnimationFrame(updateScrollState)
+}
+
+watch(
+  isMenuOpen,
+  async (open) => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    setBackgroundInert(open)
+    if (open) {
+      await nextTick()
+      const firstLink = drawerRef.value?.querySelector('a')
+      firstLink?.focus()
+    }
+  },
+  { flush: 'sync' },
+)
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
-  window.addEventListener('resize', handleResize)
   window.addEventListener('scroll', handleScroll, { passive: true })
+
+  desktopMediaQuery = window.matchMedia('(min-width: 900px)')
+  desktopMediaQuery.addEventListener('change', handleDesktopChange)
 
   const heroEl = document.getElementById('accueil')
   const sectionElements = [
@@ -99,6 +116,14 @@ onMounted(() => {
             intersectingIds.delete(entry.target.id)
           }
         })
+        if (window.scrollY < 40) {
+          activeId.value = ''
+          return
+        }
+        if (isNearBottom() && lastNavId) {
+          activeId.value = lastNavId
+          return
+        }
         const topId = sectionOrder.find((id) => intersectingIds.has(id))
         if (topId) {
           activeId.value = topId === 'accueil' ? '' : topId
@@ -113,8 +138,12 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
-  window.removeEventListener('resize', handleResize)
   window.removeEventListener('scroll', handleScroll)
+  desktopMediaQuery?.removeEventListener('change', handleDesktopChange)
+  if (scrollFrameId !== null) {
+    window.cancelAnimationFrame(scrollFrameId)
+    scrollFrameId = null
+  }
   document.body.style.overflow = ''
   setBackgroundInert(false)
   if (observer) {
@@ -127,9 +156,9 @@ onUnmounted(() => {
 <template>
   <header class="site-header">
     <div class="plate-container header-inner">
-      <a href="#accueil" class="brand mono-label" :aria-label="profile.name">
-        <span class="brand-short" aria-hidden="true">{{ profile.shortName || profile.name }}</span>
-        <span class="brand-full" aria-hidden="true">{{ profile.name }}</span>
+      <a href="#accueil" class="brand mono-label">
+        <span class="brand-short">{{ profile.shortName || profile.name }}</span>
+        <span class="brand-full">{{ profile.name }}</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Navigation principale">
@@ -151,7 +180,7 @@ onUnmounted(() => {
         <button
           ref="menuButtonRef"
           type="button"
-          class="menu-toggle"
+          class="menu-toggle no-print"
           :aria-expanded="isMenuOpen"
           aria-controls="mobile-nav"
           :aria-label="isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
@@ -164,7 +193,7 @@ onUnmounted(() => {
 
     <div
       v-if="isMenuOpen"
-      class="drawer-backdrop"
+      class="drawer-backdrop no-print"
       aria-hidden="true"
       @click="closeMenu(true)"
     ></div>
@@ -172,7 +201,7 @@ onUnmounted(() => {
     <nav
       id="mobile-nav"
       ref="drawerRef"
-      class="mobile-drawer"
+      class="mobile-drawer no-print"
       :class="{ 'is-open': isMenuOpen }"
       :inert="!isMenuOpen"
       aria-label="Navigation mobile"
@@ -185,7 +214,7 @@ onUnmounted(() => {
         class="drawer-link mono-label"
         :class="{ 'is-active': activeId === item.id }"
         :aria-current="activeId === item.id ? 'location' : undefined"
-        @click="handleNavClick"
+        @click="handleNavClick(item.id)"
       >
         {{ item.label }}
       </a>
@@ -401,6 +430,11 @@ onUnmounted(() => {
 }
 
 @media (forced-colors: active) {
+  .availability-seal,
+  .menu-toggle {
+    border: 1px solid ButtonText;
+  }
+
   .menu-bars,
   .menu-bars::before,
   .menu-bars::after {
@@ -413,12 +447,9 @@ onUnmounted(() => {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mobile-drawer,
-  .menu-bars,
-  .menu-bars::before,
-  .menu-bars::after {
-    transition: none;
+@media print {
+  .site-header {
+    position: static;
   }
 }
 

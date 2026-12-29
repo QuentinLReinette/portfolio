@@ -1,15 +1,40 @@
 <script setup>
-import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, nextTick, onMounted, onUnmounted } from 'vue'
 import contents from '@/assets/contents.json'
 import ProjectCard from '@/components/ProjectCard.vue'
 import ProjectDossier from '@/components/ProjectDossier.vue'
 
 const projects = contents.projects
+const allItems = projects.items || []
+const projectGroups = [
+  {
+    key: 'featured',
+    heading: 'Expériences professionnelles',
+    groupClass: '',
+    stripClass: 'is-featured',
+    items: allItems.filter((item) => item.featured),
+  },
+  {
+    key: 'secondary',
+    heading: 'Projets techniques',
+    groupClass: 'is-secondary-group',
+    stripClass: 'is-secondary',
+    items: allItems.filter((item) => !item.featured),
+  },
+].filter((group) => group.items.length > 0)
+
 const selectedId = ref(null)
 const isDesktop = ref(false)
-const featuredDossierRef = ref(null)
-const secondaryDossierRef = ref(null)
+const desktopDossiers = new Map()
 const inlineDossiers = new Map()
+
+function setDesktopDossierRef(key, el) {
+  if (el) {
+    desktopDossiers.set(key, el)
+  } else {
+    desktopDossiers.delete(key)
+  }
+}
 
 function setInlineDossierRef(id, el) {
   if (el) {
@@ -19,17 +44,11 @@ function setInlineDossierRef(id, el) {
   }
 }
 
+function getSelectedForGroup(group) {
+  return group.items.find((item) => item.id === selectedId.value) || null
+}
+
 let mediaQuery = null
-
-const featuredProjects = computed(() => (projects.items || []).filter((item) => item.featured))
-const secondaryProjects = computed(() => (projects.items || []).filter((item) => !item.featured))
-
-const selectedFeatured = computed(
-  () => featuredProjects.value.find((item) => item.id === selectedId.value) || null,
-)
-const selectedSecondary = computed(
-  () => secondaryProjects.value.find((item) => item.id === selectedId.value) || null,
-)
 
 function handleMediaChange(event) {
   isDesktop.value = event.matches
@@ -69,10 +88,9 @@ async function handleSelect(id) {
   }
 
   if (isDesktop.value) {
-    if (selectedFeatured.value) {
-      featuredDossierRef.value?.scrollIntoViewAndFocus()
-    } else if (selectedSecondary.value) {
-      secondaryDossierRef.value?.scrollIntoViewAndFocus()
+    const ownerGroup = projectGroups.find((group) => group.items.some((item) => item.id === id))
+    if (ownerGroup) {
+      desktopDossiers.get(ownerGroup.key)?.scrollIntoViewAndFocus()
     }
   } else {
     inlineDossiers.get(id)?.scrollIntoViewAndFocus()
@@ -90,29 +108,36 @@ onMounted(() => {
   isDesktop.value = mediaQuery.matches
   mediaQuery.addEventListener('change', handleMediaChange)
 
-  if (isDesktop.value && projects.items?.length) {
-    selectedId.value = projects.items[0].id
+  if (isDesktop.value && allItems.length) {
+    selectedId.value = allItems[0].id
   }
 })
 
 onUnmounted(() => {
   mediaQuery?.removeEventListener('change', handleMediaChange)
+  inlineDossiers.clear()
+  desktopDossiers.clear()
 })
 </script>
 
 <template>
-  <section id="projets" class="projects-section" @keydown.escape="handleEscape">
+  <section id="projets" tabindex="-1" class="projects-section" @keydown.escape="handleEscape">
     <div class="plate-container">
       <div class="section-header">
         <h2>{{ projects.title }}</h2>
         <p class="section-subtitle">{{ projects.subtitle }}</p>
       </div>
 
-      <template v-if="projects.items?.length">
-        <div v-if="featuredProjects.length" class="projects-group">
-          <h3 class="group-heading mono-label">Expériences professionnelles</h3>
-          <div class="projects-strip is-featured">
-            <div v-for="project in featuredProjects" :key="project.id" class="project-slot">
+      <template v-if="projectGroups.length">
+        <div
+          v-for="group in projectGroups"
+          :key="group.key"
+          class="projects-group"
+          :class="group.groupClass"
+        >
+          <h3 class="group-heading mono-label">{{ group.heading }}</h3>
+          <div class="projects-strip" :class="group.stripClass">
+            <div v-for="project in group.items" :key="project.id" class="project-slot">
               <ProjectCard
                 :project="project"
                 :is-selected="selectedId === project.id"
@@ -128,35 +153,9 @@ onUnmounted(() => {
           </div>
 
           <ProjectDossier
-            v-if="isDesktop && selectedFeatured"
-            ref="featuredDossierRef"
-            :project="selectedFeatured"
-            @close="closeDossier(true)"
-          />
-        </div>
-
-        <div v-if="secondaryProjects.length" class="projects-group is-secondary-group">
-          <h3 class="group-heading mono-label">Projets techniques</h3>
-          <div class="projects-strip is-secondary">
-            <div v-for="project in secondaryProjects" :key="project.id" class="project-slot">
-              <ProjectCard
-                :project="project"
-                :is-selected="selectedId === project.id"
-                @select="handleSelect"
-              />
-              <ProjectDossier
-                v-if="!isDesktop && selectedId === project.id"
-                :ref="(el) => setInlineDossierRef(project.id, el)"
-                :project="project"
-                @close="closeDossier(true)"
-              />
-            </div>
-          </div>
-
-          <ProjectDossier
-            v-if="isDesktop && selectedSecondary"
-            ref="secondaryDossierRef"
-            :project="selectedSecondary"
+            v-if="isDesktop && getSelectedForGroup(group)"
+            :ref="(el) => setDesktopDossierRef(group.key, el)"
+            :project="getSelectedForGroup(group)"
             @close="closeDossier(true)"
           />
         </div>
@@ -175,17 +174,7 @@ onUnmounted(() => {
 }
 
 .section-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
   margin-bottom: var(--space-md);
-}
-
-.section-subtitle {
-  font-size: var(--text-sm);
-  color: var(--color-ink-muted);
 }
 
 .projects-group.is-secondary-group {
@@ -233,7 +222,9 @@ onUnmounted(() => {
     width: 100%;
   }
 
-  .project-slot:last-child :deep(.project-plate) {
+  .project-slot:last-child :deep(.project-plate),
+  .projects-strip.is-featured .project-slot:nth-child(2n) :deep(.project-plate),
+  .projects-strip.is-secondary .project-slot:nth-child(3n) :deep(.project-plate) {
     border-right: 0;
   }
 }

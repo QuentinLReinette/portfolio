@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { isSafeUrl } from '@/utils/url'
+import { isSafeUrl, getSafeRepoLinks } from '@/utils/url'
 
 const props = defineProps({
   project: {
@@ -14,20 +14,7 @@ defineEmits(['close'])
 const rootRef = ref(null)
 const headingRef = ref(null)
 
-const safeRepoLinks = computed(() => {
-  if (Array.isArray(props.project.repos) && props.project.repos.length > 0) {
-    return props.project.repos
-      .filter((repo) => repo && isSafeUrl(repo.url))
-      .map((repo) => ({
-        label: repo.label || 'Code source',
-        url: repo.url.trim(),
-      }))
-  }
-  if (isSafeUrl(props.project.repoUrl)) {
-    return [{ label: 'Code source', url: props.project.repoUrl.trim() }]
-  }
-  return []
-})
+const safeRepoLinks = computed(() => getSafeRepoLinks(props.project))
 
 const safeDemoUrl = computed(() =>
   isSafeUrl(props.project.demoUrl) ? props.project.demoUrl.trim() : '',
@@ -118,7 +105,7 @@ defineExpose({
       <div class="dossier-col">
         <h5 class="mono-label">Architecture</h5>
         <dl class="arch-list">
-          <div v-for="entry in project.architecture" :key="entry.layer" class="arch-row">
+          <div v-for="entry in project.architecture" :key="entry.layer" class="kv-row arch-row">
             <dt class="mono-label">{{ entry.layer }}</dt>
             <dd>{{ entry.detail }}</dd>
           </div>
@@ -221,41 +208,18 @@ defineExpose({
 .arch-list {
   display: flex;
   flex-direction: column;
+  --kv-key-width: 155px;
 }
 
 .arch-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.35rem;
   padding-block: 0.75rem;
-  border-bottom: 1px solid var(--color-hairline);
 
   &:first-child {
     padding-top: 0;
   }
 
   &:last-child {
-    border-bottom: 0;
     padding-bottom: 0;
-  }
-
-  dt {
-    color: var(--color-ink-muted);
-    padding-top: 0.15rem;
-  }
-
-  dd {
-    min-width: 0;
-    font-size: var(--text-sm);
-    color: var(--color-ink);
-    overflow-wrap: break-word;
-  }
-}
-
-@media (min-width: 480px) {
-  .arch-row {
-    grid-template-columns: 155px 1fr;
-    gap: 1rem;
   }
 }
 

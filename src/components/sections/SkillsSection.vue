@@ -18,7 +18,7 @@ function resolveIcon(iconName) {
 </script>
 
 <template>
-  <section id="competences" class="skills-section">
+  <section id="competences" tabindex="-1" class="skills-section">
     <div class="plate-container">
       <div class="section-header">
         <h2>{{ skills.title }}</h2>
@@ -78,17 +78,7 @@ function resolveIcon(iconName) {
 }
 
 .section-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
   margin-bottom: var(--space-lg);
-}
-
-.section-subtitle {
-  font-size: var(--text-sm);
-  color: var(--color-ink-muted);
 }
 
 .skills-columns {

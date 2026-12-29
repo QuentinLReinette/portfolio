@@ -1,20 +1,11 @@
 <script setup>
-import { computed } from 'vue'
 import contents from '@/assets/contents.json'
 import profileImage from '@/assets/photo.webp'
-import { isSafeUrl } from '@/utils/url'
+import { getProfileExternalLinks } from '@/utils/url'
 
 const hero = contents.hero
 const profile = contents.profile
-
-const externalLinks = computed(() => {
-  const { github, linkedin, cv } = profile.links || {}
-  return [
-    isSafeUrl(github) ? { label: 'GitHub', href: github.trim() } : null,
-    isSafeUrl(linkedin) ? { label: 'LinkedIn', href: linkedin.trim() } : null,
-    isSafeUrl(cv) ? { label: 'CV (PDF)', href: cv.trim() } : null,
-  ].filter(Boolean)
-})
+const externalLinks = getProfileExternalLinks(profile.links)
 </script>
 
 <template>
@@ -36,7 +27,7 @@ const externalLinks = computed(() => {
               :href="link.href"
               target="_blank"
               rel="noopener noreferrer"
-              class="external-link mono-label"
+              class="external-link text-link mono-label"
             >
               {{ link.label }} <span aria-hidden="true">↗</span>
               <span class="sr-only"> (nouvel onglet)</span>
@@ -113,8 +104,8 @@ const externalLinks = computed(() => {
 }
 
 @media (max-width: 479px) {
-  .hero-actions :deep(.btn-primary),
-  .hero-actions :deep(.btn-secondary) {
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
     width: 100%;
   }
 }
@@ -125,18 +116,6 @@ const externalLinks = computed(() => {
   align-items: center;
   gap: 1.25rem;
   margin-left: 0;
-}
-
-.external-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--color-ink);
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 .hero-meta {
@@ -239,6 +218,12 @@ const externalLinks = computed(() => {
 @media (min-width: 1220px) {
   .hero-availability {
     display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-availability {
+    border: 1px solid ButtonText;
   }
 }
 </style>

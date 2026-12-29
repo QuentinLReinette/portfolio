@@ -205,11 +205,7 @@ section[id] {
 
 @media (forced-colors: active) {
   .btn-primary,
-  .btn-secondary,
-  .availability-seal,
-  .hero-availability,
-  .theme-toggle,
-  .menu-toggle {
+  .btn-secondary {
     border: 1px solid ButtonText;
   }
 }
@@ -234,18 +230,8 @@ section[id] {
     color: #16181a;
   }
 
-  .site-header {
-    position: static;
-  }
-
   .skip-link,
-  .no-print,
-  .theme-toggle,
-  .menu-toggle,
-  .mobile-drawer,
-  .drawer-backdrop,
-  .contact-form,
-  .footer-links {
+  .no-print {
     display: none !important;
   }
 }

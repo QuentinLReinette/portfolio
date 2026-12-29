@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { isSafeUrl } from '@/utils/url'
+import { getSafeRepoLinks } from '@/utils/url'
 
 const props = defineProps({
   project: {
@@ -16,12 +16,9 @@ const props = defineProps({
 defineEmits(['select'])
 
 const repoBadge = computed(() => {
-  if (Array.isArray(props.project.repos)) {
-    const count = props.project.repos.filter((repo) => repo && isSafeUrl(repo.url)).length
-    if (count > 1) return `${count} dépôts`
-    if (count === 1) return 'Code'
-  }
-  if (isSafeUrl(props.project.repoUrl)) return 'Code'
+  const count = getSafeRepoLinks(props.project).length
+  if (count > 1) return `${count} dépôts`
+  if (count === 1) return 'Code'
   return ''
 })
 </script>

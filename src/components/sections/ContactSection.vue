@@ -1,84 +1,95 @@
 <script setup>
-import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
-import { Field, Form } from 'vee-validate'
-import * as yup from 'yup'
+import { ref, reactive, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import contents from '@/assets/contents.json'
 import { isSafeUrl } from '@/utils/url'
+import {
+  MAX_NAME_LENGTH,
+  MAX_EMAIL_LENGTH,
+  MIN_MESSAGE_LENGTH,
+  MAX_MESSAGE_LENGTH,
+  CONTACT_FIELDS,
+  validateField,
+  validateContactForm,
+} from '@/utils/contactValidation'
+import { submitContactForm } from '@/utils/contactApi'
 
-const MAX_NAME_LENGTH = 100
-const MAX_EMAIL_LENGTH = 254
-const MIN_MESSAGE_LENGTH = 10
-const MAX_MESSAGE_LENGTH = 2000
-const REQUEST_TIMEOUT_MS = 15000
 const DRAFT_STORAGE_KEY = 'portfolio_contact_draft'
+const DRAFT_DEBOUNCE_MS = 350
 
 const contact = contents.contact
 const profile = contents.profile
-const formRef = ref(null)
+
+const form = reactive({
+  name: '',
+  email: '',
+  message: '',
+})
+const errors = reactive({
+  name: '',
+  email: '',
+  message: '',
+})
+const touched = reactive({
+  name: false,
+  email: false,
+  message: false,
+})
+
+const hasAttemptedSubmit = ref(false)
 const isSubmitting = ref(false)
 const submitStatus = ref('idle')
 const submitMessage = ref('')
 const validationSummary = ref('')
-const messageLength = ref(0)
-const trimmedMessageLength = ref(0)
 const honeypot = ref('')
 
-const directEmail = computed(() => {
-  const email = (profile.email || '').trim()
-  return email.includes('@') ? email : ''
-})
+const rawEmail = (profile.email || '').trim()
+const directEmail = rawEmail.includes('@') ? rawEmail : ''
+const linkedinUrl = isSafeUrl(profile.links?.linkedin) ? profile.links.linkedin.trim() : ''
 
-const linkedinUrl = computed(() =>
-  isSafeUrl(profile.links?.linkedin) ? profile.links.linkedin.trim() : '',
-)
+const messageLength = computed(() => form.message.length)
+const trimmedMessageLength = computed(() => form.message.trim().length)
 
 let activeController = null
-let activeTimeout = null
+let draftTimer = null
 
-const schema = yup.object({
-  name: yup
-    .string()
-    .trim()
-    .max(MAX_NAME_LENGTH, `Le nom ne peut pas dépasser ${MAX_NAME_LENGTH} caractères`)
-    .required('Le nom est requis'),
-  email: yup
-    .string()
-    .trim()
-    .max(MAX_EMAIL_LENGTH, `L'email ne peut pas dépasser ${MAX_EMAIL_LENGTH} caractères`)
-    .email('Veuillez saisir une adresse email valide')
-    .required("L'email est requis"),
-  message: yup
-    .string()
-    .trim()
-    .min(MIN_MESSAGE_LENGTH, `Le message doit contenir au moins ${MIN_MESSAGE_LENGTH} caractères`)
-    .max(MAX_MESSAGE_LENGTH, `Le message ne peut pas dépasser ${MAX_MESSAGE_LENGTH} caractères`)
-    .required('Le message est requis'),
-})
-
-function saveDraft() {
-  if (submitStatus.value !== 'idle') {
-    submitStatus.value = 'idle'
-    submitMessage.value = ''
+function writeDraft() {
+  try {
+    sessionStorage.setItem(
+      DRAFT_STORAGE_KEY,
+      JSON.stringify({
+        name: form.name,
+        email: form.email,
+        message: form.message,
+      }),
+    )
+  } catch {
+    // Ignore storage errors in restricted contexts
   }
-  void nextTick(() => {
-    if (!formRef.value) return
-    try {
-      const values = formRef.value.getValues()
-      sessionStorage.setItem(
-        DRAFT_STORAGE_KEY,
-        JSON.stringify({
-          name: values.name || '',
-          email: values.email || '',
-          message: values.message || '',
-        }),
-      )
-    } catch {
-      // Ignore storage errors in restricted contexts
-    }
-  })
+}
+
+function scheduleSaveDraft() {
+  if (draftTimer !== null) {
+    clearTimeout(draftTimer)
+  }
+  draftTimer = setTimeout(() => {
+    draftTimer = null
+    writeDraft()
+  }, DRAFT_DEBOUNCE_MS)
+}
+
+function flushDraft() {
+  if (draftTimer !== null) {
+    clearTimeout(draftTimer)
+    draftTimer = null
+    writeDraft()
+  }
 }
 
 function clearDraft() {
+  if (draftTimer !== null) {
+    clearTimeout(draftTimer)
+    draftTimer = null
+  }
   try {
     sessionStorage.removeItem(DRAFT_STORAGE_KEY)
   } catch {
@@ -86,138 +97,106 @@ function clearDraft() {
   }
 }
 
-function handleMessageInput(event) {
-  messageLength.value = event.target.value.length
-  trimmedMessageLength.value = event.target.value.trim().length
-  saveDraft()
+function handleFieldInput(field) {
+  if (submitStatus.value !== 'idle') {
+    submitStatus.value = 'idle'
+    submitMessage.value = ''
+  }
+  if (touched[field] || hasAttemptedSubmit.value) {
+    errors[field] = validateField(field, form[field])
+  }
+  scheduleSaveDraft()
 }
 
-async function onInvalidSubmit({ errors }) {
-  const firstKey = Object.keys(errors)[0]
-  const count = Object.keys(errors).length
-  validationSummary.value = ''
-  await nextTick()
-  validationSummary.value =
-    count === 1
-      ? '1 champ comporte une erreur. Vérifiez le champ indiqué.'
-      : `${count} champs comportent des erreurs. Vérifiez les champs indiqués.`
-
-  if (firstKey) {
-    const el = document.getElementById(`contact-${firstKey}`)
-    el?.focus()
-  }
+function handleFieldBlur(field) {
+  touched[field] = true
+  errors[field] = validateField(field, form[field])
+  flushDraft()
 }
 
-function clearPendingRequest() {
-  if (activeTimeout) {
-    clearTimeout(activeTimeout)
-    activeTimeout = null
+function resetFormState() {
+  for (const field of CONTACT_FIELDS) {
+    form[field] = ''
+    errors[field] = ''
+    touched[field] = false
   }
-  if (activeController) {
-    activeController.abort()
-    activeController = null
-  }
+  hasAttemptedSubmit.value = false
+  honeypot.value = ''
 }
 
-async function onSubmit(values) {
+async function handleSubmit() {
   if (isSubmitting.value) return
+  hasAttemptedSubmit.value = true
+
+  const { valid, errors: nextErrors } = validateContactForm(form)
+  for (const field of CONTACT_FIELDS) {
+    errors[field] = nextErrors[field] || ''
+  }
+
+  if (!valid) {
+    const firstKey = CONTACT_FIELDS.find((field) => nextErrors[field])
+    const count = Object.keys(nextErrors).length
+    validationSummary.value = ''
+    await nextTick()
+    validationSummary.value =
+      count === 1
+        ? '1 champ comporte une erreur. Vérifiez le champ indiqué.'
+        : `${count} champs comportent des erreurs. Vérifiez les champs indiqués.`
+
+    if (firstKey) {
+      document.getElementById(`contact-${firstKey}`)?.focus()
+    }
+    return
+  }
+
   validationSummary.value = ''
-
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    submitStatus.value = 'error'
-    submitMessage.value = contact.errorOffline
-    return
-  }
-
-  const endpoint = import.meta.env.VITE_FORMSPREE_URL
-  if (!endpoint || endpoint.includes('[')) {
-    submitStatus.value = 'error'
-    submitMessage.value = contact.errorConfig
-    return
-  }
-
   isSubmitting.value = true
   submitStatus.value = 'idle'
   submitMessage.value = ''
 
-  const formData = new FormData()
-  formData.append('name', values.name.trim())
-  formData.append('email', values.email.trim())
-  formData.append('message', values.message.trim())
-  if (honeypot.value) {
-    formData.append('_gotcha', honeypot.value)
-  }
-
-  activeController = new AbortController()
-  activeTimeout = setTimeout(() => {
-    activeController?.abort()
-  }, REQUEST_TIMEOUT_MS)
+  const controller = new AbortController()
+  activeController = controller
 
   try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      body: formData,
-      headers: {
-        Accept: 'application/json',
+    const result = await submitContactForm(
+      {
+        endpoint: import.meta.env.VITE_FORMSPREE_URL,
+        values: form,
+        honeypot: honeypot.value,
       },
-      signal: activeController.signal,
-    })
+      { controller },
+    )
 
-    if (response.ok) {
+    if (result.aborted) return
+
+    if (result.ok) {
       submitStatus.value = 'success'
       submitMessage.value = contact.success
-      formRef.value?.resetForm()
-      messageLength.value = 0
-      trimmedMessageLength.value = 0
-      honeypot.value = ''
+      resetFormState()
       clearDraft()
-    } else if (response.status === 429) {
-      submitStatus.value = 'error'
-      submitMessage.value = contact.errorRateLimit
-    } else if (response.status === 400 || response.status === 422) {
-      submitStatus.value = 'error'
-      submitMessage.value = contact.errorValidation
     } else {
       submitStatus.value = 'error'
-      submitMessage.value = contact.errorGeneric
-    }
-  } catch (error) {
-    submitStatus.value = 'error'
-    if (error?.name === 'AbortError') {
-      submitMessage.value = contact.errorTimeout
-    } else if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      submitMessage.value = contact.errorOffline
-    } else {
-      submitMessage.value = contact.errorGeneric
+      submitMessage.value = contact[result.errorKey] || contact.errorGeneric
     }
   } finally {
-    if (activeTimeout) {
-      clearTimeout(activeTimeout)
-      activeTimeout = null
+    if (activeController === controller) {
+      activeController = null
     }
-    activeController = null
     isSubmitting.value = false
   }
 }
 
 onMounted(() => {
+  window.addEventListener('pagehide', flushDraft)
+
   try {
     const raw = sessionStorage.getItem(DRAFT_STORAGE_KEY)
     if (!raw) return
     const draft = JSON.parse(raw)
     if (draft && typeof draft === 'object') {
-      formRef.value?.setValues(
-        {
-          name: typeof draft.name === 'string' ? draft.name : '',
-          email: typeof draft.email === 'string' ? draft.email : '',
-          message: typeof draft.message === 'string' ? draft.message : '',
-        },
-        false,
-      )
-      if (typeof draft.message === 'string') {
-        messageLength.value = draft.message.length
-        trimmedMessageLength.value = draft.message.trim().length
-      }
+      form.name = typeof draft.name === 'string' ? draft.name : ''
+      form.email = typeof draft.email === 'string' ? draft.email : ''
+      form.message = typeof draft.message === 'string' ? draft.message : ''
     }
   } catch {
     // Ignore malformed draft or storage restrictions
@@ -225,12 +204,20 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  clearPendingRequest()
+  window.removeEventListener('pagehide', flushDraft)
+  if (draftTimer !== null) {
+    clearTimeout(draftTimer)
+    draftTimer = null
+  }
+  if (activeController) {
+    activeController.abort()
+    activeController = null
+  }
 })
 </script>
 
 <template>
-  <section id="contact" class="contact-section">
+  <section id="contact" tabindex="-1" class="contact-section">
     <div class="plate-container contact-grid">
       <div class="contact-intro">
         <h2>{{ contact.title }}</h2>
@@ -253,14 +240,11 @@ onUnmounted(() => {
         </p>
       </div>
 
-      <Form
-        ref="formRef"
-        class="contact-form"
-        :validation-schema="schema"
+      <form
+        class="contact-form no-print"
         :aria-busy="isSubmitting"
         novalidate
-        @submit="onSubmit"
-        @invalid-submit="onInvalidSubmit"
+        @submit.prevent="handleSubmit"
       >
         <p class="form-note mono-label">{{ contact.requiredNote }}</p>
 
@@ -281,44 +265,44 @@ onUnmounted(() => {
 
         <div class="field-group">
           <label for="contact-name" class="mono-label">{{ contact.fields.name }}</label>
-          <Field v-slot="{ field, errorMessage }" name="name">
-            <input
-              v-bind="field"
-              id="contact-name"
-              type="text"
-              autocomplete="name"
-              aria-required="true"
-              :disabled="isSubmitting"
-              :maxlength="MAX_NAME_LENGTH"
-              :aria-invalid="Boolean(errorMessage)"
-              :aria-describedby="errorMessage ? 'contact-name-error' : undefined"
-              @input="saveDraft"
-            />
-            <span v-if="errorMessage" id="contact-name-error" class="field-error">
-              {{ errorMessage }}
-            </span>
-          </Field>
+          <input
+            id="contact-name"
+            v-model="form.name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            aria-required="true"
+            :disabled="isSubmitting"
+            :maxlength="MAX_NAME_LENGTH"
+            :aria-invalid="Boolean(errors.name)"
+            :aria-describedby="errors.name ? 'contact-name-error' : undefined"
+            @input="handleFieldInput('name')"
+            @blur="handleFieldBlur('name')"
+          />
+          <span v-if="errors.name" id="contact-name-error" class="field-error">
+            {{ errors.name }}
+          </span>
         </div>
 
         <div class="field-group">
           <label for="contact-email" class="mono-label">{{ contact.fields.email }}</label>
-          <Field v-slot="{ field, errorMessage }" name="email">
-            <input
-              v-bind="field"
-              id="contact-email"
-              type="email"
-              autocomplete="email"
-              aria-required="true"
-              :disabled="isSubmitting"
-              :maxlength="MAX_EMAIL_LENGTH"
-              :aria-invalid="Boolean(errorMessage)"
-              :aria-describedby="errorMessage ? 'contact-email-error' : undefined"
-              @input="saveDraft"
-            />
-            <span v-if="errorMessage" id="contact-email-error" class="field-error">
-              {{ errorMessage }}
-            </span>
-          </Field>
+          <input
+            id="contact-email"
+            v-model="form.email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            aria-required="true"
+            :disabled="isSubmitting"
+            :maxlength="MAX_EMAIL_LENGTH"
+            :aria-invalid="Boolean(errors.email)"
+            :aria-describedby="errors.email ? 'contact-email-error' : undefined"
+            @input="handleFieldInput('email')"
+            @blur="handleFieldBlur('email')"
+          />
+          <span v-if="errors.email" id="contact-email-error" class="field-error">
+            {{ errors.email }}
+          </span>
         </div>
 
         <div class="field-group">
@@ -337,26 +321,26 @@ onUnmounted(() => {
               {{ messageLength }} / {{ MAX_MESSAGE_LENGTH }} · min. {{ MIN_MESSAGE_LENGTH }}
             </span>
           </div>
-          <Field v-slot="{ field, errorMessage }" name="message">
-            <textarea
-              v-bind="field"
-              id="contact-message"
-              rows="5"
-              aria-required="true"
-              :disabled="isSubmitting"
-              :maxlength="MAX_MESSAGE_LENGTH"
-              :aria-invalid="Boolean(errorMessage)"
-              :aria-describedby="
-                errorMessage
-                  ? 'contact-message-count contact-message-error'
-                  : 'contact-message-count'
-              "
-              @input="handleMessageInput"
-            ></textarea>
-            <span v-if="errorMessage" id="contact-message-error" class="field-error">
-              {{ errorMessage }}
-            </span>
-          </Field>
+          <textarea
+            id="contact-message"
+            v-model="form.message"
+            name="message"
+            rows="5"
+            aria-required="true"
+            :disabled="isSubmitting"
+            :maxlength="MAX_MESSAGE_LENGTH"
+            :aria-invalid="Boolean(errors.message)"
+            :aria-describedby="
+              errors.message
+                ? 'contact-message-count contact-message-error'
+                : 'contact-message-count'
+            "
+            @input="handleFieldInput('message')"
+            @blur="handleFieldBlur('message')"
+          ></textarea>
+          <span v-if="errors.message" id="contact-message-error" class="field-error">
+            {{ errors.message }}
+          </span>
         </div>
 
         <p class="sr-only" role="status" aria-live="polite">
@@ -391,7 +375,7 @@ onUnmounted(() => {
             {{ isSubmitting ? contact.submitting : contact.submit }}
           </button>
         </div>
-      </Form>
+      </form>
     </div>
   </section>
 </template>
