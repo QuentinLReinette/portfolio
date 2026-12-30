@@ -70,7 +70,7 @@
           { "layer": "Données", "detail": "Base relationnelle SQL pour le catalogue éditorial" }
         ],
         "stack": ["Angular", "Laravel", "PHP", "SQL"],
-        "period": "3 mois · 2026",
+        "period": "2 mois · 2026",
         "scope": "",
         "repoUrl": "",
         "demoUrl": "",
